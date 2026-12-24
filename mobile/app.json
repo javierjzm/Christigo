@@ -10,6 +10,11 @@
     "backgroundColor": "#ffffff",
     "ios": {
       "supportsTablet": true,
+      "icon": {
+        "light": "./assets/icon.png",
+        "dark": "./assets/icon-dark.png",
+        "tinted": "./assets/icon-tinted.png"
+      },
       "bundleIdentifier": "app.christigo.lectura",
       "config": {
         "usesNonExemptEncryption": false
@@ -44,6 +49,7 @@
           "imageWidth": 140,
           "backgroundColor": "#d92d12",
           "dark": {
+            "image": "./assets/splash-icon-dark.png",
             "backgroundColor": "#0e0f12"
           }
         }

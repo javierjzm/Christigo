@@ -22,7 +22,7 @@ clave se puede usar el simulador que explica el README de la raíz.
 | `npm run typecheck` y `npm run lint` | Comprobaciones |
 | `npm run sync` | Copia temas, planes, quiz, preguntas y Biblia desde el servidor. Úsalo si cambias `src/content` en la raíz |
 | `npm run test:mobile` (en la raíz) | Pruebas de la lógica de la app |
-| `node mobile/scripts/icons.mjs` (en la raíz) | Vuelve a dibujar los iconos |
+| `node mobile/scripts/icons.mjs` (en la raíz) | Copia los iconos desde `marca/logos/iconos` |
 
 ## Qué es gratis y qué es de pago
 
