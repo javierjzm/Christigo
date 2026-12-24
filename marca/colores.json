@@ -1,0 +1,1864 @@
+{
+  "nombre": "Christigo",
+  "lema": "Tu Biblia como amigo",
+  "estado": "Propuesta pendiente de aprobar",
+  "fecha": "2026-12-24",
+  "base": {
+    "bermellon": {
+      "hex": "#D92D12",
+      "rgb": [
+        217,
+        45,
+        18
+      ]
+    },
+    "negro": {
+      "hex": "#0E0F12",
+      "rgb": [
+        14,
+        15,
+        18
+      ]
+    },
+    "blanco": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  "rojos": {
+    "50": {
+      "hex": "#FDEEEA",
+      "rgb": [
+        253,
+        238,
+        234
+      ],
+      "papel": "Fondo muy suave"
+    },
+    "100": {
+      "hex": "#FBD5CC",
+      "rgb": [
+        251,
+        213,
+        204
+      ],
+      "papel": "Selección de texto"
+    },
+    "200": {
+      "hex": "#F7B3A6",
+      "rgb": [
+        247,
+        179,
+        166
+      ],
+      "papel": "Ilustración"
+    },
+    "300": {
+      "hex": "#FF9A85",
+      "rgb": [
+        255,
+        154,
+        133
+      ],
+      "papel": "Texto rojo en oscuro, más contraste"
+    },
+    "400": {
+      "hex": "#FF7257",
+      "rgb": [
+        255,
+        114,
+        87
+      ],
+      "papel": "Texto rojo en oscuro"
+    },
+    "500": {
+      "hex": "#D92D12",
+      "rgb": [
+        217,
+        45,
+        18
+      ],
+      "papel": "Botón principal, hilo, anillos"
+    },
+    "600": {
+      "hex": "#CA2A10",
+      "rgb": [
+        202,
+        42,
+        16
+      ],
+      "papel": "Texto rojo en claro"
+    },
+    "700": {
+      "hex": "#B3230C",
+      "rgb": [
+        179,
+        35,
+        12
+      ],
+      "papel": "Botón pulsado y más contraste"
+    },
+    "800": {
+      "hex": "#8A1B08",
+      "rgb": [
+        138,
+        27,
+        8
+      ],
+      "papel": "Ilustración"
+    },
+    "900": {
+      "hex": "#4F1107",
+      "rgb": [
+        79,
+        17,
+        7
+      ],
+      "papel": "Fondo suave en oscuro"
+    }
+  },
+  "neutros": {
+    "blanco": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "papel": "Fondo en claro"
+    },
+    "niebla": {
+      "hex": "#F1F2F4",
+      "rgb": [
+        241,
+        242,
+        244
+      ],
+      "papel": "Superficie en claro"
+    },
+    "bruma": {
+      "hex": "#E4E6EA",
+      "rgb": [
+        228,
+        230,
+        234
+      ],
+      "papel": "Líneas en claro"
+    },
+    "ceniza": {
+      "hex": "#A6ABB6",
+      "rgb": [
+        166,
+        171,
+        182
+      ],
+      "papel": "Texto secundario en oscuro"
+    },
+    "piedra": {
+      "hex": "#7C828F",
+      "rgb": [
+        124,
+        130,
+        143
+      ],
+      "papel": "Anillo leído en claro"
+    },
+    "acero": {
+      "hex": "#6D7380",
+      "rgb": [
+        109,
+        115,
+        128
+      ],
+      "papel": "Anillo leído en oscuro"
+    },
+    "plomo": {
+      "hex": "#5D616B",
+      "rgb": [
+        93,
+        97,
+        107
+      ],
+      "papel": "Texto secundario en claro"
+    },
+    "pizarra": {
+      "hex": "#3F434C",
+      "rgb": [
+        63,
+        67,
+        76
+      ],
+      "papel": "Secundario, más contraste"
+    },
+    "grafito": {
+      "hex": "#2D3038",
+      "rgb": [
+        45,
+        48,
+        56
+      ],
+      "papel": "Líneas en oscuro"
+    },
+    "carbón": {
+      "hex": "#1D1F25",
+      "rgb": [
+        29,
+        31,
+        37
+      ],
+      "papel": "Superficie en oscuro"
+    },
+    "negro": {
+      "hex": "#0E0F12",
+      "rgb": [
+        14,
+        15,
+        18
+      ],
+      "papel": "Texto, y fondo en oscuro"
+    }
+  },
+  "temas": {
+    "claro": {
+      "fondo": {
+        "hex": "#FFFFFF",
+        "rgb": [
+          255,
+          255,
+          255
+        ]
+      },
+      "superficie": {
+        "hex": "#F1F2F4",
+        "rgb": [
+          241,
+          242,
+          244
+        ]
+      },
+      "linea": {
+        "hex": "#E4E6EA",
+        "rgb": [
+          228,
+          230,
+          234
+        ]
+      },
+      "anilloLeido": {
+        "hex": "#7C828F",
+        "rgb": [
+          124,
+          130,
+          143
+        ]
+      },
+      "texto": {
+        "hex": "#0E0F12",
+        "rgb": [
+          14,
+          15,
+          18
+        ]
+      },
+      "textoSecundario": {
+        "hex": "#5D616B",
+        "rgb": [
+          93,
+          97,
+          107
+        ]
+      },
+      "rojo": {
+        "hex": "#D92D12",
+        "rgb": [
+          217,
+          45,
+          18
+        ]
+      },
+      "sobreRojo": {
+        "hex": "#FFFFFF",
+        "rgb": [
+          255,
+          255,
+          255
+        ]
+      },
+      "rojoPulsado": {
+        "hex": "#B3230C",
+        "rgb": [
+          179,
+          35,
+          12
+        ]
+      },
+      "rojoTexto": {
+        "hex": "#CA2A10",
+        "rgb": [
+          202,
+          42,
+          16
+        ]
+      },
+      "exito": {
+        "hex": "#0A7D61",
+        "rgb": [
+          10,
+          125,
+          97
+        ]
+      },
+      "exitoFondo": {
+        "hex": "#EDF7F3",
+        "rgb": [
+          237,
+          247,
+          243
+        ]
+      },
+      "aviso": {
+        "hex": "#F5B82E",
+        "rgb": [
+          245,
+          184,
+          46
+        ]
+      },
+      "avisoFondo": {
+        "hex": "#FDF0CC",
+        "rgb": [
+          253,
+          240,
+          204
+        ]
+      },
+      "error": {
+        "hex": "#7D0F4A",
+        "rgb": [
+          125,
+          15,
+          74
+        ]
+      },
+      "errorFondo": {
+        "hex": "#F7E6EF",
+        "rgb": [
+          247,
+          230,
+          239
+        ]
+      }
+    },
+    "oscuro": {
+      "fondo": {
+        "hex": "#0E0F12",
+        "rgb": [
+          14,
+          15,
+          18
+        ]
+      },
+      "superficie": {
+        "hex": "#1D1F25",
+        "rgb": [
+          29,
+          31,
+          37
+        ]
+      },
+      "linea": {
+        "hex": "#2D3038",
+        "rgb": [
+          45,
+          48,
+          56
+        ]
+      },
+      "anilloLeido": {
+        "hex": "#6D7380",
+        "rgb": [
+          109,
+          115,
+          128
+        ]
+      },
+      "texto": {
+        "hex": "#F4F5F7",
+        "rgb": [
+          244,
+          245,
+          247
+        ]
+      },
+      "textoSecundario": {
+        "hex": "#A6ABB6",
+        "rgb": [
+          166,
+          171,
+          182
+        ]
+      },
+      "rojo": {
+        "hex": "#D92D12",
+        "rgb": [
+          217,
+          45,
+          18
+        ]
+      },
+      "sobreRojo": {
+        "hex": "#FFFFFF",
+        "rgb": [
+          255,
+          255,
+          255
+        ]
+      },
+      "rojoPulsado": {
+        "hex": "#B3230C",
+        "rgb": [
+          179,
+          35,
+          12
+        ]
+      },
+      "rojoTexto": {
+        "hex": "#FF7257",
+        "rgb": [
+          255,
+          114,
+          87
+        ]
+      },
+      "exito": {
+        "hex": "#7FE3C4",
+        "rgb": [
+          127,
+          227,
+          196
+        ]
+      },
+      "exitoFondo": {
+        "hex": "#12302A",
+        "rgb": [
+          18,
+          48,
+          42
+        ]
+      },
+      "aviso": {
+        "hex": "#FFD66B",
+        "rgb": [
+          255,
+          214,
+          107
+        ]
+      },
+      "avisoFondo": {
+        "hex": "#33290F",
+        "rgb": [
+          51,
+          41,
+          15
+        ]
+      },
+      "error": {
+        "hex": "#F58AC0",
+        "rgb": [
+          245,
+          138,
+          192
+        ]
+      },
+      "errorFondo": {
+        "hex": "#3A1629",
+        "rgb": [
+          58,
+          22,
+          41
+        ]
+      }
+    },
+    "claroMasContraste": {
+      "textoSecundario": {
+        "hex": "#3F434C",
+        "rgb": [
+          63,
+          67,
+          76
+        ]
+      },
+      "linea": {
+        "hex": "#858A96",
+        "rgb": [
+          133,
+          138,
+          150
+        ]
+      },
+      "anilloLeido": {
+        "hex": "#5D616B",
+        "rgb": [
+          93,
+          97,
+          107
+        ]
+      },
+      "rojoTexto": {
+        "hex": "#A81F08",
+        "rgb": [
+          168,
+          31,
+          8
+        ]
+      },
+      "rojo": {
+        "hex": "#B3230C",
+        "rgb": [
+          179,
+          35,
+          12
+        ]
+      }
+    },
+    "oscuroMasContraste": {
+      "textoSecundario": {
+        "hex": "#D5D8DE",
+        "rgb": [
+          213,
+          216,
+          222
+        ]
+      },
+      "linea": {
+        "hex": "#7A808D",
+        "rgb": [
+          122,
+          128,
+          141
+        ]
+      },
+      "anilloLeido": {
+        "hex": "#A6ABB6",
+        "rgb": [
+          166,
+          171,
+          182
+        ]
+      },
+      "rojoTexto": {
+        "hex": "#FF9A85",
+        "rgb": [
+          255,
+          154,
+          133
+        ]
+      },
+      "rojo": {
+        "hex": "#C5280F",
+        "rgb": [
+          197,
+          40,
+          15
+        ]
+      },
+      "rojoAnillo": {
+        "hex": "#FF7257",
+        "rgb": [
+          255,
+          114,
+          87
+        ]
+      }
+    }
+  },
+  "sobrePintura": {
+    "texto": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    "etiqueta": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    "textoEtiqueta": {
+      "hex": "#0E0F12",
+      "rgb": [
+        14,
+        15,
+        18
+      ]
+    },
+    "numero": {
+      "hex": "#D92D12",
+      "rgb": [
+        217,
+        45,
+        18
+      ]
+    },
+    "velo": {
+      "hex": "#000000",
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "opacidadMinima": 0.55,
+      "opacidadUsada": [
+        0.62,
+        0.86
+      ]
+    }
+  },
+  "compra": {
+    "botonFondo": {
+      "hex": "#D92D12",
+      "rgb": [
+        217,
+        45,
+        18
+      ]
+    },
+    "botonTexto": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    "precio": {
+      "claro": {
+        "hex": "#0E0F12",
+        "rgb": [
+          14,
+          15,
+          18
+        ]
+      },
+      "oscuro": {
+        "hex": "#F4F5F7",
+        "rgb": [
+          244,
+          245,
+          247
+        ]
+      }
+    },
+    "planElegidoBorde": {
+      "claro": {
+        "hex": "#0E0F12",
+        "rgb": [
+          14,
+          15,
+          18
+        ]
+      },
+      "oscuro": {
+        "hex": "#F4F5F7",
+        "rgb": [
+          244,
+          245,
+          247
+        ]
+      }
+    },
+    "planNoElegidoBorde": {
+      "claro": {
+        "hex": "#7C828F",
+        "rgb": [
+          124,
+          130,
+          143
+        ]
+      },
+      "oscuro": {
+        "hex": "#6D7380",
+        "rgb": [
+          109,
+          115,
+          128
+        ]
+      }
+    },
+    "distintivoPremium": {
+      "claro": {
+        "fondo": {
+          "hex": "#0E0F12",
+          "rgb": [
+            14,
+            15,
+            18
+          ]
+        },
+        "texto": {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ]
+        },
+        "punto": {
+          "hex": "#FF7257",
+          "rgb": [
+            255,
+            114,
+            87
+          ]
+        }
+      },
+      "oscuro": {
+        "fondo": {
+          "hex": "#F4F5F7",
+          "rgb": [
+            244,
+            245,
+            247
+          ]
+        },
+        "texto": {
+          "hex": "#0E0F12",
+          "rgb": [
+            14,
+            15,
+            18
+          ]
+        },
+        "punto": {
+          "hex": "#D92D12",
+          "rgb": [
+            217,
+            45,
+            18
+          ]
+        }
+      }
+    },
+    "activo": {
+      "claro": {
+        "hex": "#0A7D61",
+        "rgb": [
+          10,
+          125,
+          97
+        ]
+      },
+      "oscuro": {
+        "hex": "#7FE3C4",
+        "rgb": [
+          127,
+          227,
+          196
+        ]
+      }
+    },
+    "seguirSinPagar": {
+      "claro": {
+        "hex": "#0E0F12",
+        "rgb": [
+          14,
+          15,
+          18
+        ]
+      },
+      "oscuro": {
+        "hex": "#F4F5F7",
+        "rgb": [
+          244,
+          245,
+          247
+        ]
+      }
+    }
+  },
+  "cambiosFrenteALaApp": [
+    {
+      "que": "Anillo leído, claro",
+      "antes": "#8B909C",
+      "ahora": "#7C828F"
+    },
+    {
+      "que": "Errores y borrar, claro",
+      "antes": "#CA2A10",
+      "ahora": "#7D0F4A"
+    },
+    {
+      "que": "Errores y borrar, oscuro",
+      "antes": "#FF7257",
+      "ahora": "#F58AC0"
+    },
+    {
+      "que": "Anillo e hilo, oscuro con más contraste",
+      "antes": "#C5280F",
+      "ahora": "#FF7257"
+    },
+    {
+      "que": "Botón rojo pulsado",
+      "antes": "#D92D12 al 75 % de opacidad",
+      "ahora": "#B3230C"
+    }
+  ],
+  "contrastes": [
+    {
+      "tema": "claro",
+      "uso": "Texto",
+      "texto": "#0E0F12",
+      "fondo": "#FFFFFF",
+      "sobre": "fondo",
+      "contraste": 19.16,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto",
+      "texto": "#0E0F12",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 17.1,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto secundario",
+      "texto": "#5D616B",
+      "fondo": "#FFFFFF",
+      "sobre": "fondo",
+      "contraste": 6.19,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto secundario",
+      "texto": "#5D616B",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 5.53,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto rojo",
+      "texto": "#CA2A10",
+      "fondo": "#FFFFFF",
+      "sobre": "fondo",
+      "contraste": 5.45,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto rojo",
+      "texto": "#CA2A10",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 4.86,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto del botón",
+      "texto": "#FFFFFF",
+      "fondo": "#D92D12",
+      "sobre": "rojo",
+      "contraste": 4.84,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Botón pulsado",
+      "texto": "#FFFFFF",
+      "fondo": "#B3230C",
+      "sobre": "rojoPulsado",
+      "contraste": 6.64,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto de éxito",
+      "texto": "#0A7D61",
+      "fondo": "#FFFFFF",
+      "sobre": "fondo",
+      "contraste": 5.09,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto de éxito",
+      "texto": "#0A7D61",
+      "fondo": "#EDF7F3",
+      "sobre": "exitoFondo",
+      "contraste": 4.66,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto sobre aviso",
+      "texto": "#0E0F12",
+      "fondo": "#F5B82E",
+      "sobre": "aviso",
+      "contraste": 10.74,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto en fondo de aviso",
+      "texto": "#0E0F12",
+      "fondo": "#FDF0CC",
+      "sobre": "avisoFondo",
+      "contraste": 16.89,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto de error",
+      "texto": "#7D0F4A",
+      "fondo": "#FFFFFF",
+      "sobre": "fondo",
+      "contraste": 10.29,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Texto de error",
+      "texto": "#7D0F4A",
+      "fondo": "#F7E6EF",
+      "sobre": "errorFondo",
+      "contraste": 8.59,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Hilo y anillo rojo",
+      "texto": "#D92D12",
+      "fondo": "#FFFFFF",
+      "sobre": "fondo",
+      "contraste": 4.84,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Hilo y anillo rojo",
+      "texto": "#D92D12",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 4.32,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Anillo leído",
+      "texto": "#7C828F",
+      "fondo": "#FFFFFF",
+      "sobre": "fondo",
+      "contraste": 3.85,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "claro",
+      "uso": "Anillo leído",
+      "texto": "#7C828F",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 3.44,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto",
+      "texto": "#F4F5F7",
+      "fondo": "#0E0F12",
+      "sobre": "fondo",
+      "contraste": 17.56,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto",
+      "texto": "#F4F5F7",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 15.09,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto secundario",
+      "texto": "#A6ABB6",
+      "fondo": "#0E0F12",
+      "sobre": "fondo",
+      "contraste": 8.32,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto secundario",
+      "texto": "#A6ABB6",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 7.15,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto rojo",
+      "texto": "#FF7257",
+      "fondo": "#0E0F12",
+      "sobre": "fondo",
+      "contraste": 7.11,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto rojo",
+      "texto": "#FF7257",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 6.11,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto del botón",
+      "texto": "#FFFFFF",
+      "fondo": "#D92D12",
+      "sobre": "rojo",
+      "contraste": 4.84,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Botón pulsado",
+      "texto": "#FFFFFF",
+      "fondo": "#B3230C",
+      "sobre": "rojoPulsado",
+      "contraste": 6.64,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto de éxito",
+      "texto": "#7FE3C4",
+      "fondo": "#0E0F12",
+      "sobre": "fondo",
+      "contraste": 12.49,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto de éxito",
+      "texto": "#7FE3C4",
+      "fondo": "#12302A",
+      "sobre": "exitoFondo",
+      "contraste": 9.23,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto sobre aviso",
+      "texto": "#0E0F12",
+      "fondo": "#FFD66B",
+      "sobre": "aviso",
+      "contraste": 13.76,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto en fondo de aviso",
+      "texto": "#F4F5F7",
+      "fondo": "#33290F",
+      "sobre": "avisoFondo",
+      "contraste": 13.14,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto de error",
+      "texto": "#F58AC0",
+      "fondo": "#0E0F12",
+      "sobre": "fondo",
+      "contraste": 8.46,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Texto de error",
+      "texto": "#F58AC0",
+      "fondo": "#3A1629",
+      "sobre": "errorFondo",
+      "contraste": 6.99,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Hilo y anillo rojo",
+      "texto": "#D92D12",
+      "fondo": "#0E0F12",
+      "sobre": "fondo",
+      "contraste": 3.95,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Hilo y anillo rojo",
+      "texto": "#D92D12",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 3.39,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Anillo leído",
+      "texto": "#6D7380",
+      "fondo": "#0E0F12",
+      "sobre": "fondo",
+      "contraste": 4.02,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro",
+      "uso": "Anillo leído",
+      "texto": "#6D7380",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 3.46,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "claro con más contraste",
+      "uso": "Texto secundario",
+      "texto": "#3F434C",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 8.84,
+      "minimo": 7,
+      "pasa": true
+    },
+    {
+      "tema": "claro con más contraste",
+      "uso": "Texto rojo",
+      "texto": "#A81F08",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 6.54,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro con más contraste",
+      "uso": "Texto del botón",
+      "texto": "#FFFFFF",
+      "fondo": "#B3230C",
+      "sobre": "rojo",
+      "contraste": 6.64,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "claro con más contraste",
+      "uso": "Anillo leído",
+      "texto": "#5D616B",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 5.53,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "claro con más contraste",
+      "uso": "Hilo y anillo rojo",
+      "texto": "#B3230C",
+      "fondo": "#F1F2F4",
+      "sobre": "superficie",
+      "contraste": 5.92,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro con más contraste",
+      "uso": "Texto secundario",
+      "texto": "#D5D8DE",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 11.53,
+      "minimo": 7,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro con más contraste",
+      "uso": "Texto rojo",
+      "texto": "#FF9A85",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 8.01,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro con más contraste",
+      "uso": "Texto del botón",
+      "texto": "#FFFFFF",
+      "fondo": "#C5280F",
+      "sobre": "rojo",
+      "contraste": 5.69,
+      "minimo": 4.5,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro con más contraste",
+      "uso": "Anillo leído",
+      "texto": "#A6ABB6",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 7.15,
+      "minimo": 3,
+      "pasa": true
+    },
+    {
+      "tema": "oscuro con más contraste",
+      "uso": "Hilo y anillo rojo",
+      "texto": "#FF7257",
+      "fondo": "#1D1F25",
+      "sobre": "superficie",
+      "contraste": 6.11,
+      "minimo": 3,
+      "pasa": true
+    }
+  ],
+  "daltonismo": {
+    "metodo": "Machado y otros (2009), severidad 1; diferencia CIEDE2000",
+    "resultados": {
+      "claro": [
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 59.6
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 41.1
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 32.3
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 46.4
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 64.1
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 70.8
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 17.3
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 35.6
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 38.2
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 31.2
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 31.8
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 68.0
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 23.9
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 22.3
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 33.2
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 39.1
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 13.2
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 55.1
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 60.2
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 26.1
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 23.3
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 53.9
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 58.7
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 48.5
+        }
+      ],
+      "oscuro": [
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 66.4
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 46.6
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 35.5
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 33.0
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 48.7
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 52.5
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 43.8
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 40.9
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 47.2
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 18.8
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 27.3
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 43.9
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 32.7
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 27.3
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 35.8
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 23.3
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 10.5
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 33.1
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 69.5
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 33.7
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 23.9
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 43.0
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 60.8
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 17.0
+        }
+      ],
+      "oscuro, rojo de texto": [
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 58.6
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 36.8
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 25.9
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 33.0
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 48.7
+        },
+        {
+          "vision": "normal",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 52.5
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 23.9
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 22.6
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 35.0
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 18.8
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 27.3
+        },
+        {
+          "vision": "protan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 43.9
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 22.4
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 14.1
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 29.0
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 23.3
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 10.5
+        },
+        {
+          "vision": "deutan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 33.1
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "exito"
+          ],
+          "diferencia": 66.5
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "aviso"
+          ],
+          "diferencia": 24.4
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "rojo",
+            "error"
+          ],
+          "diferencia": 10.9
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "exito",
+            "aviso"
+          ],
+          "diferencia": 43.0
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "exito",
+            "error"
+          ],
+          "diferencia": 60.8
+        },
+        {
+          "vision": "tritan",
+          "par": [
+            "aviso",
+            "error"
+          ],
+          "diferencia": 17.0
+        }
+      ]
+    }
+  }
+}
