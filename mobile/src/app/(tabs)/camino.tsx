@@ -61,7 +61,7 @@ export default function RouteScreen() {
         )}
       </View>
       <View style={styles.foot}>
-        <Txt variant="small">Los primeros pasos y las propuestas salen de tus respuestas. Si las cambias, lo leído sigue contando.</Txt>
+        <Txt variant="small">Los primeros pasos y las propuestas salen de tus respuestas. Si las cambias, los pasos que ya has empezado se quedan como están.</Txt>
         <Button kind="soft" onPress={() => router.push("/respuestas")}>Cambiar mis respuestas</Button>
       </View>
     </TabScreen>

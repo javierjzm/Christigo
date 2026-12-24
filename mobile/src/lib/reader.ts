@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { hasAnswers, type Answers } from "@/data/quiz";
 import { isoDate } from "./dates";
@@ -42,6 +42,14 @@ export function useReader(): Reader {
     return { answers, topics: profile.topics, source: some(answers, profile.topics) ? "account" : "none" };
   }
   return local?.keep ? { answers: local.answers, topics, source: "phone" } : { answers: {}, topics: [], source: "none" };
+}
+
+/** Lo contestado "solo para hoy" se borra de verdad al abrir la app otro día. Queda anotado que el quiz ya se hizo. */
+export function useForgetYesterday() {
+  const local = useStore(quiz);
+  const day = useDay();
+  const old = local !== null && !local.keep && local.date !== day && some(local.answers, local.topics);
+  useEffect(() => { if (old) quiz.set({ answers: {}, topics: [], keep: false, date: day }); }, [old, day]);
 }
 
 /** El quiz sale una vez: al abrir la app sin cuenta o con una cuenta nueva que no lo ha pasado. */

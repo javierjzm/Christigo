@@ -56,7 +56,7 @@ export const verification = pgTable("verification", {
   updatedAt: updatedAt(),
 }, (t) => [index("verification_identifier_idx").on(t.identifier)]);
 
-// --- Tablas de Faithly ---
+// --- Tablas de Christigo ---
 
 export const profile = pgTable("profile", {
   userId: owner().primaryKey(),

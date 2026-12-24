@@ -5,21 +5,21 @@ import { createStore, useStore } from "./local";
 import { stepByKey } from "./profiles";
 import { useDay, useNeedsQuiz, useReader } from "./reader";
 import { syncReminders } from "./reminders";
-import { buildRoute } from "./route";
 import { useIsDone } from "./use-plan-days";
-import { useReadToday } from "./use-route";
+import { useReadToday, useRoute } from "./use-route";
 
 const store = createStore<Daily | null>("verso.versiculo", null);
 /** Días programados por adelantado. Quien deja de abrir la app deja de recibir avisos. */
 const DAYS = 14;
 
 function useDailyState() {
-  const { answers, topics } = useReader();
+  const { topics } = useReader();
+  const { stages } = useRoute();
   const done = useIsDone();
   const day = useDay();
   const saved = useStore(store);
   const known = saved && stepByKey(saved.key) ? saved : null;
-  const order = dailyOrder(topics, buildRoute(answers, topics, [])[0].steps.map((s) => s.key));
+  const order = dailyOrder(topics, stages[0].steps.map((s) => s.key));
   return { day, known, order, done };
 }
 

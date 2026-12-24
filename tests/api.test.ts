@@ -2,7 +2,7 @@ import type { AddressInfo } from "node:net";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { connect, getDb } from "@/db";
-import { chatUsage, conversation, message, profile, subscription, user } from "@/db/schema";
+import { chatUsage, conversation, message, profile, session, subscription, user } from "@/db/schema";
 import { ANSWER, fakeOpenRouter } from "../scripts/fake-openrouter.mjs";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ set() {} }) }));
@@ -164,7 +164,7 @@ test("la conversación llega por partes, se guarda y mantiene el hilo", async ()
   expect(first.events.filter((e) => e.type === "delta").map((e) => e.text).join("")).toBe(ANSWER);
   const done = first.events.at(-1)!;
   expect(done).toMatchObject({ type: "done", left: 49 });
-  expect(sent[0]).toMatchObject({ provider: { zdr: true, data_collection: "deny", sort: "price" }, model: "deepseek/deepseek-v4.1-flash-1214" });
+  expect(sent[0]).toMatchObject({ provider: { zdr: true, data_collection: "deny", sort: "price", max_price: { prompt: 0.15, completion: 0.6 } }, model: "deepseek/deepseek-v4.1-flash-1214" });
   expect(sent[0].messages.at(-1).content).toContain("Mateo 6:34");
   expect(JSON.stringify(sent[0])).not.toContain("ana@example.com");
 
@@ -174,6 +174,42 @@ test("la conversación llega por partes, se guarda y mantiene el hilo", async ()
   expect(saved.messages.map((m: Json) => m.role)).toEqual(["user", "assistant", "user", "assistant"]);
   expect(saved.messages.map((m: Json) => m.ref)).toEqual(["MAT 6:34", null, null, null]);
   expect(sent[1].messages[1].content).toContain("Mateo 6:34");
+});
+
+test("retirar el permiso mientras contesta no deja nada guardado", async () => {
+  await allowAi();
+  const { chat } = await import("@/lib/chat");
+  const [p] = await getDb().select().from(profile);
+  const events: Json[] = [];
+  for await (const event of chat(p, { text: "Hola" }, new AbortController().signal)) {
+    if (events.push(event) === 3) await api("PUT", "chat-consent", { consent: false });
+  }
+  expect(events.at(-1)).toEqual({ type: "error", code: "consent" });
+  expect(await getDb().select().from(conversation)).toEqual([]);
+  expect(await getDb().select().from(message)).toEqual([]);
+});
+
+test("detener antes de la primera palabra cuenta, para que no se pregunte sin límite", async () => {
+  await allowAi();
+  const { chat } = await import("@/lib/chat");
+  const [p] = await getDb().select().from(profile);
+  const stop = new AbortController();
+  for await (const event of chat(p, { text: "Hola" }, stop.signal)) if (event.type === "start") stop.abort();
+  expect((await api("GET", "me")).body.messagesLeft).toBe(49);
+  expect(await getDb().select().from(conversation)).toEqual([]);
+});
+
+test("de un pasaje enorme solo se envía el principio", async () => {
+  await allowAi();
+  await say({ text: "¿Qué dice?", ref: "PSA 119:1-176" });
+  const text = sent[0].messages.at(-1).content as string;
+  expect(text).toContain("(sigue)");
+  expect(text.length).toBeLessThan(6000);
+});
+
+test("la sesión dura un año", async () => {
+  const [row] = await getDb().select().from(session);
+  expect(row.expiresAt.getTime() - Date.now()).toBeGreaterThan(364 * 86_400_000);
 });
 
 test("si la IA falla no se gasta el mensaje ni se guarda nada", async () => {

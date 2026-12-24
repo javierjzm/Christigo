@@ -60,10 +60,10 @@ export default function ReminderScreen() {
           <Txt>{notice.body}</Txt>
         </View>
         <Txt>Si no lo lees, vuelve al día siguiente con su contexto y al otro con una pregunta. Después pasa al próximo.</Txt>
-        <Txt variant="small">Los avisos se crean en este teléfono. Si pasas dos semanas sin abrir Faithly, paran solos.</Txt>
+        <Txt variant="small">Los avisos se crean en este teléfono. Si pasas dos semanas sin abrir Christigo, paran solos.</Txt>
         {denied && (
           <>
-            <Txt accessibilityRole="alert">El teléfono no permite avisos de Faithly. Puedes activarlos en los ajustes del sistema.</Txt>
+            <Txt accessibilityRole="alert">El teléfono no permite avisos de Christigo. Puedes activarlos en los ajustes del sistema.</Txt>
             <Button kind="soft" onPress={() => void Linking.openSettings()}>Abrir ajustes</Button>
           </>
         )}

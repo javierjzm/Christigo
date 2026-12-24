@@ -23,8 +23,9 @@ export default function WelcomeScreen() {
       <Picture art="caminante" />
       <Shade height="72%" strength={0.92} />
       <ScrollView alwaysBounceVertical={false} contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 18 }]}>
-        <Txt color={OVER.ink} style={styles.name} maxFontSizeMultiplier={1.15} accessibilityRole="header">Faithly</Txt>
-        <Txt color={OVER.ink} style={styles.line} maxFontSizeMultiplier={1.5}>Pregúntale a la Biblia. Léela como una historia.</Txt>
+        <Txt color={OVER.ink} style={styles.name} maxFontSizeMultiplier={1.15} accessibilityRole="header">Christigo</Txt>
+        <Txt color={OVER.ink} style={styles.motto} maxFontSizeMultiplier={1.5}>Tu Biblia como amigo.</Txt>
+        <Txt color={OVER.ink} style={styles.line} maxFontSizeMultiplier={1.5}>Pregúntale lo que quieras. Léela como una historia.</Txt>
         <Button onPress={() => setAsking(true)}>Empezar</Button>
         {signedIn
           ? <Button kind="white" onPress={() => void signOut()}>Salir de esta cuenta</Button>
@@ -38,5 +39,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: OVER.black },
   content: { flexGrow: 1, justifyContent: "flex-end", paddingHorizontal: 22, gap: 12, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   name: { fontFamily: "Gabarito_900Black", fontSize: 64, lineHeight: 68, letterSpacing: -2.8 },
-  line: { fontSize: 20, lineHeight: 27, marginBottom: 12 },
+  motto: { fontFamily: "Gabarito_700Bold", fontSize: 26, lineHeight: 31, marginTop: -6 },
+  line: { fontSize: 18, lineHeight: 25, marginBottom: 12 },
 });

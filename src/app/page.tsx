@@ -28,7 +28,7 @@ export default async function Landing() {
         <div className="max-w-3xl py-10 sm:py-14">
           <h1 className="text-4xl sm:text-6xl">Un pasaje de la Biblia al día, con tiempo para pensarlo</h1>
           <p className="mt-5 max-w-xl text-xl text-muted">
-            Faithly te propone una lectura breve, te cuenta de dónde sale y te deja con una pregunta.
+            Christigo te propone una lectura breve, te cuenta de dónde sale y te deja con una pregunta.
           </p>
         </div>
 

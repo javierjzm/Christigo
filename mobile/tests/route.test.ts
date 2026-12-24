@@ -35,6 +35,21 @@ describe("camino", () => {
     for (const key of Object.keys(TALKS)) expect(stepByKey(key), key).toBeDefined();
     for (const p of PROFILES) expect(new Set(stepsOf(p.id).map((s) => s.title)).size, p.id).toBe(p.count);
   });
+  test("lo empezado no cambia al cambiar o borrar las respuestas", () => {
+    const keys = (topics: string[], begun: string[]) => buildRoute({}, topics, [], begun)[0].steps.map((s) => s.key);
+    const begun = keys(["perdon"], []);
+    expect(keys(["calma", "familia"], begun)).toEqual(begun);
+    expect(keys([], begun)).toEqual(begun);
+    // Un pasaje que ya no existe no deja el camino a medias.
+    expect(keys(["calma"], [begun[0], "retirado/1", begun[1]])).toEqual(keys(["calma"], []));
+  });
+  test("solo dice por qué empezó así mientras siga siendo verdad", () => {
+    const begun = buildRoute({}, ["perdon"], [])[0];
+    const why = (topics: string[]) => buildRoute({}, topics, [], begun.steps.map((s) => s.key))[0];
+    expect(why(["perdon"]).why).toBe(begun.why);
+    expect(why(["calma"]).why).not.toContain("elegiste");
+    expect(why(["calma"]).art).toBe(begun.art);
+  });
   test("las etapas elegidas van detrás, en su orden, y se numeran por etapa", () => {
     const stages = buildRoute({}, ["calma"], ["jonas", "no-existe", "monte"]);
     expect(stages.map((s) => s.id)).toEqual(["inicio", "jonas", "monte"]);

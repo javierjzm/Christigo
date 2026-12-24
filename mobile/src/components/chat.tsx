@@ -217,7 +217,7 @@ function groupTurns(items: Item[]) {
   return turns;
 }
 
-function Message({ item, answers, writing }: { item: Item; answers: Answers; writing: boolean }) {
+export function Message({ item, answers, writing }: { item: Item; answers: Answers; writing: boolean }) {
   const theme = useTheme();
   if (item.kind === "answer") return <Answer content={item.content} writing={writing} />;
   if (item.kind === "prepared") return <Animated.View entering={FadeInDown.duration(260)}><Prepared id={item.id} answers={answers} /></Animated.View>;
@@ -225,7 +225,7 @@ function Message({ item, answers, writing }: { item: Item; answers: Answers; wri
     return (
       <Animated.View entering={FadeInDown.duration(260)} style={styles.answer}>
         <Txt variant="reading">{TALKS[item.step]?.[item.n]?.a}</Txt>
-        <Txt variant="small">Respuesta escrita por Faithly, sin IA.</Txt>
+        <Txt variant="small">Respuesta escrita por Christigo, sin IA.</Txt>
       </Animated.View>
     );
   }
@@ -259,7 +259,7 @@ function Gate() {
     premium: { title: "Tu plan ha terminado", text: "Las preguntas las contesta la IA, que es de Premium. La tuya te espera aquí.", action: "Ver Premium", go: () => router.push("/premium") },
     off: { title: "La IA no está disponible ahora", text: "Puedes seguir con tu camino, la Biblia y las preguntas de abajo, que ya tienen respuesta escrita.", action: "Volver a intentarlo", go: retry },
     limit: { title: `Has hecho las ${MESSAGES_PER_DAY} preguntas de hoy`, text: `Mañana tendrás otras ${MESSAGES_PER_DAY}. Las que ya tienen respuesta escrita no cuentan.`, action: undefined, go: retry },
-    error: { title: "No ha llegado la respuesta", text: blocked.error ? errorText(blocked.error) : "La has detenido antes de que empezara.", action: "Volver a preguntar", go: retry },
+    error: { title: "No ha llegado la respuesta", text: blocked.error ? errorText(blocked.error) : "La has detenido antes de que empezara. Cuenta como una de las de hoy.", action: "Volver a preguntar", go: retry },
   }[blocked.reason];
   return (
     <View style={[styles.gate, { backgroundColor: theme.panel }]} accessibilityLiveRegion="polite">

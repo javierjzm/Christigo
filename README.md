@@ -1,4 +1,6 @@
-# Faithly
+# Christigo
+
+Tu Biblia como amigo.
 
 App de lectura bíblica diaria: un pasaje breve, su contexto y una pregunta para pensar. La app móvil está en
 [`mobile/`](mobile/README.md) (Expo). Esta carpeta contiene su servidor y la versión web (Next.js).
@@ -18,7 +20,7 @@ Para empezar de cero, para la app y borra esa carpeta.
 ## Qué incluye
 
 - Cuentas con correo y contraseña, y recuperación de contraseña
-- Lectura diaria según los temas elegidos, con notas de Faithly o, con Premium, escritas con IA
+- Lectura diaria según los temas elegidos, con notas de Christigo o, con Premium, escritas con IA
 - Racha con dos pausas automáticas por semana, y logros
 - Cinco planes de siete días
 - Biblia Reina-Valera 1909 completa

@@ -1,12 +1,14 @@
 import { TabList, Tabs, TabSlot, TabTrigger } from "expo-router/ui";
 import { StyleSheet, Text } from "react-native";
 import { usePremium } from "@/lib/queries";
+import { useEndNotice } from "@/lib/use-end-notice";
 import { fonts, useTheme } from "@/theme";
 
 /** Pestañas de la vista previa en el navegador. En el teléfono se usan las del sistema. */
 export default function WebTabs() {
   const theme = useTheme();
   const premium = usePremium();
+  useEndNotice();
   const tab = (name: string, href: "/camino" | "/hablar" | "/leer" | "/tu", label: string) => (
     <TabTrigger key={name} name={name} href={href} style={styles.tab}>
       <Text style={{ fontFamily: fonts.bold, fontSize: 15, color: theme.ink }}>{label}</Text>

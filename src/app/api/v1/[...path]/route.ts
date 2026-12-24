@@ -35,6 +35,8 @@ const routes: Record<string, Handler> = {
     return {
       name: user.name,
       email: user.email,
+      /** Falta confirmar la dirección y hay correo configurado para hacerlo. */
+      confirmEmail: Boolean(process.env.SMTP_URL) && !user.emailVerified,
       profile: profile && {
         topics: profile.topics,
         answers: profile.answers,

@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Faithly",
-    "slug": "faithly",
-    "scheme": "faithly",
+    "name": "Christigo",
+    "slug": "christigo",
+    "scheme": "christigo",
     "version": "0.1.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -10,7 +10,7 @@
     "backgroundColor": "#ffffff",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.faithly.lectura",
+      "bundleIdentifier": "app.christigo.lectura",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -19,7 +19,7 @@
       }
     },
     "android": {
-      "package": "app.faithly.lectura",
+      "package": "app.christigo.lectura",
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#d92d12",

@@ -5,7 +5,7 @@ import "./globals.css";
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
 
 export const metadata: Metadata = {
-  title: { default: "Faithly, un pasaje de la Biblia al día", template: "%s | Faithly" },
+  title: { default: "Christigo, tu Biblia como amigo", template: "%s | Christigo" },
   description: "Lee un pasaje breve cada día, con contexto y una pregunta para pensar.",
 };
 export const viewport: Viewport = {

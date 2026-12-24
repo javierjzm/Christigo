@@ -4,6 +4,7 @@ type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 type Options = {
   model: string;
   effort: string;
+  maxPrice: { prompt: number; completion: number };
   messages: ChatMessage[];
   maxTokens: number;
   signal?: AbortSignal;
@@ -26,7 +27,7 @@ async function request(o: Options, stream: boolean) {
       stream,
       reasoning: { effort: o.effort, exclude: true },
       // Las conversaciones pueden revelar creencias: solo proveedores que no las guardan, y de esos el más barato.
-      provider: { zdr: true, data_collection: "deny", sort: "price" },
+      provider: { zdr: true, data_collection: "deny", sort: "price", max_price: o.maxPrice },
       ...(o.schema && { response_format: { type: "json_schema", json_schema: { ...o.schema, strict: true } } }),
     }),
   });

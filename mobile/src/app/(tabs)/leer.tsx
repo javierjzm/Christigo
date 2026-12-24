@@ -10,11 +10,11 @@ import { TabScreen } from "@/components/screen";
 import { Txt } from "@/components/text";
 import { dailyFeed } from "@/lib/feed";
 import { partsDone, PROFILES, type Profile } from "@/lib/profiles";
-import { usePremium } from "@/lib/queries";
-import { buildRoute } from "@/lib/route";
+import { useEnded, usePremium } from "@/lib/queries";
 import { useDay, useReader } from "@/lib/reader";
 import { useDaily } from "@/lib/use-daily";
 import { useIsDone } from "@/lib/use-plan-days";
+import { useRoute } from "@/lib/use-route";
 import { GUTTER, useTheme } from "@/theme";
 
 export default function ReadScreen() {
@@ -42,15 +42,17 @@ export default function ReadScreen() {
 /** Con el camino por contratar: dónde está, sin repetirlo en cada pantalla. */
 function Waiting() {
   const theme = useTheme();
-  const { answers, topics } = useReader();
-  const [first] = buildRoute(answers, topics, []);
+  const { stages, next } = useRoute();
+  const ended = useEnded() !== null;
+  const title = ended ? "Tu camino sigue guardado" : "Tu camino está listo";
+  const text = ended ? "Vuelve a Premium para seguir donde lo dejaste." : "Con Premium, paso a paso y con una IA a la que preguntar.";
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel="Tu camino está listo. Con Premium, paso a paso y con una IA a la que preguntar" onPress={() => router.push("/premium")}
+    <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${text}`} onPress={() => router.push("/premium")}
       style={({ pressed }) => [styles.waiting, { backgroundColor: theme.panel }, pressed && styles.pressed]}>
-      <Medal art={first.art} size={52} />
+      <Medal art={ended && next ? next.art : stages[0].art} size={52} />
       <View style={styles.words}>
-        <Txt variant="strong">Tu camino está listo</Txt>
-        <Txt variant="small">Con Premium, paso a paso y con una IA a la que preguntar.</Txt>
+        <Txt variant="strong">{title}</Txt>
+        <Txt variant="small">{text}</Txt>
       </View>
       <Icon name="forward" color={theme.muted} size={18} />
     </Pressable>

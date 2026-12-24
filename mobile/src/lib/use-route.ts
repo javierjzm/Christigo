@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef } from "react";
 import { topicById } from "@/data/topics";
 import { say } from "@/components/toast";
 import { createStore, markPart, useReadParts, useStore } from "./local";
-import { useMe, usePlanDays, useSavePlanDay, useSaveRoute } from "./queries";
+import { useMe, usePlanDays, usePremium, useSavePlanDay, useSaveRoute } from "./queries";
 import { useDay, useReader } from "./reader";
 import { buildRoute, missingInAccount, nextStep, propose } from "./route";
 import { ServerError } from "./server";
@@ -16,6 +16,8 @@ const pending = createStore<string[]>("verso.etapas", []);
 /** Paso ya leído al que le falta la conversación. */
 const read = createStore<string | null>("verso.leido", null);
 export const setRead = read.set;
+/** Claves de los primeros pasos desde que se empieza el camino. */
+const begun = createStore<string[]>("verso.inicio", []);
 
 /** Etapas añadidas al camino, sin contar los primeros pasos. */
 export function useChosen() {
@@ -42,7 +44,7 @@ export function useRoute() {
   const last = useStore(latest);
   const half = useStore(read);
   const day = useDay();
-  const stages = buildRoute(answers, topics, chosen);
+  const stages = buildRoute(answers, topics, chosen, useStore(begun));
   const next = nextStep(stages, done);
   return {
     stages, done, next,
@@ -53,6 +55,15 @@ export function useRoute() {
     today: last?.date === day && last.step,
     proposals: propose(answers, topics, chosen, done),
   };
+}
+
+/** Fija los primeros pasos en cuanto se empiezan: cambiar las respuestas no borra lo andado. */
+export function useKeepStart() {
+  const premium = usePremium();
+  const { stages, done } = useRoute();
+  const keys = stages[0].steps.map((s) => s.key);
+  const code = premium && keys.some(done) ? keys.join() : "";
+  useEffect(() => { if (code && code !== begun.get().join()) begun.set(code.split(",")); }, [code]);
 }
 
 /** Si hoy ya se ha leído algo hasta el final. */

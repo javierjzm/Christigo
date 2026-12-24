@@ -62,7 +62,7 @@ export const Answer = memo(function Answer({ content, writing }: { content: stri
   );
 });
 
-/** Respuesta escrita por Faithly, ajustada a cómo ha pedido la persona que le contesten. */
+/** Respuesta escrita por Christigo, ajustada a cómo ha pedido la persona que le contesten. */
 export const Prepared = memo(function Prepared({ id, answers }: { id: string; answers: Answers }) {
   const q = questionById(id);
   if (!q) return null;
@@ -72,7 +72,7 @@ export const Prepared = memo(function Prepared({ id, answers }: { id: string; an
       <Thread links={q.links} />
       {(answers.dispute || answers.style !== "directo") && <Dispute text={q.dispute} />}
       {answers.style === "preguntas" && <Txt variant="reading">{q.closing}</Txt>}
-      <Txt variant="small">Respuesta escrita por Faithly, sin IA.</Txt>
+      <Txt variant="small">Respuesta escrita por Christigo, sin IA.</Txt>
     </View>
   );
 });

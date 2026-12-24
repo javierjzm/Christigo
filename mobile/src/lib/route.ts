@@ -2,7 +2,7 @@ import { planById, STORY_PARTS } from "@/data/plans";
 import type { Answers } from "@/data/quiz";
 import { topicById } from "@/data/topics";
 import { TOPIC_ART, type ArtId } from "./art";
-import { partsDone, profileById, PROFILES, stepsOf, topicStep, type Profile, type Step } from "./profiles";
+import { partsDone, profileById, PROFILES, stepByKey, stepsOf, topicStep, type Profile, type Step } from "./profiles";
 
 export type Stage = { id: string; name: string; why: string; art: ArtId; steps: Step[] };
 
@@ -11,20 +11,23 @@ const list = (names: string[]) => names.length < 2 ? names.join("") : `${names.s
 /** Sin temas elegidos, el que mejor encaja con lo que ha contado. */
 const topicFor = (a: Answers) => (a.mood === "duras" || a.motive === "momento" ? "consuelo" : a.mood === "cambio" ? "decisiones" : "calma");
 
-/** Primera etapa: tres pasajes cortos de los temas elegidos. */
-function start(answers: Answers, topics: string[]): Stage {
-  const chosen = topics.filter((t) => topicById(t));
-  const ids = chosen.length ? chosen : [topicFor(answers)];
+/** Primera etapa: tres pasajes cortos de los temas elegidos. Si ya se empezó con otros ("begun"), siguen siendo esos. */
+function start(answers: Answers, topics: string[], begun: string[]): Stage {
+  const wanted = topics.filter((t) => topicById(t));
+  const ids = wanted.length ? wanted : [topicFor(answers)];
+  const kept = begun.flatMap((key) => stepByKey(key) ?? []);
+  const steps = kept.length === 3 ? kept : [0, 1, 2].flatMap((i) => topicStep(ids[i % ids.length], Math.floor(i / ids.length)) ?? []);
+  const from = [...new Set(steps.map((s) => s.key.split("/")[0]))];
   return {
-    id: "inicio", name: "Primeros pasos", art: TOPIC_ART[ids[0]],
-    why: chosen.length ? `Tres pasajes cortos, porque elegiste ${list(chosen.map((t) => topicById(t)!.name.toLowerCase()))}.` : "Tres pasajes cortos para cogerle el aire.",
-    steps: [0, 1, 2].flatMap((i) => topicStep(ids[i % ids.length], Math.floor(i / ids.length)) ?? []),
+    id: "inicio", name: "Primeros pasos", art: TOPIC_ART[from[0]],
+    why: from.every((t) => wanted.includes(t)) ? `Tres pasajes cortos, porque elegiste ${list(from.map((t) => topicById(t)!.name.toLowerCase()))}.` : "Tres pasajes cortos para cogerle el aire.",
+    steps,
   };
 }
 
 /** El camino: los primeros pasos y las etapas que la persona ha ido eligiendo, en ese orden. */
-export function buildRoute(answers: Answers, topics: string[], chosen: string[]): Stage[] {
-  return [start(answers, topics), ...chosen.flatMap((id): Stage[] => {
+export function buildRoute(answers: Answers, topics: string[], chosen: string[], begun: string[] = []): Stage[] {
+  return [start(answers, topics, begun), ...chosen.flatMap((id): Stage[] => {
     const p = profileById(id);
     return p ? [{ id, name: p.name, why: p.about, art: p.art, steps: stepsOf(id) }] : [];
   })];

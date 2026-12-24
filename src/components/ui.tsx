@@ -4,7 +4,7 @@ import { formatRef, getPassage } from "@/lib/bible";
 export function Logo({ href }: { href: string }) {
   return (
     <Link href={href} className="font-text text-2xl font-bold text-ink no-underline">
-      Faithly
+      Christigo
     </Link>
   );
 }

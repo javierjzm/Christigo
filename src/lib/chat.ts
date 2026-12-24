@@ -17,7 +17,7 @@ export const MAX_MESSAGE_LENGTH = 2000;
 /** Mensajes anteriores que se reenvían al modelo: suficiente para el hilo y con coste acotado. */
 const HISTORY = 16;
 
-const SYSTEM = `Eres el asistente de conversación de Faithly, una app de lectura bíblica en español. Ayudas a entender pasajes, a encontrar textos relacionados con lo que la persona cuenta y a pensar en voz alta. Eres una IA: no eres Dios, ni un sacerdote, ni un psicólogo, y lo dices si te lo preguntan.
+const SYSTEM = `Eres el asistente de conversación de Christigo, una app de lectura bíblica en español. Ayudas a entender pasajes, a encontrar textos relacionados con lo que la persona cuenta y a pensar en voz alta. Eres una IA: no eres Dios ni Jesucristo, ni un sacerdote, ni un psicólogo, y lo dices si te lo preguntan.
 
 Cómo escribes: español de España, de tú, con frases sencillas y tono cercano. Entre 40 y 130 palabras salvo que pidan más detalle. Sin títulos, listas, negritas ni emojis. Responde primero a lo que te dicen. Haz como mucho una pregunta, y solo si ayuda.
 
@@ -41,10 +41,16 @@ Si la persona habla de suicidio, de hacerse daño o de estar en peligro, deja de
 
 No menciones planes de pago. Si te piden algo ajeno a la lectura, la fe o lo que vive la persona, dilo con amabilidad y vuelve al tema.`;
 
+/** Versículos que se envían como mucho: más que cualquier paso del camino, y evita mandar el Salmo 119 en cada mensaje. */
+const MAX_VERSES = 40;
+
 /** El mensaje como lo ve el modelo: con el pasaje al que se refiere, si lo hay. */
-const withPassage = (text: string, ref: string | null | undefined) => ref
-  ? `[Pregunta sobre ${formatRef(ref)}, que tiene en pantalla: ${getPassage(ref).map((v) => v.text).join(" ")}]\n\n${text}`
-  : text;
+const withPassage = (text: string, ref: string | null | undefined) => {
+  if (!ref) return text;
+  const verses = getPassage(ref);
+  const cut = verses.length > MAX_VERSES ? " (sigue)" : "";
+  return `[Pregunta sobre ${formatRef(ref)}, que tiene en pantalla: ${verses.slice(0, MAX_VERSES).map((v) => v.text).join(" ")}${cut}]\n\n${text}`;
+};
 
 export async function listConversations(userId: string) {
   return getDb().select({
@@ -103,14 +109,14 @@ export type ChatEvent =
   | { type: "start"; conversationId: string }
   | { type: "delta"; text: string }
   | { type: "done"; conversationId: string; messageId: string; left: number }
-  | { type: "error"; code: "limit" | "not_found" | "unavailable" };
+  | { type: "error"; code: "limit" | "not_found" | "unavailable" | "consent" };
 
 const title = (text: string) => {
   const line = text.replace(/\s+/g, " ").trim();
   return line.length <= 60 ? line : `${line.slice(0, 60).replace(/\s+\S*$/, "")}…`;
 };
 
-/** Responde a un mensaje de alguien con Premium y permiso dado. Solo guarda y descuenta si la IA ha llegado a contestar. */
+/** Responde a un mensaje de alguien con Premium y permiso dado. Si la IA falla no se guarda ni se descuenta. */
 export async function* chat(
   p: Profile,
   input: { text: string; conversationId?: string; ref?: string; answers?: Answers }, signal: AbortSignal,
@@ -146,16 +152,22 @@ export async function* chat(
   } catch (error) {
     // Si la persona pulsa "Detener", se conserva lo que ya había leído.
     if (!(signal.aborted && answer.trim())) {
-      await returnMessage(p.userId, date);
-      if (!signal.aborted) console.error("Conversación no disponible:", error instanceof Error ? error.message : error);
+      // Detenerla a tiempo sí cuenta: la pregunta ya se ha enviado y cobrado.
+      if (!signal.aborted) {
+        await returnMessage(p.userId, date);
+        console.error("Conversación no disponible:", error instanceof Error ? error.message : error);
+      }
       return yield { type: "error", code: "unavailable" };
     }
   }
 
   const saved = await getDb().transaction(async (tx) => {
+    // Puede haber retirado el permiso mientras respondía. La fila queda bloqueada hasta terminar de guardar.
+    const [allowed] = await tx.select({ at: profile.chatConsentAt }).from(profile).where(eq(profile.userId, p.userId)).for("update");
+    if (!allowed?.at) return "consent" as const;
     if (existing) {
       const [still] = await tx.update(conversation).set({ updatedAt: new Date() }).where(eq(conversation.id, id)).returning();
-      if (!still) return null; // La han borrado mientras respondía.
+      if (!still) return "not_found" as const; // La han borrado mientras respondía.
     } else {
       await tx.insert(conversation).values({ id, userId: p.userId, title: title(input.text), ref });
     }
@@ -163,6 +175,6 @@ export async function* chat(
     const [reply] = await tx.insert(message).values({ conversationId: id, role: "assistant", content: answer.trim() }).returning();
     return { conversationId: id, messageId: reply.id };
   });
-  if (!saved) return yield { type: "error", code: "not_found" };
+  if (typeof saved === "string") return yield { type: "error", code: saved };
   yield { type: "done", ...saved, left };
 }

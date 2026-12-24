@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useOffer } from "@/lib/offer";
 import { usePremium } from "@/lib/queries";
 import { useNeedsQuiz } from "@/lib/reader";
+import { useSession } from "@/lib/session";
 import { useTalk } from "@/lib/talk";
 
 /** Entrada: al abrir la app, al entrar y al salir, lleva a la pantalla que toca. */
@@ -10,8 +11,10 @@ export default function Entry() {
   const needsQuiz = useNeedsQuiz();
   const premium = usePremium();
   const offer = useOffer();
+  const { expired } = useSession();
   // Con una pregunta a medias se vuelve a ella, no al principio.
   const waiting = useTalk().blocked !== null;
+  if (expired !== null) return <Go to="/entrar?motivo=caducada" />;
   return <Go to={needsQuiz ? "/inicio" : premium ? waiting ? "/hablar" : "/camino" : offer ? "/oferta" : "/leer"} />;
 }
 

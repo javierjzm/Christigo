@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
 import { Linking, StyleSheet, type TextInputInstance } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
@@ -7,13 +7,14 @@ import { Field } from "@/components/field";
 import { ErrorNote } from "@/components/state";
 import { Txt } from "@/components/text";
 import { setOffer } from "@/lib/offer";
-import { SERVER, ServerError } from "@/lib/server";
+import { SERVER } from "@/lib/server";
 import { useSession } from "@/lib/session";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
 
 const REASONS: Record<string, string> = {
   guardar: "Los versículos que guardes van a tu cuenta, para que no se pierdan si cambias de teléfono.",
   plan: "El plan va con tu cuenta: así lo tienes en todos tus teléfonos. El pago lo confirmas después.",
+  caducada: "Tu sesión ha caducado. Entra otra vez y sigues donde estabas: lo que has leído continúa en este teléfono.",
 };
 
 export default function SignInScreen() {
@@ -21,9 +22,10 @@ export default function SignInScreen() {
   const theme = useTheme();
   const session = useSession();
   const reason = REASONS[params.motivo ?? ""];
+  const again = params.motivo === "caducada";
   const [creating, setCreating] = useState(params.modo === "crear");
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(again ? session.expired ?? "" : "");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
@@ -43,13 +45,12 @@ export default function SignInScreen() {
     } catch (e) {
       setError(e);
       setBusy(false);
-      if (e instanceof ServerError && e.code === "confirm_email") setCreating(false);
     }
   };
 
   return (
     <KeyboardAwareScrollView style={{ backgroundColor: theme.page }} contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled" bottomOffset={90}>
-      <Txt variant="display">{creating ? "Crear cuenta" : "Entrar"}</Txt>
+      <Txt variant="display">{again ? "Vuelve a entrar" : creating ? "Crear cuenta" : "Entrar"}</Txt>
       {reason && <Txt>{reason}</Txt>}
       {creating && (
         <Field label="Nombre" hint="Como quieres que te llamemos" value={name} onChangeText={setName} autoComplete="given-name" textContentType="givenName"
@@ -63,7 +64,8 @@ export default function SignInScreen() {
       <Button busy={busy} disabled={!complete} onPress={() => void submit()}>{creating ? "Crear cuenta" : "Entrar"}</Button>
       {creating && <Button kind="text" onPress={() => void Linking.openURL(`${SERVER}/privacidad`)}>Cómo tratamos tus datos</Button>}
       {!creating && <Button kind="text" onPress={() => void Linking.openURL(`${SERVER}/recuperar`)}>He olvidado la contraseña</Button>}
-      <Button kind="text" onPress={() => { setCreating(!creating); setError(null); }}>{creating ? "Ya tengo cuenta" : "Crear una cuenta nueva"}</Button>
+      {again ? <Button kind="text" disabled={busy} onPress={() => { session.stayOut(); router.replace("/"); }}>Seguir sin entrar, solo para leer</Button>
+        : <Button kind="text" onPress={() => { setCreating(!creating); setError(null); }}>{creating ? "Ya tengo cuenta" : "Crear una cuenta nueva"}</Button>}
     </KeyboardAwareScrollView>
   );
 }

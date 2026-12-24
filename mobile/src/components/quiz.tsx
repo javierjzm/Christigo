@@ -199,7 +199,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
       <>
         <Txt ref={title} variant="display">¿Guardo tus respuestas?</Txt>
         <Txt>Dicen cosas de tus creencias y de cómo estás. Solo sirven para adaptar lo que te cuento, y puedes verlas, cambiarlas o borrarlas cuando quieras en la pestaña Tú.</Txt>
-        <Txt color={theme.muted}>{signedIn ? "Se guardan en tu cuenta." : "Se guardan en este teléfono y, si creas una cuenta, también en ella."}</Txt>
+        <Txt color={theme.muted}>{signedIn ? "Se guardan en tu cuenta." : "Se guardan en este teléfono y, si creas una cuenta, también en ella."} Si las usas solo hoy, se borran cuando abras la app otro día.</Txt>
         <ErrorNote error={error} />
       </>
     );

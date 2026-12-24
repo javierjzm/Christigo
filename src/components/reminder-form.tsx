@@ -28,11 +28,11 @@ export function ReminderForm({ hour, publicKey }: { hour: number | null; publicK
       ?? (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: publicKey }));
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const ok = await enableReminder({ hour: selected, timeZone, device: JSON.parse(JSON.stringify(device)) });
-    return ok ? "Recordatorio guardado." : "Este navegador usa un servicio de avisos que Faithly no admite.";
+    return ok ? "Recordatorio guardado." : "Este navegador usa un servicio de avisos que Christigo no admite.";
   });
 
   if (!supported) {
-    return <p>Este navegador no admite avisos. En iPhone, añade Faithly a la pantalla de inicio y ábrelo desde ahí.</p>;
+    return <p>Este navegador no admite avisos. En iPhone, añade Christigo a la pantalla de inicio y ábrelo desde ahí.</p>;
   }
   return (
     <div className="grid justify-items-start gap-4">

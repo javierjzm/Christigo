@@ -1,6 +1,7 @@
 import { NativeTabs } from "expo-router/native-tabs";
 import { usePremium } from "@/lib/queries";
 import { useOpenNotice } from "@/lib/use-open-notice";
+import { useEndNotice } from "@/lib/use-end-notice";
 import { fonts, useTheme } from "@/theme";
 
 /** Sin Premium quedan Leer y Tú: el camino y las preguntas son del plan. */
@@ -8,6 +9,7 @@ export default function TabsLayout() {
   const theme = useTheme();
   const hidden = !usePremium();
   useOpenNotice();
+  useEndNotice();
   return (
     <NativeTabs tintColor={theme.mark} labelStyle={{ fontFamily: fonts.bold }}>
       <NativeTabs.Trigger name="camino" hidden={hidden}>

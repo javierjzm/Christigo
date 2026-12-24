@@ -13,7 +13,7 @@ export const SERVER = serverUrl();
 
 export type ErrorCode =
   | "offline" | "unauthorized" | "no_profile" | "consent" | "limit" | "premium" | "invalid"
-  | "not_found" | "unavailable" | "expired" | "server" | "too_many" | "confirm_email";
+  | "not_found" | "unavailable" | "expired" | "server" | "too_many";
 
 export class ServerError extends Error {
   constructor(public code: ErrorCode | (string & {})) { super(code); }
@@ -58,7 +58,7 @@ export async function api<T>(schema: z.ZodType<T>, method: string, path: string,
 }
 
 const messages: Record<string, string> = {
-  offline: "No hay conexión con Faithly. Comprueba tu red y vuelve a intentarlo.",
+  offline: "No hay conexión con Christigo. Comprueba tu red y vuelve a intentarlo.",
   limit: "Has llegado al límite de hoy.",
   premium: "Este plan forma parte de Premium.",
   consent: "Hace falta tu permiso para guardar tus respuestas.",
@@ -70,11 +70,9 @@ const messages: Record<string, string> = {
   INVALID_EMAIL: "Revisa el correo: falta algo.",
   PASSWORD_TOO_SHORT: "La contraseña necesita al menos ocho caracteres.",
   INVALID_PASSWORD: "La contraseña no es correcta.",
-  EMAIL_NOT_VERIFIED: "Confirma tu correo con el enlace que te acabamos de enviar y vuelve a entrar.",
-  confirm_email: "Te hemos enviado un enlace. Ábrelo para confirmar tu correo y después entra con tu contraseña.",
   too_many: "Demasiados intentos. Espera un minuto y vuelve a probar.",
 };
 export function errorText(error: unknown) {
   const code = error instanceof ServerError ? error.code : "";
-  return messages[code] ?? "Algo ha fallado en Faithly. Vuelve a intentarlo en un momento.";
+  return messages[code] ?? "Algo ha fallado en Christigo. Vuelve a intentarlo en un momento.";
 }

@@ -10,36 +10,38 @@ import { sendMail } from "./mail";
 
 function create() {
   return betterAuth({
-    appName: "Faithly",
+    appName: "Christigo",
     baseURL: appUrl(),
     secret: authSecret(),
     database: drizzleAdapter(getDb(), { provider: "pg", schema }),
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 8,
-      requireEmailVerification: Boolean(process.env.SMTP_URL),
+      // Confirmar el correo no frena la entrada: quien está contratando no debe salir de la app.
+      // Las cuentas en masa no gastan nada, porque la IA solo funciona con Premium.
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user, url }) => {
         // Sin await: el tiempo de respuesta no debe revelar si la cuenta existe.
         void sendMail(
           user.email,
-          "Cambia tu contraseña de Faithly",
+          "Cambia tu contraseña de Christigo",
           `Abre este enlace para elegir una contraseña nueva:\n${url}\n\nSi no lo has pedido, ignora este mensaje.`,
         ).catch((error) => console.error("No se pudo enviar el correo", error));
       },
     },
-    // Con correo configurado hay que confirmar la dirección: frena las cuentas en masa, que gastarían IA.
+    // Se confirma después, para poder recuperar la cuenta. La app lo recuerda mientras falte.
     emailVerification: {
       sendOnSignUp: Boolean(process.env.SMTP_URL),
-      sendOnSignIn: true,
       sendVerificationEmail: async ({ user, url }) => {
         void sendMail(
           user.email,
-          "Confirma tu correo en Faithly",
-          `Abre este enlace para confirmar tu correo:\n${url}\n\nDespués vuelve a Faithly y entra con tu contraseña. Si no has creado una cuenta, ignora este mensaje.`,
+          "Confirma tu correo en Christigo",
+          `Abre este enlace para confirmar tu correo:\n${url}\n\nAsí podrás recuperar tu cuenta si olvidas la contraseña. Si no has creado una cuenta, ignora este mensaje.`,
         ).catch((error) => console.error("No se pudo enviar el correo", error));
       },
     },
+    // Un año desde el último uso: quien vuelve tras unas semanas, avisado por la app, no debe encontrarse fuera.
+    session: { expiresIn: 365 * 24 * 60 * 60, updateAge: 24 * 60 * 60 },
     user: {
       deleteUser: {
         enabled: true,

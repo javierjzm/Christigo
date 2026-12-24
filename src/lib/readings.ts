@@ -50,7 +50,7 @@ export async function getDaily(p: Profile, premium: boolean): Promise<Reading> {
 
 /**
  * Si cambian los temas y la lectura de hoy sigue sin leer, pasa a uno de los nuevos. Usa la nota de
- * Faithly: con la de IA, cambiar de tema muchas veces gastaría sin límite.
+ * Christigo: con la de IA, cambiar de tema muchas veces gastaría sin límite.
  */
 export async function followTopics(userId: string) {
   const p = await findProfile(userId);

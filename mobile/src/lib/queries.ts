@@ -3,13 +3,14 @@ import { getCalendars } from "expo-localization";
 import { z } from "zod";
 import { readAnswers, type Answers } from "@/data/quiz";
 import { useSession } from "./session";
-import { api } from "./server";
+import { api, request } from "./server";
 
 /** Una opción que esta versión de la app no conoce se ignora. */
 const Answered = z.unknown().transform((value) => readAnswers(value).answers);
 const Me = z.object({
   name: z.string(),
   email: z.string(),
+  confirmEmail: z.boolean().default(false),
   profile: z.object({ topics: z.array(z.string()), answers: Answered, route: z.array(z.string()), aiConsent: z.boolean(), chatConsent: z.boolean() }).nullable(),
   premium: z.boolean(),
   subscription: z.object({
@@ -40,10 +41,18 @@ function useAccount<T>(key: string, schema: z.ZodType<T>, enabled = true) {
 export const useMe = () => useAccount("me", Me);
 /** Con Premium hay camino, IA y todos los recorridos. Sin él, la app es para leer. */
 export const usePremium = () => useMe().data?.premium ?? false;
+/** El plan que tuvo quien ya no tiene Premium. */
+export const useEnded = () => {
+  const me = useMe().data;
+  return me && !me.premium ? me.subscription : null;
+};
 export const useFavorites = () => useAccount("favorites", Favorites, useMe().data?.profile != null);
 export const usePlanDays = () => useAccount("plans", PlanDays, useMe().data?.profile != null);
 export const useConversations = (enabled: boolean) => useAccount("conversations", Conversations, enabled);
 export const fetchConversation = (id: string) => api(Conversation, "GET", `conversations/${id}`);
+
+/** Para releer una conversación. Al empezar por "conversations" no se copia al teléfono. */
+export const useConversation = (id: string) => useQuery({ queryKey: ["conversations", id], queryFn: () => fetchConversation(id), enabled: id !== "" });
 
 /** Mutación que actualiza la caché con la respuesta y refresca lo que depende de ella. */
 function useSend<Input, Output>(send: (input: Input) => Promise<Output>, key: string | null, refresh: string[]) {
@@ -102,6 +111,8 @@ export function useChatConsent() {
 }
 export const useDeleteConversation = () =>
   useSend((id: string) => api(Done, "DELETE", `conversations/${id}`), null, ["conversations"]);
+export const useConfirmEmail = () =>
+  useMutation({ mutationFn: (email: string) => request("/api/auth/send-verification-email", { method: "POST", body: { email } }) });
 export const useReport = () =>
   useSend((input: { content: string; reason: string }) => api(Done, "POST", "reports", input), null, []);
 

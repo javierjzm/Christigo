@@ -9,11 +9,11 @@ export async function exportData() {
   if (Platform.OS === "web") {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([content], { type: "application/json" }));
-    link.download = "faithly-datos.json";
+    link.download = "christigo-datos.json";
     link.click();
     return;
   }
-  const file = new File(Paths.cache, "faithly-datos.json");
+  const file = new File(Paths.cache, "christigo-datos.json");
   file.create({ overwrite: true });
   file.write(content);
   try {

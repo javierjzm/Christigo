@@ -41,7 +41,7 @@ export function PreferencesForm({ topics, selected = [], aiConsent = false, aiAv
       {chosen.length > 0 && (
         <label className="check">
           <input type="checkbox" name="topicsConsent" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          <span>Permito que Faithly guarde estos temas para elegir mis lecturas. Pueden dar pistas sobre mis creencias, y puedo borrarlos cuando quiera.</span>
+          <span>Permito que Christigo guarde estos temas para elegir mis lecturas. Pueden dar pistas sobre mis creencias, y puedo borrarlos cuando quiera.</span>
         </label>
       )}
       {aiAvailable && (

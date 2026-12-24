@@ -6,12 +6,13 @@ import { Block, StackScreen } from "@/components/screen";
 import { ErrorNote } from "@/components/state";
 import { Txt } from "@/components/text";
 import { exportData } from "@/lib/export-data";
-import { useMe } from "@/lib/queries";
+import { useConfirmEmail, useMe } from "@/lib/queries";
 import { useSession } from "@/lib/session";
 
 export default function AccountScreen() {
   const me = useMe().data;
   const { signOut, deleteAccount } = useSession();
+  const confirm = useConfirmEmail();
   const [deleting, setDeleting] = useState(false);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<"export" | "delete" | "leave" | null>(null);
@@ -29,9 +30,17 @@ export default function AccountScreen() {
         <Txt>{me?.email}</Txt>
         <Button kind="soft" busy={busy === "leave"} onPress={() => void run("leave", signOut)}>Cerrar sesión</Button>
       </Block>
+      {me?.confirmEmail && (
+        <Block>
+          <Txt variant="heading">Confirma tu correo</Txt>
+          <Txt>{confirm.isSuccess ? `Enlace enviado a ${me.email}. Si no lo ves, mira en el correo no deseado.` : "Abre el enlace que te enviamos. Así podrás recuperar la cuenta si olvidas la contraseña."}</Txt>
+          <ErrorNote error={confirm.error} />
+          {!confirm.isSuccess && <Button kind="soft" busy={confirm.isPending} onPress={() => confirm.mutate(me.email)}>Enviar otro enlace</Button>}
+        </Block>
+      )}
       <Block>
         <Txt variant="heading">Tus datos</Txt>
-        <Txt>Un archivo con todo lo que Faithly guarda de ti: respuestas, lecturas, guardados, planes y conversaciones.</Txt>
+        <Txt>Un archivo con todo lo que Christigo guarda de ti: respuestas, lecturas, guardados, planes y conversaciones.</Txt>
         {error?.from === "export" && <ErrorNote error={error.cause} />}
         <Button kind="soft" busy={busy === "export"} onPress={() => void run("export", exportData)}>Descargar mis datos</Button>
       </Block>

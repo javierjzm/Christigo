@@ -51,7 +51,7 @@ async function sendTo(userId: string, message: { title: string; body: string; ur
 }
 
 export const sendTestReminder = (userId: string) =>
-  sendTo(userId, { title: "Faithly", body: "Los recordatorios funcionan en este dispositivo.", url: "/hoy" });
+  sendTo(userId, { title: "Christigo", body: "Los recordatorios funcionan en este dispositivo.", url: "/hoy" });
 
 export async function runReminders(now = new Date()) {
   const db = getDb();

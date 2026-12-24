@@ -10,7 +10,6 @@ const MESSAGES: Record<string, string> = {
   PASSWORD_TOO_LONG: "La contraseña es demasiado larga.",
   INVALID_EMAIL: "Revisa el correo, parece incompleto.",
   INVALID_PASSWORD: "La contraseña no es correcta.",
-  EMAIL_NOT_VERIFIED: "Confirma tu correo con el enlace que te acabamos de enviar y vuelve a entrar.",
   INVALID_TOKEN: "El enlace ha caducado. Pide uno nuevo.",
 };
 

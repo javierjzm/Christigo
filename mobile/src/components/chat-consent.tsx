@@ -15,7 +15,7 @@ export function ChatConsent({ onAllowed }: { onAllowed: () => void }) {
       <Txt variant="heading">Antes de contestarte</Txt>
       <Txt>Responde una inteligencia artificial, no una persona. Puede equivocarse y no sustituye a un profesional.</Txt>
       <Txt>Lo que escribas, el pasaje y tus respuestas al cuestionario, incluida tu relación con la fe si la has contado, se envían a un proveedor que no los conserva ni los usa para entrenar. No le damos tu nombre ni tu correo.</Txt>
-      <Txt>Faithly guarda las conversaciones en tu cuenta para que puedas volver a ellas. Pueden hablar de tus creencias, por eso necesitamos tu permiso. Si lo retiras, se borran.</Txt>
+      <Txt>Christigo guarda las conversaciones en tu cuenta para que puedas volver a ellas. Pueden hablar de tus creencias, por eso necesitamos tu permiso. Si lo retiras, se borran.</Txt>
       <ErrorNote error={consent.error} />
       <Button busy={consent.isPending} onPress={() => consent.mutate(true, { onSuccess: onAllowed })}>Dar permiso y preguntar</Button>
       <Button kind="text" onPress={() => void Linking.openURL(`${SERVER}/privacidad`)}>Leer la política de privacidad</Button>

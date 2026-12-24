@@ -29,7 +29,7 @@ export default function YouScreen() {
         {premium ? <Known /> : <Free />}
         {signedIn && <Saved />}
       </View>
-      {premium && <Row title="Conversaciones" onPress={() => router.push("/conversaciones")} />}
+      {(premium || me?.profile?.chatConsent) && <Row title="Conversaciones" onPress={() => router.push("/conversaciones")} />}
       <Txt variant="heading" style={styles.group}>Ajustes</Txt>
       <Row title="Versículo diario" value={reminder ?? "No"} onPress={() => router.push("/recordatorio")} />
       {!premium && source !== "none" && <Row title="Tus respuestas" onPress={() => router.push("/respuestas")} />}
@@ -56,7 +56,7 @@ function Free() {
   const theme = useTheme();
   return (
     <View style={[styles.known, { backgroundColor: theme.panel }]}>
-      <Txt variant="heading">Faithly gratis</Txt>
+      <Txt variant="heading">Christigo gratis</Txt>
       <Txt>Lees la Biblia entera, las historias y los pasajes de hoy.</Txt>
       <Txt>Premium añade tu camino a medida y una IA a la que preguntar.</Txt>
       <Button kind="soft" style={{ backgroundColor: theme.page }} onPress={() => router.push("/premium")}>Ver Premium</Button>

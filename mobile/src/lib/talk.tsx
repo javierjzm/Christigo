@@ -4,7 +4,7 @@ import { questionById } from "@/data/questions";
 import { TALKS } from "@/data/talks";
 import { chatStream } from "./chat-stream";
 import { stepByKey } from "./profiles";
-import { fetchConversation, useMe, type Me } from "./queries";
+import { fetchConversation, useMe, type Conversation, type Me } from "./queries";
 import { useReader } from "./reader";
 import { ServerError } from "./server";
 import { useSession } from "./session";
@@ -44,6 +44,10 @@ type Talk = {
   forget: (id: string) => void;
 };
 const Context = createContext<Talk | null>(null);
+
+/** Un mensaje guardado, como se enseña en la conversación. */
+export const toItem = (m: Conversation["messages"][number]): Item => m.role === "user"
+  ? { key: m.id, kind: "me", text: m.content, quote: m.ref ?? undefined } : { key: m.id, kind: "answer", content: m.content };
 
 let count = 0;
 const newKey = () => `t${++count}`;
@@ -129,7 +133,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
       } else {
         // El servidor no ha guardado nada: la pregunta queda a la espera de reintentar.
         setItems((list) => list.filter((i) => i.key !== key));
-        const code = (["limit", "premium"] as const).find((c) => error instanceof ServerError && error.code === c);
+        const code = (["limit", "premium", "consent"] as const).find((c) => error instanceof ServerError && error.code === c);
         setBlocked({ text, quote: about, reason: code ?? "error", error: controller.signal.aborted ? undefined : error });
       }
     }
@@ -158,7 +162,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
   const ask = (raw: string, about?: string) => {
     const text = raw.trim();
     if (!text || busy) return;
-    // Lo escrito por Faithly no pasa por la IA: mientras no haya contestado ella, se le dice de qué pasaje se habla.
+    // Lo escrito por Christigo no pasa por la IA: mientras no haya contestado ella, se le dice de qué pasaje se habla.
     const last = items.at(-1);
     const shown = about ?? quote ?? undefined;
     const context = shown ?? (last?.kind === "prepared" ? questionById(last.id)?.links[0].ref : last?.kind !== "answer" && topic ? stepByKey(topic)?.ref : undefined);
@@ -194,8 +198,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
         .then((found) => {
           if (mine !== session.current) return;
           conversation.current = id;
-          setItems(found.messages.map((m) => m.role === "user"
-            ? { key: m.id, kind: "me", text: m.content, quote: m.ref ?? undefined } : { key: m.id, kind: "answer", content: m.content }));
+          setItems(found.messages.map(toItem));
         })
         .catch((error: unknown) => { if (mine === session.current) setFailure({ id, error }); })
         .finally(() => { if (mine === session.current) setStatus("idle"); });

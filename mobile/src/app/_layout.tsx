@@ -15,12 +15,12 @@ import { Failure, Loading } from "@/components/state";
 import { Toast } from "@/components/toast";
 import { useMe, usePremium } from "@/lib/queries";
 import { followAppState, persistOptions, queryClient } from "@/lib/query-client";
-import { useCreateProfile, useHasLocalQuiz, useNeedsQuiz } from "@/lib/reader";
+import { useCreateProfile, useForgetYesterday, useHasLocalQuiz, useNeedsQuiz } from "@/lib/reader";
 import { setUpReminders } from "@/lib/reminders";
 import { SessionProvider, useSession } from "@/lib/session";
 import { TalkProvider } from "@/lib/talk";
 import { useDailyNotices } from "@/lib/use-daily";
-import { useUploadSteps } from "@/lib/use-route";
+import { useKeepStart, useUploadSteps } from "@/lib/use-route";
 import { fonts, useTheme } from "@/theme";
 
 void SplashScreen.preventAutoHideAsync();
@@ -55,7 +55,7 @@ function Screens() {
   return (
     <ThemeProvider value={{ ...base, colors: { ...base.colors, primary: theme.ink, background: theme.page, card: theme.page, text: theme.ink, border: theme.line } }}>
       <StatusBar style={theme.scheme === "dark" ? "light" : "dark"} />
-      {signedIn ? <Member /> : <><Reminders /><Navigator /></>}
+      {signedIn ? <Member /> : <><Upkeep /><Navigator /></>}
       <Toast />
     </ThemeProvider>
   );
@@ -66,7 +66,7 @@ function Member() {
   const me = useMe();
   const answered = useHasLocalQuiz();
   const incomplete = me.data?.profile === null && answered;
-  if (me.data && !incomplete) return <><Reminders /><Upload /><Navigator /></>;
+  if (me.data && !incomplete) return <><Upkeep /><Upload /><Navigator /></>;
   return (
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
       {me.isError ? <Failure error={me.error} retry={() => void me.refetch()} /> : incomplete ? <NewProfile /> : <Loading />}
@@ -81,8 +81,10 @@ function NewProfile() {
   return isError ? <Failure error={error} retry={() => mutate()} /> : <Loading />;
 }
 
-/** Mantiene al día los avisos programados según lo que se haya leído. */
-function Reminders() {
+/** Mantiene al día los avisos, los primeros pasos y lo que solo valía para un día. */
+function Upkeep() {
+  useForgetYesterday();
+  useKeepStart();
   useDailyNotices();
   return null;
 }
@@ -129,6 +131,8 @@ function Navigator() {
       </Stack.Protected>
       <Stack.Protected guard={!needsQuiz && signedIn}>
         <Stack.Screen name="conversaciones" options={{ title: "Conversaciones" }} />
+        <Stack.Screen name="conversacion" options={{ title: "Conversación" }} />
+        <Stack.Screen name="fin" options={{ headerShown: false, animation: "fade" }} />
         <Stack.Screen name="guardados" options={{ title: "Guardado" }} />
         <Stack.Screen name="permisos" options={{ title: "Permisos de IA" }} />
         <Stack.Screen name="cuenta" options={{ title: "Tu cuenta" }} />
