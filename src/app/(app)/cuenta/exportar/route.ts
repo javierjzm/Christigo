@@ -7,7 +7,7 @@ export async function GET() {
   return new Response(JSON.stringify(await exportData(user), null, 2), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="verso-datos.json"',
+      "Content-Disposition": 'attachment; filename="faithly-datos.json"',
       "Cache-Control": "no-store",
     },
   });

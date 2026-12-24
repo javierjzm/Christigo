@@ -10,7 +10,7 @@ import { sendMail } from "./mail";
 
 function create() {
   return betterAuth({
-    appName: "Verso",
+    appName: "Faithly",
     baseURL: appUrl(),
     secret: authSecret(),
     database: drizzleAdapter(getDb(), { provider: "pg", schema }),
@@ -23,7 +23,7 @@ function create() {
         // Sin await: el tiempo de respuesta no debe revelar si la cuenta existe.
         void sendMail(
           user.email,
-          "Cambia tu contraseña de Verso",
+          "Cambia tu contraseña de Faithly",
           `Abre este enlace para elegir una contraseña nueva:\n${url}\n\nSi no lo has pedido, ignora este mensaje.`,
         ).catch((error) => console.error("No se pudo enviar el correo", error));
       },
@@ -35,8 +35,8 @@ function create() {
       sendVerificationEmail: async ({ user, url }) => {
         void sendMail(
           user.email,
-          "Confirma tu correo en Verso",
-          `Abre este enlace para confirmar tu correo:\n${url}\n\nDespués vuelve a Verso y entra con tu contraseña. Si no has creado una cuenta, ignora este mensaje.`,
+          "Confirma tu correo en Faithly",
+          `Abre este enlace para confirmar tu correo:\n${url}\n\nDespués vuelve a Faithly y entra con tu contraseña. Si no has creado una cuenta, ignora este mensaje.`,
         ).catch((error) => console.error("No se pudo enviar el correo", error));
       },
     },

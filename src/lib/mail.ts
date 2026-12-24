@@ -6,6 +6,6 @@ export async function sendMail(to: string, subject: string, text: string) {
     return;
   }
   await nodemailer.createTransport(process.env.SMTP_URL).sendMail({
-    from: process.env.MAIL_FROM || "Verso <no-reply@localhost>", to, subject, text,
+    from: process.env.MAIL_FROM || "Faithly <no-reply@localhost>", to, subject, text,
   });
 }

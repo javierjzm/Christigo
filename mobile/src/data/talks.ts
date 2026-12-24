@@ -1,6 +1,6 @@
 // Generado por scripts/sync.mjs. Edita el original en la carpeta del servidor.
 /**
- * Lo que se puede preguntar en cada paso, con respuesta escrita por Verso. Funciona sin IA, sin cuenta
+ * Lo que se puede preguntar en cada paso, con respuesta escrita por Faithly. Funciona sin IA, sin cuenta
  * y sin conexión. La clave es la del paso: "jonas/1". Las respuestas explican el texto y dicen cuándo no
  * hay acuerdo; no hablan en nombre de Dios ni sacan conclusiones sobre quien lee.
  */

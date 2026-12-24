@@ -1,5 +1,5 @@
 /**
- * Preguntas frecuentes con respuesta escrita por Verso. Funcionan sin IA y sin conexión.
+ * Preguntas frecuentes con respuesta escrita por Faithly. Funcionan sin IA y sin conexión.
  * Cada enlace dice qué aporta su pasaje; "dispute", dónde no coinciden quienes lo leen.
  */
 export type Question = {

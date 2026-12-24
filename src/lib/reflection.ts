@@ -11,7 +11,7 @@ export type Reflection = {
   source: "ai" | "guide";
 };
 
-const SYSTEM = `Escribes la nota que acompaña a un pasaje bíblico en Verso, una app de lectura diaria en español.
+const SYSTEM = `Escribes la nota que acompaña a un pasaje bíblico en Faithly, una app de lectura diaria en español.
 
 Recibes un tema y varios pasajes con su contexto. Elige el que mejor encaje con el tema y escribe:
 - reflection: entre 50 y 80 palabras, en español de España, de tú. Explica qué dice el pasaje en su contexto y qué puede aportar a un día corriente. Prosa sencilla, sin títulos ni listas.
@@ -52,7 +52,7 @@ export async function aiReflection(topic: Topic, candidates: Passage[]): Promise
     if (!passage || !parsed.reflection.trim() || !parsed.question.trim()) return null;
     return { ref: passage.ref, reflection: parsed.reflection.trim(), question: parsed.question.trim(), source: "ai" };
   } catch (error) {
-    // La lectura del día no puede depender de un servicio externo: se usa la nota de Verso.
+    // La lectura del día no puede depender de un servicio externo: se usa la nota de Faithly.
     console.error("Reflexión con IA no disponible:", error instanceof Error ? error.message : error);
     return null;
   }

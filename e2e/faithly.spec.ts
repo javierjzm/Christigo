@@ -22,7 +22,7 @@ test("recorrido completo de una persona nueva", async ({ page }) => {
   await page.getByLabel(/^Calma/).check();
   await page.getByRole("button", { name: "Guardar y empezar" }).click();
   await expect(page.getByText(/necesitamos que marques el permiso/)).toBeVisible();
-  await page.getByLabel(/Permito que Verso guarde/).check();
+  await page.getByLabel(/Permito que Faithly guarde/).check();
   await page.getByRole("button", { name: "Guardar y empezar" }).click();
 
   await page.waitForURL("/hoy");

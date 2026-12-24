@@ -19,7 +19,7 @@ export default function Privacy() {
         <p>Si activas las notas con IA, enviamos el tema de la lectura y varios pasajes posibles. Si usas las conversaciones, enviamos lo que escribes, los mensajes anteriores de esa conversación, el pasaje sobre el que preguntas y, para adaptar la respuesta, tus temas y tus respuestas del principio, incluida tu relación con la fe si la has contado. Nunca añadimos tu nombre, tu correo ni tu historial de lecturas.</p>
         <p>Las conversaciones se guardan en tu cuenta para que puedas volver a ellas. Puedes borrarlas una a una, o todas a la vez si retiras el permiso. Si nos avisas de una respuesta inadecuada, guardamos ese texto para revisarlo.</p>
         <h2>Pagos y avisos</h2>
-        <p>Stripe gestiona los pagos y Verso no ve tu tarjeta. Los recordatorios pasan por el servicio de avisos de tu navegador.</p>
+        <p>Stripe gestiona los pagos y Faithly no ve tu tarjeta. Los recordatorios pasan por el servicio de avisos de tu navegador.</p>
         <h2>Lo que puedes hacer</h2>
         <p>Desde tu cuenta puedes descargar tus datos, cambiar tus permisos o borrar la cuenta entera. No vendemos datos ni usamos publicidad.</p>
       </main>

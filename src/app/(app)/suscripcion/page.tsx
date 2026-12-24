@@ -40,8 +40,8 @@ export default async function SubscriptionPage() {
   const saving = new Intl.NumberFormat("es", { style: "currency", currency: "EUR" }).format(YEARLY_SAVING_CENTS / 100);
   return (
     <>
-      <PageTitle title="Verso Premium">
-        Puedes seguir usando Verso gratis todo el tiempo que quieras.
+      <PageTitle title="Faithly Premium">
+        Puedes seguir usando Faithly gratis todo el tiempo que quieras.
       </PageTitle>
       {sub && !["active", "trialing", "canceled"].includes(sub.status) && (
         <p role="alert" className="sheet mb-6 max-w-2xl font-bold">El último pago no se ha completado, así que Premium está en pausa.</p>

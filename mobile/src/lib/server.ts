@@ -58,7 +58,7 @@ export async function api<T>(schema: z.ZodType<T>, method: string, path: string,
 }
 
 const messages: Record<string, string> = {
-  offline: "No hay conexión con Verso. Comprueba tu red y vuelve a intentarlo.",
+  offline: "No hay conexión con Faithly. Comprueba tu red y vuelve a intentarlo.",
   limit: "Has llegado al límite de hoy.",
   premium: "Este plan forma parte de Premium.",
   consent: "Hace falta tu permiso para guardar tus respuestas.",
@@ -76,5 +76,5 @@ const messages: Record<string, string> = {
 };
 export function errorText(error: unknown) {
   const code = error instanceof ServerError ? error.code : "";
-  return messages[code] ?? "Algo ha fallado en Verso. Vuelve a intentarlo en un momento.";
+  return messages[code] ?? "Algo ha fallado en Faithly. Vuelve a intentarlo en un momento.";
 }

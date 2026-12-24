@@ -56,7 +56,7 @@ function Free() {
   const theme = useTheme();
   return (
     <View style={[styles.known, { backgroundColor: theme.panel }]}>
-      <Txt variant="heading">Verso gratis</Txt>
+      <Txt variant="heading">Faithly gratis</Txt>
       <Txt>Lees la Biblia entera, las historias y los pasajes de hoy.</Txt>
       <Txt>Premium añade tu camino a medida y una IA a la que preguntar.</Txt>
       <Button kind="soft" style={{ backgroundColor: theme.page }} onPress={() => router.push("/premium")}>Ver Premium</Button>

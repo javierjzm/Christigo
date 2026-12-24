@@ -23,7 +23,7 @@ export default function WelcomeScreen() {
       <Picture art="caminante" />
       <Shade height="72%" strength={0.92} />
       <ScrollView alwaysBounceVertical={false} contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 18 }]}>
-        <Txt color={OVER.ink} style={styles.name} maxFontSizeMultiplier={1.15} accessibilityRole="header">Verso</Txt>
+        <Txt color={OVER.ink} style={styles.name} maxFontSizeMultiplier={1.15} accessibilityRole="header">Faithly</Txt>
         <Txt color={OVER.ink} style={styles.line} maxFontSizeMultiplier={1.5}>Pregúntale a la Biblia. Léela como una historia.</Txt>
         <Button onPress={() => setAsking(true)}>Empezar</Button>
         {signedIn

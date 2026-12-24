@@ -225,7 +225,7 @@ function Message({ item, answers, writing }: { item: Item; answers: Answers; wri
     return (
       <Animated.View entering={FadeInDown.duration(260)} style={styles.answer}>
         <Txt variant="reading">{TALKS[item.step]?.[item.n]?.a}</Txt>
-        <Txt variant="small">Respuesta escrita por Verso, sin IA.</Txt>
+        <Txt variant="small">Respuesta escrita por Faithly, sin IA.</Txt>
       </Animated.View>
     );
   }

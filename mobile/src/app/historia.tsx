@@ -48,7 +48,7 @@ export default function StoryScreen() {
   if (!story) {
     return (
       <View style={[styles.fill, styles.missing]}>
-        <Txt variant="heading" center color={OVER.ink}>Este pasaje no está en la Biblia de Verso.</Txt>
+        <Txt variant="heading" center color={OVER.ink}>Este pasaje no está en la Biblia de Faithly.</Txt>
         <Button kind="white" onPress={close}>Volver</Button>
       </View>
     );

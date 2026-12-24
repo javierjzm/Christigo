@@ -158,7 +158,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
   const ask = (raw: string, about?: string) => {
     const text = raw.trim();
     if (!text || busy) return;
-    // Lo escrito por Verso no pasa por la IA: mientras no haya contestado ella, se le dice de qué pasaje se habla.
+    // Lo escrito por Faithly no pasa por la IA: mientras no haya contestado ella, se le dice de qué pasaje se habla.
     const last = items.at(-1);
     const shown = about ?? quote ?? undefined;
     const context = shown ?? (last?.kind === "prepared" ? questionById(last.id)?.links[0].ref : last?.kind !== "answer" && topic ? stepByKey(topic)?.ref : undefined);

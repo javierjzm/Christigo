@@ -31,7 +31,7 @@ export default function AccountScreen() {
       </Block>
       <Block>
         <Txt variant="heading">Tus datos</Txt>
-        <Txt>Un archivo con todo lo que Verso guarda de ti: respuestas, lecturas, guardados, planes y conversaciones.</Txt>
+        <Txt>Un archivo con todo lo que Faithly guarda de ti: respuestas, lecturas, guardados, planes y conversaciones.</Txt>
         {error?.from === "export" && <ErrorNote error={error.cause} />}
         <Button kind="soft" busy={busy === "export"} onPress={() => void run("export", exportData)}>Descargar mis datos</Button>
       </Block>

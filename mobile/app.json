@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Verso",
-    "slug": "verso",
-    "scheme": "verso",
+    "name": "Faithly",
+    "slug": "faithly",
+    "scheme": "faithly",
     "version": "0.1.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -10,7 +10,7 @@
     "backgroundColor": "#ffffff",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.verso.lectura",
+      "bundleIdentifier": "app.faithly.lectura",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -19,7 +19,7 @@
       }
     },
     "android": {
-      "package": "app.verso.lectura",
+      "package": "app.faithly.lectura",
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#d92d12",

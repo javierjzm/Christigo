@@ -23,7 +23,7 @@ test("las claves se crean una vez y sirven para cifrar un aviso", () => {
   const device = createECDH("prime256v1");
   const request = generateRequestDetails(
     { endpoint: "https://fcm.googleapis.com/fcm/send/x", keys: { p256dh: device.generateKeys("base64url"), auth: randomBytes(16).toString("base64url") } },
-    JSON.stringify({ title: "Verso" }),
+    JSON.stringify({ title: "Faithly" }),
     { TTL: 3600, vapidDetails: { subject: "https://localhost:3000", ...keys } },
   );
   expect(request.headers.Authorization).toContain(keys.publicKey);

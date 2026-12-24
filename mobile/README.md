@@ -1,4 +1,4 @@
-# Verso para móvil
+# Faithly para móvil
 
 App de iOS y Android hecha con Expo (SDK 58), React Native y Expo Router. Usa el servidor de la carpeta raíz.
 
@@ -52,5 +52,5 @@ clave se puede usar el simulador que explica el README de la raíz.
 
 ## Publicar
 
-`EXPO_PUBLIC_API_URL` debe tener la dirección HTTPS del servidor al compilar. `app.verso.lectura` es un
+`EXPO_PUBLIC_API_URL` debe tener la dirección HTTPS del servidor al compilar. `app.faithly.lectura` es un
 identificador provisional: cámbialo en `app.json` antes de la primera subida, porque después no se puede.

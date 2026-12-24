@@ -3,7 +3,7 @@ import type { Answers } from "@/data/quiz";
 
 export type Preview = { question: string; text: string; ref: string; note: string; dispute?: string; closing?: string };
 
-/** Una respuesta de muestra con la voz elegida. Está escrita por Verso: enseña el efecto de cada opción sin usar la IA. */
+/** Una respuesta de muestra con la voz elegida. Está escrita por Faithly: enseña el efecto de cada opción sin usar la IA. */
 export function preview(a: Answers): Preview {
   const q = questionById("miedo")!;
   const link = q.links.at(-1)!;
