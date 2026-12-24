@@ -1,0 +1,48 @@
+/**
+ * Blanco, negro y un rojo. El color lo ponen los cuadros; el rojo marca la acción principal, lo
+ * pendiente de leer y el hilo que une los versículos.
+ */
+const light = {
+  page: "#ffffff",
+  panel: "#f1f2f4",
+  ink: "#0e0f12",
+  muted: "#5d616b",
+  line: "#e4e6ea",
+  /** Fondo de la acción principal y anillos. */
+  red: "#d92d12",
+  onRed: "#ffffff",
+  /** Rojo para texto: también pasa de 4,5:1 sobre "panel". */
+  mark: "#ca2a10",
+  ringDone: "#8b909c",
+  mine: "#0e0f12",
+  onMine: "#ffffff",
+  press: "rgba(14,15,18,0.07)",
+};
+const dark: typeof light = {
+  page: "#0e0f12",
+  panel: "#1d1f25",
+  ink: "#f4f5f7",
+  muted: "#a6abb6",
+  line: "#2d3038",
+  red: "#d92d12",
+  onRed: "#ffffff",
+  mark: "#ff7257",
+  ringDone: "#6d7380",
+  mine: "#f4f5f7",
+  onMine: "#0e0f12",
+  press: "rgba(244,245,247,0.1)",
+};
+
+/** Con "Aumentar contraste" del sistema. */
+const moreLight = { muted: "#3f434c", line: "#858a96", ringDone: "#5d616b", mark: "#a81f08", red: "#b3230c" };
+const moreDark = { muted: "#d5d8de", line: "#7a808d", ringDone: "#a6abb6", mark: "#ff9a85", red: "#c5280f" };
+
+export type Theme = typeof light & { scheme: "light" | "dark" };
+const themes = {
+  light: { ...light, scheme: "light" }, dark: { ...dark, scheme: "dark" },
+  moreLight: { ...light, ...moreLight, scheme: "light" }, moreDark: { ...dark, ...moreDark, scheme: "dark" },
+} satisfies Record<string, Theme>;
+export const themeFor = (dark: boolean, contrast: boolean): Theme => (dark ? (contrast ? themes.moreDark : themes.dark) : contrast ? themes.moreLight : themes.light);
+
+/** Sobre un cuadro los colores no dependen del modo claro u oscuro. */
+export const OVER = { ink: "#ffffff", label: "#ffffff", onLabel: "#0e0f12", number: "#d92d12", black: "#000000" } as const;

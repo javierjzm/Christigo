@@ -1,0 +1,1 @@
+ALTER TABLE "profile" ADD COLUMN "route" jsonb DEFAULT '[]'::jsonb NOT NULL;

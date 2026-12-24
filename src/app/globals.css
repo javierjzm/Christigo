@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-lapis: var(--lapis);
+  --color-on-lapis: var(--on-lapis);
+  --color-ribbon: var(--ribbon);
+  --color-line: var(--line);
+  --font-text: var(--font-gabarito);
+  --font-ui: var(--font-gabarito);
+}
+
+:root {
+  color-scheme: light;
+  --desk: #d3dfdb;
+  --page: #fbfdfc;
+  --ink: #17233b;
+  --muted: #47546a;
+  --lapis: #2746a8;
+  --on-lapis: #ffffff;
+  --ribbon: #ad2239;
+  --line: #aebfba;
+  --fold: rgb(23 35 59 / 0.09);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --desk: #101a2a;
+    --page: #1a273c;
+    --ink: #e7edeb;
+    --muted: #aab8c4;
+    --lapis: #a5baff;
+    --on-lapis: #101a2a;
+    --ribbon: #c93a52;
+    --line: #3d4d65;
+    --fold: rgb(0 0 0 / 0.28);
+  }
+}
+
+@layer base {
+  html { font-family: var(--font-ui), sans-serif; font-size: 106.25%; }
+  body { background: var(--desk); color: var(--ink); line-height: 1.5; min-height: 100dvh; }
+  h1, h2, h3 { font-family: var(--font-text), sans-serif; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.2rem; }
+  a { color: var(--lapis); text-underline-offset: 0.2em; }
+  p a, li a { text-decoration: underline; }
+  button, summary, label:has(input) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--lapis); outline-offset: 3px; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem;
+    padding: 0.4rem 1.25rem; border-radius: 0.375rem; border: 2px solid var(--lapis);
+    background: var(--lapis); color: var(--on-lapis); font-weight: 700; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+  .btn-plain { background: transparent; color: var(--lapis); }
+  .btn-plain:hover { filter: none; background: color-mix(in srgb, var(--lapis) 10%, transparent); }
+
+  .field {
+    width: 100%; min-height: 2.75rem; padding: 0.4rem 0.75rem; border-radius: 0.375rem;
+    border: 1.5px solid var(--muted); background: var(--page); color: var(--ink);
+  }
+
+  .sheet { background: var(--page); padding: 1.5rem; border-radius: 0.25rem; }
+  @media (min-width: 48rem) { .sheet { padding: 2.25rem; } }
+
+  /* Libro abierto: el pasaje va en la página izquierda (el verso) y la nota en la derecha. */
+  .spread { position: relative; display: grid; background: var(--page); border-radius: 0.25rem; }
+  .spread > * { min-width: 0; padding: 2rem 1.5rem; }
+  .spread > * + * { border-top: 1px solid var(--line); }
+  @media (min-width: 56rem) {
+    .spread { grid-template-columns: 1fr 1fr; min-height: 30rem; }
+    .spread > * { padding: 3rem; }
+    .spread > * + * { border-top: 0; }
+    .spread > :first-child { background: linear-gradient(to left, var(--fold), transparent 4rem); }
+    .spread > :last-child { background: linear-gradient(to right, var(--fold), transparent 4rem); }
+  }
+
+  .scripture { font-family: var(--font-text), sans-serif; font-size: 1.4rem; line-height: 1.55; hyphens: auto; }
+  .scripture-initial::first-letter {
+    float: left; font-size: 3.5em; line-height: 0.76; font-weight: 700; color: var(--lapis);
+    padding: 0.05em 0.08em 0 0;
+  }
+
+  .ribbon {
+    background: var(--ribbon); color: #fff; text-align: center; font-weight: 700; line-height: 1.1;
+    width: 4rem; padding: 0.75rem 0.25rem 1.6rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.9rem), 0 100%);
+  }
+  .ribbon-new { animation: unroll 0.6s ease-out; transform-origin: top; }
+  @keyframes unroll { from { clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .ribbon-new { animation: none; } }
+
+  .choice {
+    display: flex; gap: 0.75rem; align-items: center; padding: 0.7rem 0.9rem; border-radius: 0.375rem;
+    border: 1.5px solid var(--line); background: var(--page);
+  }
+  .choice:has(:checked) { border-color: var(--lapis); background: color-mix(in srgb, var(--lapis) 9%, var(--page)); }
+  .choice input, .check input { width: 1.25rem; height: 1.25rem; accent-color: var(--lapis); flex: none; }
+  .check { display: flex; gap: 0.75rem; align-items: flex-start; }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.data/
+.data-e2e/
+.env
+.env.local
+next-env.d.ts
+test-results/
+playwright-report/
+*.tsbuildinfo
+Verso_Manual_Interno_de_Growth_v1.0.pdf
+
+# Informes internos y copias locales
+informes/
