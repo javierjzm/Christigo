@@ -29,6 +29,7 @@ clave se puede usar el simulador que explica el README de la raíz.
 - **Al acabar el cuestionario** sale la pantalla de los planes ([oferta.tsx](src/app/oferta.tsx)), una sola vez. Abajo, en pequeño, «Seguir sin IA, solo para leer».
 - **Gratis:** pestañas Leer y Tú. La Biblia entera, las historias, dos recorridos, el versículo diario con aviso, los pasajes de hoy, la voz, compartir, y guardar (con cuenta).
 - **Premium:** además, Camino y Preguntar. Toda la IA es de pago y lo comprueba el servidor. Las pestañas se ocultan en [\_layout.tsx](src/app/(tabs)/_layout.tsx).
+- **Extensión de las respuestas.** En el cuestionario, «Lo justo» y «Con calma» se ven con su plan y su precio, pero solo se pueden elegir con Premium.
 - **Al terminar Premium** se explica una vez qué se conserva ([fin.tsx](src/app/fin.tsx)). El camino queda guardado y las conversaciones se pueden releer, pero no seguir.
 - El precio se ve antes de crear la cuenta, se avisa desde el principio del cuestionario y se cancela con un toque.
 

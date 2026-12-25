@@ -3,7 +3,11 @@
  * recordatorio. No se pregunta nada que no se use. "effect" cuenta a la persona qué cambia; lo que
  * recibe el modelo está en src/lib/voice.ts.
  */
-export type Option = { id: string; label: string; hint?: string; sample?: string; effect?: string };
+export type Option = {
+  id: string; label: string; hint?: string; sample?: string; effect?: string;
+  /** Solo se puede elegir con Premium. Dice qué plan se enseña al lado; cualquiera de los dos la abre. */
+  plan?: "month" | "year";
+};
 
 export const QUIZ = {
   motive: [
@@ -70,8 +74,8 @@ export const QUIZ = {
   ],
   length: [
     { id: "breve", label: "Un vistazo", hint: "Unas 50 palabras", effect: "Respuestas de unas 50 palabras." },
-    { id: "media", label: "Lo justo", hint: "Unas 100 palabras", effect: "Respuestas de unas 100 palabras." },
-    { id: "larga", label: "Con calma", hint: "Hasta 250 palabras", effect: "Respuestas largas, de hasta 250 palabras." },
+    { id: "media", label: "Lo justo", hint: "Unas 100 palabras", plan: "month", effect: "Respuestas de unas 100 palabras." },
+    { id: "larga", label: "Con calma", hint: "Hasta 250 palabras", plan: "year", effect: "Respuestas largas, de hasta 250 palabras." },
   ],
   correct: [
     { id: "claro", label: "Dímelo claro", effect: "Si un texto no dice lo que creías, te lo digo claro." },

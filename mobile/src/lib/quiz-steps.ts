@@ -11,6 +11,8 @@ export type Step = {
   hint?: string;
   /** Lo que alguien escribe, cuando las opciones son respuestas de muestra. */
   message?: string;
+  /** Aviso para quien no tiene Premium, cuando la pregunta va de algo de pago. */
+  paid?: string;
   /** Cuántas se pueden elegir. */
   max?: number;
 };
@@ -28,7 +30,7 @@ export const STEPS: Step[] = [
   { key: "obstacle", part: 1, art: "jonas", title: "¿Qué te ha frenado otras veces?", short: "Lo que te frena" },
   { key: "style", part: 2, art: "mar", title: "¿Qué respuesta te sirve más?", short: "Tipo de respuesta", message: "¿Por qué huyó Jonás?" },
   { key: "tone", part: 2, art: "noemi", title: "¿Y con qué tono?", short: "Tono", message: "He discutido con mi hermana. No sé si llamarla." },
-  { key: "length", part: 2, art: "lirios", title: "¿Cuánto quieres que me extienda?", short: "Extensión" },
+  { key: "length", part: 2, art: "lirios", title: "¿Cuánto quieres que me extienda?", short: "Extensión", paid: "Contesta la IA, que es de Premium. Al acabar ves los planes y decides." },
   { key: "correct", part: 2, art: "jeremias", title: "Si un texto no dice lo que creías…", short: "Si un texto no dice lo que creías" },
   { key: "dispute", part: 2, art: "espigas", title: "Si los cristianos no se ponen de acuerdo…", short: "Si no hay acuerdo" },
   { key: "hard", part: 2, art: "samaritano", title: "Si un día me cuentas algo duro…", short: "Si me cuentas algo duro" },

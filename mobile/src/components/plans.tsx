@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MESSAGES_PER_DAY, PLANS } from "@/data/plans";
 import { effects } from "@/data/quiz";
 import { useBigText } from "@/lib/access";
-import { setPlan, usePlan, type Interval } from "@/lib/offer";
+import { PRICE, setPlan, usePlan, type Interval } from "@/lib/offer";
 import { useDemoSubscription, useEnded, useMe } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
 import { useSession } from "@/lib/session";
@@ -18,8 +18,8 @@ import { ErrorNote } from "./state";
 import { Txt } from "./text";
 
 const OPTIONS: { id: Interval; name: string; price: string; detail: string }[] = [
-  { id: "year", name: "Anual", price: "59,99 € al año", detail: "Un pago al año. Sale a 5 € al mes." },
-  { id: "month", name: "Mensual", price: "9,99 € al mes", detail: "Se paga y se renueva cada mes." },
+  { id: "year", name: "Anual", price: PRICE.year, detail: "Un pago al año. Sale a 5 € al mes." },
+  { id: "month", name: "Mensual", price: PRICE.month, detail: "Se paga y se renueva cada mes." },
 ];
 const names = PLANS.filter((p) => p.premium).map((p) => `«${p.name}»`);
 

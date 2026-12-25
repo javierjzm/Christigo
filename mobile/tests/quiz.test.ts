@@ -6,6 +6,14 @@ import { preview } from "@/lib/quiz-preview";
 import { chosenIn, labelsIn, NOTHING, PARTS, STEPS, stepOptions, timeLabel, timeLeft, withChoice } from "@/lib/quiz-steps";
 
 describe("cuestionario", () => {
+  test("lo que es de pago se dice en su pregunta, y siempre queda algo que elegir", () => {
+    for (const step of STEPS) {
+      const paid = stepOptions(step).filter((o) => o.plan);
+      expect(Boolean(step.paid), step.key).toBe(paid.length > 0);
+      expect(paid.length, step.key).toBeLessThan(stepOptions(step).length);
+    }
+    expect(options("length").flatMap((o) => (o.plan ? [o.id] : []))).toEqual(["media", "larga"]);
+  });
   test("pregunta todo lo que se guarda, por partes y en orden", () => {
     expect(STEPS.map((s) => s.key).sort()).toEqual([...QUIZ_KEYS, "topics"].sort());
     expect(STEPS.map((s) => s.part)).toEqual(STEPS.map((s) => s.part).sort());
