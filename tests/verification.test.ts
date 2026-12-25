@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { connect } from "@/db";
+import { testDatabase } from "./connect";
 
 const mails: { to: string; text: string }[] = [];
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ set() {} }) }));
@@ -8,7 +8,7 @@ vi.mock("@/lib/mail", () => ({ sendMail: async (to: string, _subject: string, te
 test("con correo configurado se entra al momento y la dirección se confirma después", async () => {
   Object.assign(process.env, { BETTER_AUTH_SECRET: "secreto-de-prueba-de-32-caracteres!!", SMTP_URL: "smtp://prueba" });
   delete process.env.DATABASE_URL;
-  const connection = connect(undefined, "memory://");
+  const connection = await testDatabase();
   Object.assign(globalThis, { __versoDb: connection });
   await connection.ready;
   const { getAuth } = await import("@/lib/auth");

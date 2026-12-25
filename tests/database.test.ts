@@ -1,12 +1,13 @@
 import { eq } from "drizzle-orm";
 import { beforeAll, beforeEach, expect, test } from "vitest";
 import { TOPICS } from "@/content/topics";
-import { connect, getDb } from "@/db";
+import { getDb } from "@/db";
 import { profile, reading, user } from "@/db/schema";
 import { setCancelAtPeriodEnd, startDemoSubscription } from "@/lib/billing";
 import { localDate } from "@/lib/dates";
 import { addExtra, getDaily, getExtras } from "@/lib/readings";
 import { subscription } from "@/db/schema";
+import { testDatabase } from "./connect";
 
 const p = {
   userId: "ana", answers: {}, route: [], topics: ["calma"], topicsConsentAt: new Date(), aiConsentAt: null, chatConsentAt: null, memoryConsentAt: null, timeZone: "Europe/Madrid",
@@ -16,7 +17,7 @@ const p = {
 beforeAll(async () => {
   delete process.env.DATABASE_URL;
   delete process.env.OPENROUTER_API_KEY;
-  const connection = connect(undefined, "memory://");
+  const connection = await testDatabase();
   Object.assign(globalThis, { __versoDb: connection });
   await connection.ready;
 });

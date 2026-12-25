@@ -1,0 +1,70 @@
+# Todo el servidor en una máquina: la app, la base de datos, la puerta de entrada con HTTPS y las copias.
+name: christigo
+
+x-registro: &registro
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+services:
+  web:
+    <<: *registro
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment: { DOMAIN: "${DOMAIN:?Falta DOMAIN en deploy/.env}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificados:/data"]
+    depends_on: { app: { condition: service_healthy } }
+
+  app:
+    <<: *registro
+    build: ..
+    image: christigo-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      APP_URL: https://${DOMAIN}
+      DATABASE_URL: postgres://christigo:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en deploy/.env}@db:5432/christigo
+    volumes: ["app:/app/.data"]
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/salud"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
+      start_interval: 2s
+
+  # Sin puertos: a la base de datos solo se llega desde dentro.
+  db:
+    <<: *registro
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: christigo, POSTGRES_DB: christigo, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["datos:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "christigo"]
+      interval: 10s
+      retries: 6
+      start_period: 60s
+      start_interval: 1s
+
+  # Una copia al día en deploy/copias. Si la última tiene más de un día y dos horas, sale como "unhealthy".
+  copias:
+    <<: *registro
+    image: postgres:17-alpine
+    restart: unless-stopped
+    init: true
+    entrypoint: ["sh", "/copia.sh"]
+    environment: { PGHOST: db, PGUSER: christigo, PGDATABASE: christigo, PGPASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["./copia.sh:/copia.sh:ro", "./copias:/copias"]
+    depends_on: { app: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD-SHELL", "find /copias -name '*.dump' -mmin -1560 | grep -q ."]
+      interval: 5m
+      start_period: 60s
+      start_interval: 2s
+
+# Con IPv6, la app ve la dirección real de cada persona y el límite de intentos va por persona, no para todas a la vez.
+networks:
+  default: { enable_ipv6: true }
+
+volumes: { datos: {}, certificados: {}, app: {} }

@@ -38,9 +38,9 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
       setError(authMessage(error));
       setPending(false);
     } else if (mode === "recuperar") {
-      setDone("Si hay una cuenta con ese correo, recibirás un enlace en unos minutos.");
+      setDone("Si hay una cuenta con ese correo, recibirás un enlace en unos minutos. Si no lo ves, mira en el correo no deseado.");
     } else if (mode === "restablecer") {
-      setDone("Contraseña guardada.");
+      setDone("Contraseña guardada. Vuelve a la app y entra con ella.");
     } else if (mode === "registro" && result && "token" in result && !result.token) {
       setDone("Te hemos enviado un enlace. Ábrelo para confirmar tu correo y después entra.");
     } else {
@@ -53,7 +53,7 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
       <div className="sheet">
         <h1>{text.title}</h1>
         <p role="status" className="mt-4">{done}</p>
-        <p className="mt-6"><Link href="/entrar">Ir a entrar</Link></p>
+        {mode === "registro" && <p className="mt-6"><Link href="/entrar">Ir a entrar</Link></p>}
       </div>
     );
   }
@@ -86,7 +86,6 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
       {mode === "registro" && (
         <p>¿Ya tienes cuenta? <Link href="/entrar">Entrar</Link>. <br />Consulta <Link href="/privacidad">cómo tratamos tus datos</Link>.</p>
       )}
-      {mode === "recuperar" && <p><Link href="/entrar">Volver a entrar</Link></p>}
     </form>
   );
 }

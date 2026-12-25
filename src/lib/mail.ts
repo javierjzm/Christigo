@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { appUrl } from "./env";
 
 export async function sendMail(to: string, subject: string, text: string) {
   if (!process.env.SMTP_URL) {
@@ -6,6 +7,6 @@ export async function sendMail(to: string, subject: string, text: string) {
     return;
   }
   await nodemailer.createTransport(process.env.SMTP_URL).sendMail({
-    from: process.env.MAIL_FROM || "Christigo <no-reply@localhost>", to, subject, text,
+    from: process.env.MAIL_FROM || `Christigo <no-reply@${new URL(appUrl()).hostname}>`, to, subject, text,
   });
 }

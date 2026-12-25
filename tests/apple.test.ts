@@ -4,10 +4,11 @@ import { eq } from "drizzle-orm";
 import { KJUR } from "jsrsasign";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { PRODUCTS } from "@/content/plans";
-import { connect, getDb } from "@/db";
+import { getDb } from "@/db";
 import { conversation, favorite, memory, profile, subscription, user } from "@/db/schema";
 import { MAX_ACCOUNTS } from "@/lib/apple";
 import { fakeOpenRouter } from "../scripts/fake-openrouter.mjs";
+import { testDatabase } from "./connect";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ set() {} }) }));
 
@@ -87,7 +88,7 @@ beforeAll(async () => {
   });
   delete process.env.DATABASE_URL;
   delete process.env.STRIPE_SECRET_KEY;
-  const connection = connect(undefined, "memory://");
+  const connection = await testDatabase();
   Object.assign(globalThis, { __versoDb: connection });
   await connection.ready;
 });

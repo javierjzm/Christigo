@@ -1,0 +1,4 @@
+# Van a un servidor Linux: con finales de línea de Windows no arrancan.
+*.sh text eol=lf
+Dockerfile text eol=lf
+deploy/* text eol=lf

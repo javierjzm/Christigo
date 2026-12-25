@@ -76,6 +76,7 @@ OPENROUTER_BASE_URL=http://localhost:4010 OPENROUTER_API_KEY=prueba npm run dev
 
 ```bash
 npm test            # reglas, contenido y base de datos
+TEST_DATABASE_URL=postgres://... npm test   # lo mismo con un Postgres de verdad
 npm run build
 npm run test:e2e    # recorrido completo en Microsoft Edge
 ```
@@ -107,8 +108,43 @@ Con Chrome: `PW_CHANNEL=chrome npm run test:e2e`.
 
 ## Despliegue
 
-Los recordatorios se revisan cada minuto dentro del propio proceso, así que la app necesita un servidor
-Node siempre activo y una sola instancia. Define `APP_URL`, `DATABASE_URL` y `BETTER_AUTH_SECRET`, y sirve la app con HTTPS.
+Todo va en un solo servidor con Docker (`deploy/`): la app, Postgres, Caddy, que pone el HTTPS solo, y una copia diaria
+de la base de datos. Está pensado para un servidor de Hetzner con Ubuntu 24.04 y 4 GB de memoria.
+
+La app tiene que ir en una sola instancia: los recordatorios se revisan cada minuto dentro del propio proceso.
+
+1. **Servidor.** Créalo en Alemania o Finlandia, con tu clave SSH y las copias de Hetzner activadas. En su cortafuegos
+   abre solo 22, 80 y 443 (TCP) y 443 (UDP).
+2. **Dominio.** Dos registros `A`, para `@` y para `www`, con la dirección IPv4 del servidor. Si usas IPv6, otros dos `AAAA`.
+   Hazlo antes de seguir: Caddy lo necesita para el certificado.
+3. **Instalar**, una sola vez, entrando con `ssh root@DIRECCION`:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/javierjzm/Christigo/main/deploy/preparar.sh | bash
+   cd /opt/christigo/deploy
+   ./subir.sh      # crea .env con las contraseñas internas
+   nano .env       # dominio, claves y datos del responsable
+   ./subir.sh      # compila y arranca
+   ```
+
+4. **Actualizar** cuando haya cambios en GitHub: `./subir.sh`. Hace antes una copia de la base de datos.
+
+| Para | En `/opt/christigo/deploy` |
+|---|---|
+| Ver si está todo bien | `docker compose ps` |
+| Ver los errores | `docker compose logs --tail 100 app` |
+| Hacer una copia ahora | `docker compose exec copias sh /copia.sh ahora` |
+| Volver a una copia | `./restaurar.sh copias/ARCHIVO.dump` |
+
+Las copias quedan 14 días en `deploy/copias`, en el mismo servidor. Si se pierde el servidor, se pierden: por eso hacen
+falta también las de Hetzner. Guarda aparte `deploy/.env`: sin `BETTER_AUTH_SECRET`, todo el mundo tendría que volver a entrar.
+
+Hetzner cierra los puertos de correo 25 y 465. `SMTP_URL` tiene que usar el 587 de un servicio de envío.
+
+### La web
+
+El producto es la app móvil. En la web solo se ven la portada, la ayuda, la privacidad y las páginas de los enlaces que se
+mandan por correo (`src/lib/site.ts`). La web antigua, con cuentas, lecturas y Stripe, sigue en el código y se abre con `WEB_APP=1`.
 
 ## Créditos
 

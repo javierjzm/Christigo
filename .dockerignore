@@ -1,0 +1,11 @@
+# Solo entra lo que hace falta para compilar. Así no se cuela ninguna clave.
+*
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!postcss.config.mjs
+!src
+!public
+!data
+!drizzle

@@ -7,7 +7,7 @@ test("recorrido completo de una persona nueva", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   const email = `ana-${Date.now()}@example.com`;
 
-  await page.goto("/");
+  await page.goto("/web");
   await page.getByLabel("Perdón").check();
   await expect(page.getByText("Lucas 15:20")).toBeVisible();
   await page.getByRole("link", { name: "Crear cuenta gratis" }).click();
@@ -91,8 +91,25 @@ test("las páginas privadas piden entrar", async ({ page, request }) => {
 
 test("en móvil nada se sale de la pantalla", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ["/", "/registro", "/privacidad"]) {
+  for (const path of ["/", "/web", "/ayuda", "/registro", "/privacidad"]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   }
+});
+
+test("con la web cerrada solo quedan las páginas públicas", async ({ page, request }) => {
+  const site = "http://localhost:3102";
+  for (const path of ["/hoy", "/entrar", "/registro", "/web", "/suscripcion", "/biblia/JOH/3", "/cuenta/exportar", "/empezar"]) {
+    await page.goto(site + path);
+    await expect(page, path).toHaveURL(`${site}/`);
+  }
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tu Biblia como amigo");
+  for (const [path, title] of [["/ayuda", "Ayuda"], ["/privacidad", "Cómo tratamos tus datos"], ["/recuperar", "Recuperar contraseña"], ["/confirmado", "Correo confirmado"], ["/confirmado?error=TOKEN_EXPIRED", "El enlace ha caducado"], ["/restablecer", "El enlace ha caducado"]]) {
+    await page.goto(site + path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  }
+  expect((await request.post(`${site}/`, { headers: { "next-action": "x" } })).status()).toBe(404);
+  // La API de la app no pasa por ahí.
+  expect((await request.get(`${site}/api/v1/store`)).status()).toBe(200);
+  expect((await request.get(`${site}/api/v1/me`)).status()).toBe(401);
 });

@@ -35,10 +35,12 @@ function create() {
       sendOnSignUp: Boolean(process.env.SMTP_URL),
       sendVerificationEmail: async ({ user, url }) => {
         if (isGuest(user)) return;
+        const link = new URL(url);
+        link.searchParams.set("callbackURL", "/confirmado");
         void sendMail(
           user.email,
           "Confirma tu correo en Christigo",
-          `Abre este enlace para confirmar tu correo:\n${url}\n\nAsí podrás recuperar tu cuenta si olvidas la contraseña. Si no has creado una cuenta, ignora este mensaje.`,
+          `Abre este enlace para confirmar tu correo:\n${link}\n\nAsí podrás recuperar tu cuenta si olvidas la contraseña. Si no has creado una cuenta, ignora este mensaje.`,
         ).catch((error) => console.error("No se pudo enviar el correo", error));
       },
     },

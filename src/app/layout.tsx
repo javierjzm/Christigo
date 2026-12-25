@@ -6,12 +6,12 @@ const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" });
 
 export const metadata: Metadata = {
   title: { default: "Christigo, tu Biblia como amigo", template: "%s | Christigo" },
-  description: "Lee un pasaje breve cada día, con contexto y una pregunta para pensar.",
+  description: "Una app para leer la Biblia un poco cada día, con letra grande y paso a paso.",
 };
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#d3dfdb" },
-    { media: "(prefers-color-scheme: dark)", color: "#101a2a" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0f12" },
   ],
 };
 

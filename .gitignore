@@ -15,3 +15,7 @@ informes/
 
 # Borradores de marca con nombres descartados
 marca/anterior-*/
+
+# Claves y copias del servidor
+deploy/.env
+deploy/copias/

@@ -1,9 +1,10 @@
 import type { AddressInfo } from "node:net";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
-import { connect, getDb } from "@/db";
+import { getDb } from "@/db";
 import { aiSpend, chatUsage, conversation, memory, message, prepared, profile, session, subscription, user } from "@/db/schema";
 import { ANSWER, fakeOpenRouter } from "../scripts/fake-openrouter.mjs";
+import { testDatabase } from "./connect";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ set() {} }) }));
 
@@ -20,7 +21,7 @@ beforeAll(async () => {
   });
   delete process.env.DATABASE_URL;
   delete process.env.STRIPE_SECRET_KEY;
-  const connection = connect(undefined, "memory://");
+  const connection = await testDatabase();
   Object.assign(globalThis, { __versoDb: connection });
   await connection.ready;
 });

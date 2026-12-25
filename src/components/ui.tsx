@@ -3,8 +3,11 @@ import { formatRef, getPassage } from "@/lib/bible";
 
 export function Logo({ href }: { href: string }) {
   return (
-    <Link href={href} className="font-text text-2xl font-bold text-ink no-underline">
-      Christigo
+    <Link href={href} className="inline-block py-2">
+      <picture>
+        <source srcSet="/logo-oscuro.svg" media="(prefers-color-scheme: dark)" />
+        <img src="/logo.svg" alt="Christigo, inicio" width={157} height={30} />
+      </picture>
     </Link>
   );
 }

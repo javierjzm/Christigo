@@ -17,6 +17,8 @@ const migrationsFolder = path.join(process.cwd(), "drizzle");
 export function connect(url = process.env.DATABASE_URL, dir?: string): Connection {
   if (url) {
     const db = drizzlePg(url, { schema });
+    // Sin esto, reiniciar Postgres tira también la app. La siguiente consulta abre otra conexión.
+    db.$client.on("error", (error) => console.error("Se ha cortado una conexión con la base de datos", error));
     return { db: db as unknown as Db, ready: migratePg(db, { migrationsFolder }) };
   }
   // Al compilar no se toca la base: abrirla a la vez que el servidor la estropea.
