@@ -22,7 +22,7 @@ export function Ring({ name, art, done, locked = false, onPress }: { name: strin
       <View style={styles.ring}>
         <Svg width={SIZE} height={SIZE} style={styles.turned}>
           {done.map((d, i) => (
-            <Circle key={i} cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke={d ? theme.ringDone : theme.red} strokeWidth={d ? 2 : 4} strokeLinecap={n > 1 ? "round" : "butt"}
+            <Circle key={i} cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke={d ? theme.ringDone : theme.ring} strokeWidth={d ? 2 : 4} strokeLinecap={n > 1 ? "round" : "butt"}
               strokeDasharray={[LENGTH / n - gap, LENGTH]} strokeDashoffset={-((LENGTH / n) * i + gap / 2)} />
           ))}
         </Svg>

@@ -1,6 +1,7 @@
 /**
  * Blanco, negro y un rojo. El color lo ponen los cuadros; el rojo marca la acción principal, lo
- * pendiente de leer y el hilo que une los versículos.
+ * pendiente de leer y el hilo que une los versículos. Los errores van en otro color para que no se
+ * confundan con el botón de pagar. La paleta completa está en marca/colores.json.
  */
 const light = {
   page: "#ffffff",
@@ -8,12 +9,19 @@ const light = {
   ink: "#0e0f12",
   muted: "#5d616b",
   line: "#e4e6ea",
-  /** Fondo de la acción principal y anillos. */
+  /** Fondo de la acción principal, y su tono al pulsarla. */
   red: "#d92d12",
+  redPressed: "#b3230c",
+  /** Hilo y anillos por leer. */
+  ring: "#d92d12",
   onRed: "#ffffff",
   /** Rojo para texto: también pasa de 4,5:1 sobre "panel". */
   mark: "#ca2a10",
-  ringDone: "#8b909c",
+  /** Errores y borrar. Siempre con texto o icono, nunca solo el color. */
+  error: "#7d0f4a",
+  /** Algo activo o que ha salido bien. */
+  success: "#0a7d61",
+  ringDone: "#7c828f",
   mine: "#0e0f12",
   onMine: "#ffffff",
   press: "rgba(14,15,18,0.07)",
@@ -25,8 +33,12 @@ const dark: typeof light = {
   muted: "#a6abb6",
   line: "#2d3038",
   red: "#d92d12",
+  redPressed: "#b3230c",
+  ring: "#d92d12",
   onRed: "#ffffff",
   mark: "#ff7257",
+  error: "#f58ac0",
+  success: "#7fe3c4",
   ringDone: "#6d7380",
   mine: "#f4f5f7",
   onMine: "#0e0f12",
@@ -34,8 +46,8 @@ const dark: typeof light = {
 };
 
 /** Con "Aumentar contraste" del sistema. */
-const moreLight = { muted: "#3f434c", line: "#858a96", ringDone: "#5d616b", mark: "#a81f08", red: "#b3230c" };
-const moreDark = { muted: "#d5d8de", line: "#7a808d", ringDone: "#a6abb6", mark: "#ff9a85", red: "#c5280f" };
+const moreLight = { muted: "#3f434c", line: "#858a96", ringDone: "#5d616b", mark: "#a81f08", red: "#b3230c", redPressed: "#8a1b08", ring: "#b3230c" };
+const moreDark = { muted: "#d5d8de", line: "#7a808d", ringDone: "#a6abb6", mark: "#ff9a85", red: "#c5280f", ring: "#ff7257" };
 
 export type Theme = typeof light & { scheme: "light" | "dark" };
 const themes = {

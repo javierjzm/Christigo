@@ -72,7 +72,7 @@ export function Plans({ onBought, onSkip }: Props) {
               const on = interval === o.id;
               return (
                 <Pressable key={o.id} accessibilityRole="radio" aria-checked={on} accessibilityLabel={`${o.name}, ${o.price}. ${o.detail}`} onPress={() => setPlan(o.id)}
-                  style={[styles.option, !big && styles.half, { borderColor: on ? theme.ink : theme.line }]}>
+                  style={[styles.option, !big && styles.half, { borderColor: on ? theme.ink : theme.ringDone }]}>
                   <View style={styles.name}>
                     <Txt variant="strong" style={styles.grow}>{o.name}</Txt>
                     <View style={[styles.dot, { borderColor: on ? theme.ink : theme.muted, backgroundColor: on ? theme.ink : "transparent" }]}>{on && <Icon name="check" color={theme.page} size={14} />}</View>
@@ -85,7 +85,7 @@ export function Plans({ onBought, onSkip }: Props) {
           </View>
           {tight && note !== "" && <Txt variant="small" style={styles.note}>{note}</Txt>}
           <View style={[styles.path, big && styles.tall]}>
-            {!big && <View style={[styles.thread, { backgroundColor: theme.red }]} />}
+            {!big && <View style={[styles.thread, { backgroundColor: theme.ring }]} />}
             {first.steps.map((step) => (
               <View key={step.key} style={big ? styles.line : styles.stop}>
                 <View style={[styles.medal, { borderColor: theme.page, backgroundColor: theme.page }]}><Medal art={step.art} size={58} /></View>
@@ -119,7 +119,7 @@ function Point({ title, children }: { title: string; children: string }) {
   const theme = useTheme();
   return (
     <View style={styles.point}>
-      <Icon name="check" color={theme.mark} size={18} style={styles.check} />
+      <Icon name="check" color={theme.ink} size={18} style={styles.check} />
       <View style={styles.grow}>
         <Txt variant="strong">{title}</Txt>
         <Txt color={theme.muted}>{children}</Txt>

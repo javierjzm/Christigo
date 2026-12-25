@@ -25,8 +25,8 @@ export function Thread({ links, still = false }: { links: Link[]; still?: boolea
             style={({ pressed }) => [styles.link, pressed && styles.pressed]}
           >
             <View style={styles.rail}>
-              <View style={[styles.ring, { borderColor: theme.red }]}><Medal art={artOf(link.ref)} size={58} /></View>
-              {i < links.length - 1 && <View style={[styles.line, { backgroundColor: theme.red }]} />}
+              <View style={[styles.ring, { borderColor: theme.ring }]}><Medal art={artOf(link.ref)} size={58} /></View>
+              {i < links.length - 1 && <View style={[styles.line, { backgroundColor: theme.ring }]} />}
             </View>
             <View style={[styles.words, i < links.length - 1 && styles.between]}>
               <Txt variant="strong" color={theme.mark}>{formatRef(link.ref)}</Txt>

@@ -97,7 +97,7 @@ function StageRows({ stage, number, done, next, today, halfway, open: opened, fi
   const made = stage.steps.filter((s) => done(s.key)).length;
   const whole = made === stage.steps.length;
   const state = whole ? "Terminada" : `${made} de ${stage.steps.length} pasos`;
-  const thread = (on: boolean) => ({ backgroundColor: on ? theme.red : theme.line });
+  const thread = (on: boolean) => ({ backgroundColor: on ? theme.ring : theme.line });
   return (
     <>
       <Pressable accessibilityRole="button" aria-expanded={opened} accessibilityLabel={`Etapa ${number}, ${stage.name}. ${state}. ${stage.why}`}
@@ -105,7 +105,7 @@ function StageRows({ stage, number, done, next, today, halfway, open: opened, fi
         <View style={[styles.rail, styles.stageRail]}>
           {!first && <View style={[styles.line, styles.stageUpper, thread(before)]} />}
           {(opened || !last) && <View style={[styles.line, styles.stageLower, thread(opened ? done(stage.steps[0].key) : whole)]} />}
-          <View style={[styles.medal, { backgroundColor: theme.page, borderColor: whole || stage.steps.some((s) => s.key === next?.key) ? theme.red : theme.ringDone }]}><Medal art={stage.art} size={46} /></View>
+          <View style={[styles.medal, { backgroundColor: theme.page, borderColor: whole || stage.steps.some((s) => s.key === next?.key) ? theme.ring : theme.ringDone }]}><Medal art={stage.art} size={46} /></View>
         </View>
         <View style={[styles.words, styles.stageWords]}>
           <Txt variant="heading" accessibilityRole="text">{`${number}. ${stage.name}`}</Txt>
@@ -124,7 +124,7 @@ function StageRows({ stage, number, done, next, today, halfway, open: opened, fi
             <View style={styles.rail}>
               <View style={[styles.line, styles.upper, thread(did)]} />
               {(after || !last) && <View style={[styles.line, styles.lower, thread(after ? done(after.key) : whole)]} />}
-              <View style={[styles.node, { backgroundColor: did ? theme.red : theme.page, borderColor: did || now ? theme.red : theme.ringDone, borderWidth: now ? 3.5 : 1.5 }]}>
+              <View style={[styles.node, { backgroundColor: did ? theme.red : theme.page, borderColor: did || now ? theme.ring : theme.ringDone, borderWidth: now ? 3.5 : 1.5 }]}>
                 {did ? <Icon name="check" color={theme.onRed} size={17} /> : <Txt variant="strong" color={now ? theme.ink : theme.muted} maxFontSizeMultiplier={1.2} style={styles.number}>{i + 1}</Txt>}
               </View>
             </View>

@@ -19,7 +19,7 @@ export function Row({ title, detail, value, onPress, external, danger }: RowProp
       style={({ pressed }) => [styles.row, { borderColor: theme.line }, pressed && { backgroundColor: theme.press }]}
     >
       <View style={styles.grow}>
-        <Txt variant="strong" color={danger ? theme.mark : undefined}>{title}</Txt>
+        <Txt variant="strong" color={danger ? theme.error : undefined}>{title}</Txt>
         {detail && <Txt variant="small">{detail}</Txt>}
         {big && value && <Txt color={theme.muted}>{value}</Txt>}
       </View>

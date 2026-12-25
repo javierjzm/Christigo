@@ -20,6 +20,7 @@ const icons = {
   close: { ios: "xmark", android: "close", web: "close" },
   send: { ios: "arrow.up", android: "arrow_upward", web: "arrow_upward" },
   stop: { ios: "stop.fill", android: "stop", web: "stop" },
+  alert: { ios: "exclamationmark.circle", android: "error", web: "error" },
   flag: { ios: "flag", android: "flag", web: "flag" },
   trash: { ios: "trash", android: "delete", web: "delete" },
   lock: { ios: "lock", android: "lock", web: "lock" },

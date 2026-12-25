@@ -174,7 +174,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
         {first.steps.map((step) => (
           <View key={step.key} style={styles.stage} accessible accessibilityLabel={`${step.title}. ${stepDetail(step)}`}>
             <View style={styles.rail}>
-              <View style={[styles.thread, { backgroundColor: theme.red }]} />
+              <View style={[styles.thread, { backgroundColor: theme.ring }]} />
               <Medal art={step.art} size={46} />
             </View>
             <View style={styles.grow}>
@@ -184,7 +184,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
           </View>
         ))}
         <View style={styles.stage} accessible accessibilityLabel={`Después eliges tú. Por ejemplo, ${later.join(" o ")}`}>
-          <View style={[styles.rail, styles.open, { borderColor: theme.red, backgroundColor: theme.page }]}><Icon name="forward" color={theme.mark} size={18} /></View>
+          <View style={[styles.rail, styles.open, { borderColor: theme.ring, backgroundColor: theme.page }]}><Icon name="forward" color={theme.mark} size={18} /></View>
           <View style={styles.grow}>
             <Txt variant="strong">Después eliges tú</Txt>
             <Txt color={theme.muted}>{`Por ejemplo, ${later.join(" o ")}.`}</Txt>
@@ -241,7 +241,7 @@ function Progress({ step }: { step: Step }) {
         {PARTS.map((name, part) => {
           const inside = STEPS.filter((s) => s.part === part);
           const done = part < step.part ? 1 : part > step.part ? 0 : (inside.indexOf(step) + 1) / inside.length;
-          return <View key={name} style={[styles.part, { backgroundColor: theme.line }]}><View style={[styles.done, { width: `${done * 100}%`, backgroundColor: theme.red }]} /></View>;
+          return <View key={name} style={[styles.part, { backgroundColor: theme.line }]}><View style={[styles.done, { width: `${done * 100}%`, backgroundColor: theme.ring }]} /></View>;
         })}
       </View>
       <View style={styles.where}>

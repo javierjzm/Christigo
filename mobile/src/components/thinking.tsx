@@ -18,7 +18,7 @@ function Dot({ delay }: { delay: number }) {
     if (!still) up.set(withDelay(delay, withRepeat(withSequence(withTiming(-7, { duration: 260 }), withTiming(0, { duration: 260 }), withTiming(0, { duration: 380 })), -1)));
   }, [delay, still, up]);
   const move = useAnimatedStyle(() => ({ transform: [{ translateY: up.get() }] }));
-  return <Animated.View style={[styles.dot, { backgroundColor: theme.red }, move]} />;
+  return <Animated.View style={[styles.dot, { backgroundColor: theme.ring }, move]} />;
 }
 
 const styles = StyleSheet.create({

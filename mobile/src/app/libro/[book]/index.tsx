@@ -36,7 +36,7 @@ export default function BookScreen() {
               onPress={() => router.push({ pathname: "/historia", params: { libro: book, capitulo: String(n) } })}
               style={({ pressed }) => pressed && styles.pressed}
             >
-              <View style={[styles.circle, read ? { borderColor: theme.ringDone, borderWidth: 1.5 } : { borderColor: theme.red }]}><Txt variant="strong" color={read ? theme.muted : undefined} maxFontSizeMultiplier={1.5}>{n}</Txt></View>
+              <View style={[styles.circle, read ? { borderColor: theme.ringDone, borderWidth: 1.5 } : { borderColor: theme.ring }]}><Txt variant="strong" color={read ? theme.muted : undefined} maxFontSizeMultiplier={1.5}>{n}</Txt></View>
             </Pressable>
           );
         })}

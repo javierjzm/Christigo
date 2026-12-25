@@ -38,7 +38,7 @@ clave se puede usar el simulador que explica el README de la raíz.
 - **Paso.** Leer el pasaje como historia y hablarlo ([paso.tsx](src/app/paso.tsx)). Cada uno trae preguntas con respuesta escrita (`src/content/talks.ts` en la raíz), que no gastan preguntas de la IA.
 - **Preguntar.** Se abre con el pasaje que toca y admite cualquier otra pregunta. Conversación adaptada al cuestionario del principio (16 preguntas, unos tres minutos, todo se puede saltar). Cada respuesta enseña de qué versículos sale y dónde no hay acuerdo.
 - **Leer.** Perfiles de personajes y recorridos, con sus partes, que se añaden al camino como etapa ([profiles.ts](src/lib/profiles.ts)); la Biblia entera y pasajes de hoy. La Biblia como historias a pantalla completa, con voz opcional. El muro del día tiene final.
-- **Los cuadros ponen el color.** Son pintura clásica en dominio público (`src/lib/art.ts`). La interfaz es blanca o negra, con un solo rojo (`src/theme/colors.ts`).
+- **Los cuadros ponen el color.** Son pintura clásica en dominio público (`src/lib/art.ts`). La interfaz es blanca o negra, con un solo rojo (`src/theme/colors.ts`); los errores van en granate para no confundirse con el botón de pagar. Manual en `marca/`.
 - **Sin racha ni premios.** Los anillos solo indican qué partes quedan por leer.
 
 ## Decisiones

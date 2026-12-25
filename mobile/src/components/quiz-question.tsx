@@ -37,7 +37,7 @@ export function QuizQuestion({ step, chosen, onChange, titleRef }: Props) {
             const on = chosen.includes(o.id);
             return (
               <Pressable key={o.id} accessibilityRole={role} aria-checked={on} aria-disabled={full && !on} accessibilityLabel={`${o.label}. ${o.hint}`} onPress={() => press(o.id)}
-                style={({ pressed }) => [styles.topicEdge, big && styles.wide, { borderColor: on ? theme.red : "transparent" }, full && !on && styles.off, pressed && styles.pressed]}>
+                style={({ pressed }) => [styles.topicEdge, big && styles.wide, { borderColor: on ? theme.ring : "transparent" }, full && !on && styles.off, pressed && styles.pressed]}>
                 <View style={styles.topic}>
                   <Picture art={TOPIC_ART[o.id]} />
                   <Shade height="75%" />

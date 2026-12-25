@@ -194,7 +194,7 @@ export function Chat({ head, intro, starts, inStep = false, foot, bottom = 0 }: 
             />
             <Pressable accessibilityRole="button" accessibilityLabel={status === "thinking" || status === "writing" ? "Detener la respuesta" : "Enviar"}
               accessibilityState={{ disabled: !busy && !draft.trim() }} disabled={status === "loading" || (!busy && !draft.trim())} onPress={busy ? talk.stop : send}
-              style={({ pressed }) => [styles.send, { backgroundColor: !busy && !draft.trim() ? theme.line : theme.red }, pressed && styles.pressed]}>
+              style={({ pressed }) => [styles.send, { backgroundColor: !busy && !draft.trim() ? theme.line : pressed ? theme.redPressed : theme.red }]}>
               <Icon name={busy ? "stop" : "send"} color={!busy && !draft.trim() ? theme.muted : theme.onRed} />
             </Pressable>
           </View>
