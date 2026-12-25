@@ -20,7 +20,7 @@ export function CardHead({ place, value, onClose, action }: HeadProps) {
   return (
     <View style={styles.head}>
       <View style={styles.tools}>
-        <IconButton icon="close" word="Salir" label="Salir. Se guarda por dónde vas" onPress={onClose} />
+        <IconButton icon="close" word="Salir" label="Salir" onPress={onClose} />
         <View style={styles.grow} />
         {action}
       </View>

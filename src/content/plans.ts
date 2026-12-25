@@ -38,11 +38,11 @@ export const PLANS: Plan[] = [
     summary: "Consejos antiguos sobre conversaciones difíciles, de Proverbios a Santiago.",
     premium: false,
     days: [
-      { title: "Pronto para oír", ref: "JAM 1:19-20", question: "¿Con quién quieres escuchar más hoy?" },
+      { title: "Pronto para oír", ref: "JAM 1:19-20", question: "¿A quién quieres escuchar mejor hoy?" },
       { title: "La respuesta blanda", ref: "PRO 15:1-4", question: "¿Qué frase habrías dicho de otra forma?" },
       { title: "Responder antes de oír", ref: "PRO 18:13-15", question: "¿Qué pregunta podrías hacer antes de opinar?" },
       { title: "Un fuego pequeño", ref: "JAM 3:3-10", question: "¿Qué palabras tuyas han hecho bien?" },
-      { title: "Manzanas de oro", ref: "PRO 25:11-12", question: "¿Qué elogio sincero tienes pendiente?" },
+      { title: "Manzanas de oro", ref: "PRO 25:11-12", question: "¿Qué palabra dicha a tiempo te hizo bien?" },
       { title: "Palabras que edifican", ref: "EPH 4:29-32", question: "¿Cómo te gusta que te hablen cuando te equivocas?" },
       { title: "La lengua que cura", ref: "PRO 12:18-20", question: "¿Qué te llevas de esta semana?" },
     ],
@@ -57,7 +57,7 @@ export const PLANS: Plan[] = [
       { title: "Dondequiera que vayas", ref: "RUT 1:15-22", question: "¿Quién te ha acompañado sin tener que hacerlo?" },
       { title: "En el campo de Booz", ref: "RUT 2:1-13", question: "¿Cuándo te hizo bien la amabilidad de alguien desconocido?" },
       { title: "Pan compartido", ref: "RUT 2:14-23", question: "¿Qué gesto de generosidad ves en la escena?" },
-      { title: "La era de noche", ref: "RUT 3:1-13", question: "¿Qué arriesga Rut en este capítulo?" },
+      { title: "La era de noche", ref: "RUT 3:1-18", question: "¿Qué arriesga Rut en este capítulo?" },
       { title: "A la puerta de la ciudad", ref: "RUT 4:1-12", question: "¿Qué compromisos haces delante de otras personas?" },
       { title: "Un hijo para Noemí", ref: "RUT 4:13-17", question: "¿Cómo ha cambiado Noemí desde el principio?" },
     ],
@@ -65,7 +65,7 @@ export const PLANS: Plan[] = [
   {
     id: "parabolas",
     name: "Siete parábolas",
-    summary: "Relatos cortos con final abierto: semillas, monedas, caminos y hermanos.",
+    summary: "Relatos cortos de Jesús: semillas, monedas, caminos y hermanos.",
     premium: false,
     days: [
       { title: "La oveja", ref: "LUK 15:1-7", question: "¿Desde qué personaje has leído la historia?" },

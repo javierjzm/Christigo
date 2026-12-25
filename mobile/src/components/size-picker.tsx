@@ -17,7 +17,7 @@ export function SizePicker() {
             style={[styles.option, { borderColor: on ? theme.ink : theme.ringDone }]}>
             <View style={styles.words}>
               <Txt variant="strong" size={value}>{label}</Txt>
-              <Txt size={value}>Jehová es mi pastor; nada me faltará.</Txt>
+              <Txt size={value}>La paz os dejo, mi paz os doy.</Txt>
             </View>
             <View style={[styles.dot, { borderColor: on ? theme.ink : theme.muted, backgroundColor: on ? theme.ink : "transparent" }]}>{on && <Icon name="check" color={theme.page} size={16} />}</View>
           </Pressable>

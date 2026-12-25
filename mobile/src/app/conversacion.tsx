@@ -27,4 +27,4 @@ export default function ConversationScreen() {
   );
 }
 
-const styles = StyleSheet.create({ thread: { paddingTop: 10, paddingBottom: 14, gap: 24 } });
+const styles = StyleSheet.create({ thread: { paddingTop: 10, paddingBottom: 14, gap: 30 } });

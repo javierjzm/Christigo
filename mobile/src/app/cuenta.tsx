@@ -28,6 +28,7 @@ export default function AccountScreen() {
       <Block>
         <Txt variant="heading">{me?.name}</Txt>
         <Txt>{me?.email}</Txt>
+        <Txt variant="small">Al cerrar sesión se apaga el aviso diario y se borran de este teléfono las marcas de los capítulos leídos. Tu viaje y tus versículos guardados siguen en tu cuenta.</Txt>
         <Button kind="soft" busy={busy === "leave"} onPress={() => void run("leave", signOut)}>Cerrar sesión</Button>
       </Block>
       {me?.confirmEmail && (
@@ -40,13 +41,13 @@ export default function AccountScreen() {
       )}
       <Block>
         <Txt variant="heading">Tus datos</Txt>
-        <Txt>Un archivo con todo lo que Christigo guarda de ti: respuestas, lecturas, guardados, planes y conversaciones.</Txt>
+        <Txt>Un archivo con lo que hay en tu cuenta: respuestas, avance del viaje, versículos guardados, conversaciones, lo que recuerdo de ti y lecturas para ti. Es un formato para ordenador: puedes enviártelo por correo.</Txt>
         {error?.from === "export" && <ErrorNote error={error.cause} />}
         <Button kind="soft" busy={busy === "export"} onPress={() => void run("export", exportData)}>Descargar mis datos</Button>
       </Block>
       <Block>
         <Txt variant="heading">Borrar la cuenta</Txt>
-        <Txt>Se borran tus lecturas, guardados y conversaciones. Si tienes Premium, se cancela. No se puede deshacer.</Txt>
+        <Txt>Se borran tus lecturas, guardados y conversaciones. Si tienes Premium, termina en ese momento y no se devuelve lo que quede por usar. No se puede deshacer.</Txt>
         {deleting ? (
           <View style={{ gap: 14 }}>
             <Field label="Contraseña" hint="Para confirmar que eres tú" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" textContentType="password" />

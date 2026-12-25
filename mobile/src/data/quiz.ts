@@ -66,7 +66,7 @@ export const QUIZ = {
   style: [
     { id: "directo", label: "Al grano", sample: "No quería que Dios perdonara a Nínive. Lo confiesa él mismo en el capítulo 4.", effect: "Primero la respuesta, sin rodeos." },
     { id: "contexto", label: "Con contexto", sample: "Nínive era una gran ciudad de Asiria, el imperio que acabó arrasando Israel. Jonás no quería verla perdonada.", effect: "Te cuento quién escribió el texto y qué pasaba." },
-    { id: "preguntas", label: "Con preguntas", sample: "Lo dice al final del libro. Antes de leerlo: ¿y si perdonaran a quien más daño te ha hecho?", effect: "Acabo con una pregunta para que llegues por tu cuenta." },
+    { id: "preguntas", label: "Con preguntas", sample: "Lo dice al final del libro. Antes de leerlo: ¿te has enfadado alguna vez porque perdonaron a alguien?", effect: "Acabo con una pregunta para que llegues por tu cuenta." },
   ],
   tone: [
     { id: "cercano", label: "Cercano", sample: "Uf, eso deja mal cuerpo. ¿Qué ha pasado? Lo miramos sin prisa.", effect: "Te hablo con cercanía." },

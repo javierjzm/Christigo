@@ -58,7 +58,7 @@ export default function BibleScreen() {
             )}
           </View>
         }
-        ListEmptyComponent={place ? undefined : <Txt style={styles.empty}>No hay ningún libro con ese nombre.</Txt>}
+        ListEmptyComponent={place ? undefined : <Txt style={styles.empty}>Esta Biblia no trae ningún libro con ese nombre. Revisa cómo está escrito. Los siete libros propios de la Biblia católica, como Tobías o Macabeos, no están.</Txt>}
         renderItem={({ item }) => (
           <Pressable accessibilityRole="button" onPress={() => open(item.code)} style={({ pressed }) => [styles.book, { borderColor: theme.line }, pressed && { backgroundColor: theme.press }]}>
             <Txt variant="strong">{item.name}</Txt>

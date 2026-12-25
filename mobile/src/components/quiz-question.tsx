@@ -13,7 +13,7 @@ import { Txt } from "./text";
 
 type Props = { step: Step; chosen: string[]; onChange: (ids: string[]) => void; titleRef: Ref<TextInstance> };
 
-const PLAN = { month: `Premium, ${PRICE.month}`, year: `Premium anual, ${PRICE.year}` };
+const PLAN = { month: `Con Premium, ${PRICE.month}`, year: `Con Premium. Al año, ${PRICE.year}` };
 
 /** Una pregunta con sus opciones. Lo elegido lleva una marca, además del color. */
 export function QuizQuestion({ step, chosen, onChange, titleRef }: Props) {

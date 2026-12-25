@@ -10,17 +10,19 @@ type Props = {
   what?: string;
   /** Al terminar, para pasar de página. */
   onEnd?: () => void;
+  /** En gris, donde un botón negro se confundiría con lo que ha escrito la persona. */
+  soft?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
 /** El botón de escuchar, igual en toda la app. Es de Premium: sin plan lleva candado y abre los planes. */
-export function Listen({ text, what, onEnd, style }: Props) {
+export function Listen({ text, what, onEnd, soft = false, style }: Props) {
   const premium = usePremium();
   const voice = useVoice(text, onEnd);
   const word = voice.talking ? "Parar" : "Escuchar";
   return (
     <Button
-      small kind="strong" style={style} icon={!premium ? "lock" : voice.talking ? "stop" : "voice"}
+      small kind={soft ? "soft" : "strong"} style={style} icon={!premium ? "lock" : voice.talking ? "stop" : "voice"}
       accessibilityLabel={premium ? [word, what].filter(Boolean).join(" ") : "Escuchar, con Premium"}
       onPress={premium ? voice.toggle : () => router.push("/premium")}
     >{word}</Button>

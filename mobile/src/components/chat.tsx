@@ -1,19 +1,21 @@
 import { router } from "expo-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Dimensions, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, type ScrollViewInstance, type TextInputInstance, type ViewInstance } from "react-native";
 import { useKeyboardState, useReanimatedKeyboardAnimation } from "react-native-keyboard-controller";
 import Animated, { FadeInDown, useAnimatedStyle } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "./button";
 import { ChatConsent } from "./chat-consent";
+import { HelpCard } from "./help";
 import { Icon } from "./icon";
 import { IconButton } from "./icon-button";
-import { Listen } from "./listen";
 import { Medal } from "./picture";
+import { Reply } from "./reply";
 import { Failure, Loading } from "./state";
 import { Txt } from "./text";
 import { Thinking } from "./thinking";
-import { Answer, Prepared } from "./thread";
+import { Answer, Paragraphs, Prepared, WRITTEN } from "./thread";
+import { inDanger } from "@/data/danger";
 import { MESSAGES_PER_DAY } from "@/data/plans";
 import { QUESTIONS } from "@/data/questions";
 import type { Answers } from "@/data/quiz";
@@ -173,11 +175,12 @@ export function Chat({ head, intro, starts, startsTitle, inStep = false, below: 
           placeholder={quote ? "¿Qué quieres saber?" : inStep ? "Escribe tu pregunta" : "Pregunta lo que sea"} placeholderTextColor={theme.muted} accessibilityLabel="Tu pregunta"
           selectionColor={theme.mark} style={[styles.input, { color: theme.ink, backgroundColor: theme.panel, fontSize }]}
         />
-        <Pressable accessibilityRole="button" accessibilityLabel={busy ? "Parar la respuesta" : "Enviar"}
+        {/* Con letra muy grande va en su propia línea: hasta que hay algo que enviar, ese sitio es para leer. */}
+        {(!big || busy || draft.trim() !== "") && <Pressable accessibilityRole="button" accessibilityLabel={busy ? "Parar la respuesta" : "Enviar"}
           accessibilityState={{ disabled: !busy && !draft.trim() }} disabled={status === "loading" || (!busy && !draft.trim())} onPress={busy ? talk.stop : send}
           style={({ pressed }) => [styles.send, { backgroundColor: !busy && !draft.trim() ? theme.line : pressed ? theme.redPressed : theme.red }]}>
           <Txt variant="strong" color={!busy && !draft.trim() ? theme.muted : theme.onRed}>{busy ? "Parar" : "Enviar"}</Txt>
-        </Pressable>
+        </Pressable>}
       </View>
     </>
   );
@@ -192,12 +195,19 @@ export function Chat({ head, intro, starts, startsTitle, inStep = false, below: 
               {(!started || inStep) && <View style={styles.intro}>{intro}{upper && composer}{!started && startsTitle && <Txt variant="strong">{startsTitle}</Txt>}{!started && <Starts ideas={starts} />}{!started && after}</View>}
               {turns.map((turn, i) => {
                 const final = i === turns.length - 1;
+                // Los teléfonos salen al momento y sin red, conteste o no la IA. Y entonces no se vende nada.
+                const danger = turn.items[0].kind === "me" && inDanger(turn.items[0].text);
                 return (
                   <View key={turn.key} onLayout={(e) => settle(turn.key, e.nativeEvent.layout.y)} style={[styles.turn, final && { minHeight: Math.max(0, room - 24) }]}>
-                    {turn.items.map((item) => <Message key={item.key} item={item} answers={reader.answers} writing={status === "writing" && item === last} />)}
-                    {final && status === "thinking" && <Thinking />}
-                    {final && blocked && <Gate />}
-                    {final && ideas.length > 0 && <View style={styles.more}><Txt variant="strong">Puedes seguir por aquí</Txt><Starts ideas={ideas.slice(0, 3)} /></View>}
+                    {turn.items.map((item) => (
+                      <Fragment key={item.key}>
+                        <Message item={item} answers={reader.answers} writing={status === "writing" && item === last} />
+                        {danger && item.kind === "me" && <HelpCard />}
+                      </Fragment>
+                    ))}
+                    {final && status === "thinking" && <Reply by="Preparando la respuesta"><Thinking /></Reply>}
+                    {final && blocked && !(danger && blocked.reason === "premium") && <Gate />}
+                    {final && !danger && ideas.length > 0 && <View style={[styles.more, { borderColor: theme.line }]}><Txt variant="heading">Puedes seguir por aquí</Txt><Starts ideas={ideas.slice(0, 3)} /></View>}
                   </View>
                 );
               })}
@@ -228,32 +238,30 @@ export function Message({ item, answers, writing }: { item: Item; answers: Answe
   if (item.kind === "answer") return <Answer content={item.content} writing={writing} />;
   if (item.kind === "prepared") return <Animated.View entering={FadeInDown.duration(260)}><Prepared id={item.id} answers={answers} /></Animated.View>;
   if (item.kind === "step") {
-    return (
-      <Animated.View entering={FadeInDown.duration(260)} style={styles.answer}>
-        <Listen text={TALKS[item.step]?.[item.n]?.a ?? ""} what="la respuesta" style={styles.listen} />
-        <Txt variant="reading">{TALKS[item.step]?.[item.n]?.a}</Txt>
-        <Txt variant="small">Respuesta escrita por Christigo, sin IA.</Txt>
-      </Animated.View>
-    );
+    const text = TALKS[item.step]?.[item.n]?.a ?? "";
+    return <Animated.View entering={FadeInDown.duration(260)}><Reply by={WRITTEN} speech={text}><Paragraphs text={text} /></Reply></Animated.View>;
   }
   if (item.kind === "noted") {
     return (
       <Animated.View entering={FadeInDown.duration(260)} style={[styles.noted, { borderColor: theme.line }]} accessibilityLiveRegion="polite">
         <Txt variant="strong">Lo recordaré otros días</Txt>
         <Txt>{item.text}</Txt>
-        <Button kind="text" style={styles.see} onPress={() => router.push("/recuerdos")}>Ver o cambiar lo que recuerdo</Button>
+        <Button kind="text" small icon="compose" style={styles.see} onPress={() => router.push("/recuerdos")}>Ver o cambiar</Button>
       </Animated.View>
     );
   }
   return (
-    <View style={[styles.mine, { backgroundColor: theme.mine }]}>
-      {item.quote && (
-        <View style={styles.cite}>
-          <Medal art={artOf(item.quote)} size={32} />
-          <Txt variant="strong" color={theme.onMine} style={styles.citeText}>{formatRef(item.quote)}</Txt>
-        </View>
-      )}
-      <Txt selectable color={theme.onMine} style={styles.mineText}>{item.text}</Txt>
+    <View style={styles.asked}>
+      <Txt variant="small">Tu pregunta</Txt>
+      <View style={[styles.mine, { backgroundColor: theme.mine }]}>
+        {item.quote && (
+          <View style={styles.cite}>
+            <Medal art={artOf(item.quote)} size={32} />
+            <Txt variant="strong" color={theme.onMine} style={styles.citeText}>{formatRef(item.quote)}</Txt>
+          </View>
+        )}
+        <Txt selectable color={theme.onMine} style={styles.mineText}>{item.text}</Txt>
+      </View>
     </View>
   );
 }
@@ -273,7 +281,7 @@ function Gate() {
   if (blocked.reason === "consent") return <View style={styles.gateBox}><ChatConsent onAllowed={() => go.current()} /></View>;
   const card = {
     premium: { title: "Tu plan ha terminado", text: "Las preguntas las contesta la IA, que es de Premium. La tuya te espera aquí.", action: "Ver Premium", go: () => router.push("/premium") },
-    off: { title: "La IA no está disponible ahora", text: "Puedes seguir con tu viaje, la Biblia y las preguntas de abajo, que ya tienen respuesta escrita.", action: "Volver a intentarlo", go: retry },
+    off: { title: "La IA no está disponible ahora", text: "Puedes seguir con tu viaje y con la Biblia. Prueba otra vez dentro de unos minutos: tu pregunta se queda aquí.", action: "Volver a intentarlo", go: retry },
     limit: { title: `Has hecho las ${MESSAGES_PER_DAY} preguntas de hoy`, text: `Mañana tendrás otras ${MESSAGES_PER_DAY}. Las que ya tienen respuesta escrita no cuentan.`, action: undefined, go: retry },
     error: { title: "No ha llegado la respuesta", text: blocked.error ? errorText(blocked.error) : "La has detenido antes de que empezara. Cuenta como una de las de hoy.", action: "Volver a preguntar", go: retry },
   }[blocked.reason];
@@ -289,13 +297,14 @@ function Gate() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   column: { flex: 1, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
-  thread: { paddingTop: 6, paddingBottom: 12, gap: 24 },
+  thread: { paddingTop: 6, paddingBottom: 16, gap: 36 },
   intro: { paddingHorizontal: GUTTER, gap: 18 },
   starts: { gap: 12 },
   start: { minHeight: 56, borderRadius: 17, paddingHorizontal: 18, paddingVertical: 13, flexDirection: "row", alignItems: "center", gap: 12 },
   pressed: { opacity: 0.75 },
-  turn: { gap: 20 },
-  mine: { alignSelf: "flex-end", maxWidth: "84%", marginRight: GUTTER, borderRadius: 21, borderBottomRightRadius: 5, paddingHorizontal: 16, paddingVertical: 11, gap: 8 },
+  turn: { gap: 26 },
+  asked: { alignSelf: "flex-end", alignItems: "flex-end", maxWidth: "84%", marginRight: GUTTER, gap: 5 },
+  mine: { borderRadius: 21, borderBottomRightRadius: 5, paddingHorizontal: 16, paddingVertical: 11, gap: 8 },
   mineText: { fontSize: 19, lineHeight: 27 },
   cite: { flexDirection: "row", alignItems: "center", gap: 9 },
   citeText: { fontSize: 17, lineHeight: 23, flexShrink: 1 },
@@ -305,12 +314,10 @@ const styles = StyleSheet.create({
   input: { flex: 1, minHeight: 56, maxHeight: 150, borderRadius: 28, paddingHorizontal: 19, paddingTop: 15, paddingBottom: 15, fontFamily: fonts.text, textAlignVertical: "center" },
   stack: { flexDirection: "column", alignItems: "stretch" },
   send: { minHeight: 56, borderRadius: 28, paddingHorizontal: 20, alignItems: "center", justifyContent: "center" },
-  more: { paddingHorizontal: GUTTER, gap: 10 },
+  more: { marginHorizontal: GUTTER, borderTopWidth: 1.5, paddingTop: 20, gap: 12 },
   left: { paddingBottom: 8 },
   under: { paddingHorizontal: GUTTER, paddingBottom: 10 },
-  answer: { gap: 12, paddingHorizontal: GUTTER },
-  listen: { alignSelf: "flex-start" },
-  noted: { marginHorizontal: GUTTER, borderTopWidth: 1.5, paddingTop: 12, gap: 2 },
+  noted: { marginHorizontal: GUTTER, borderWidth: 1.5, borderRadius: 17, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6, gap: 4 },
   see: { alignSelf: "flex-start", paddingHorizontal: 0 },
   gateBox: { paddingHorizontal: GUTTER },
   gate: { marginHorizontal: GUTTER, borderRadius: 22, padding: 18, gap: 12 },

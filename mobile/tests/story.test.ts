@@ -69,7 +69,7 @@ describe("hilo", () => {
     expect(parseThread("Huye por otra razón.\n\n[[JON 1:3]]\nSe va.\n\n[[JON 4:2]]\nLo confiesa.\n\nDónde no hay acuerdo: es historia o parábola.\n\n¿Y tú?")).toEqual([
       { type: "text", text: "Huye por otra razón." },
       { type: "thread", links: [{ ref: "JON 1:3", note: "Se va." }, { ref: "JON 4:2", note: "Lo confiesa." }] },
-      { type: "dispute", text: "es historia o parábola." },
+      { type: "dispute", text: "Es historia o parábola." },
       { type: "text", text: "¿Y tú?" },
     ]);
   });

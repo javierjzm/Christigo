@@ -30,7 +30,7 @@ test("una respuesta se oye con sus versículos y sin códigos", () => {
   const said = spokenAnswer("Jesús habla de esto.\n\n[[MAT 6:34]]\nHoy ya tiene bastante.\n\nDónde no hay acuerdo: unos lo leen de otra forma.");
   expect(said).toContain("Mateo 6, versículo 34");
   expect(said).toContain("Hoy ya tiene bastante.");
-  expect(said).toContain("Dónde no hay acuerdo. unos");
+  expect(said).toContain("Dónde no hay acuerdo. Unos");
   expect(said).not.toMatch(/\[\[|MAT/);
   expect(spokenRef("PSA 23:1-4")).toBe("Salmos 23, versículos 1 a 4");
 });

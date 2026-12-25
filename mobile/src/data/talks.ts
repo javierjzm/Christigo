@@ -8,11 +8,11 @@ export type TalkLine = { q: string; a: string };
 const t = (...lines: [q: string, a: string][]): TalkLine[] => lines.map(([q, a]) => ({ q, a }));
 
 const LILIES = t(
-  ["¿Dice que no haga planes?", "No habla de planes, habla de afán: la palabra griega describe una mente dividida por la preocupación. En el texto los pájaros comen, pero también buscan. La idea es no vivir hoy el peso de todos los días."],
-  ["¿Por qué habla de lirios?", "Jesús habla al aire libre, a gente que trabaja el campo o hila la ropa. Señala lo que tienen delante. Las flores duran poco y aun así son hermosas, más que la ropa de Salomón, que era el ejemplo de lujo."],
+  ["¿Dice que no haga planes?", "No habla de planes, habla de angustia. «Congojarse» traduce un verbo griego que significa preocuparse mucho. Los pájaros del texto no siembran ni guardan, y aun así comen. La idea es no vivir hoy el peso de todos los días."],
+  ["¿Por qué habla de lirios?", "Jesús habla al aire libre, a gente que trabaja el campo o hila la lana. Señala lo que tienen delante. Las flores duran poco y aun así son hermosas, más que la ropa de Salomón, que era el ejemplo de lujo."],
 );
 const PRODIGAL = t(
-  ["¿Por qué pide la herencia antes?", "Pedirla en vida del padre era casi decirle que ya no lo necesitaba. El oyente de entonces esperaba un castigo. La parábola sorprende porque el padre reparte los bienes y le deja marchar."],
+  ["¿Por qué pide la herencia antes?", "El relato no da el motivo. Pedirla en vida del padre podía sonar a que ya no lo necesitaba. Aun así, el padre reparte los bienes y le deja marchar."],
   ["¿Qué significan el anillo y la ropa?", "El hijo pensaba pedir trabajo como jornalero. La ropa, el anillo y el calzado son señales de que vuelve como hijo. El padre contesta con gestos antes de que él termine la disculpa."],
 );
 const PSALM8 = t(
@@ -23,7 +23,7 @@ const PSALM8 = t(
 export const TALKS: Record<string, TalkLine[]> = {
   "calma/1": t(
     ["¿Por qué estaba preso Pablo?", "La carta habla de sus prisiones por anunciar el evangelio, pero no cuenta el proceso. Tampoco dice desde qué ciudad escribe: se ha propuesto Roma, Éfeso y Cesarea."],
-    ["¿Qué es «la paz que sobrepuja todo entendimiento»?", "Pablo habla de una paz que no depende de tener todas las explicaciones. Dice que «guardará» el corazón, con un verbo que se usaba para los soldados que vigilan una ciudad."],
+    ["¿Qué es «la paz de Dios, que sobrepuja todo entendimiento»?", "Pablo habla de una paz que no depende de tener todas las explicaciones. Dice que «guardará» el corazón, con un verbo que se usaba para los soldados que vigilan una ciudad."],
   ),
   "calma/2": t(
     ["¿Qué quiere decir «basta al día su afán»?", "Que cada día trae ya su propia carga. La frase no niega que mañana pueda ser difícil. Propone no llevar hoy también ese peso."],
@@ -34,11 +34,11 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Para qué servían la vara y el cayado?", "La vara defendía al rebaño de los animales y el cayado lo guiaba. Por eso infunden aliento: uno protege y el otro marca el camino."],
   ),
   "paciencia/1": t(
-    ["¿Está mal enfadarse?", "Santiago no dice que nunca haya enfado: dice que sea tardío. Avisa de que, cuando manda la ira, no suele salir algo justo."],
-    ["¿Quién era Santiago?", "La tradición lo identifica con Santiago, hermano de Jesús y figura importante en Jerusalén. Parte de los estudiosos cree que la carta la escribió otra persona en su nombre."],
+    ["¿Está mal enfadarse?", "Santiago no dice que nunca haya enfado: dice que sea tardío. Avisa de que la ira no produce lo que Dios considera justo."],
+    ["¿Quién era Santiago?", "La tradición lo identifica con el Santiago al que Pablo llama «el hermano del Señor», figura importante en Jerusalén. La Iglesia católica entiende ahí «hermano» como pariente; muchos protestantes, en sentido literal. Parte de los estudiosos cree que la carta la escribió otra persona en su nombre."],
   ),
   "paciencia/2": t(
-    ["¿Qué significa «sufridos en la tribulación»?", "«Sufridos» es aquí aguantar con firmeza, no buscar el dolor. En español actual diríamos constantes o pacientes en los momentos difíciles."],
+    ["¿Qué significa «sufridos en la tribulación»?", "«Sufridos» es aquí tener firmeza en los malos tiempos. No es buscar el dolor ni aguantar a quien nos hace daño. En español actual diríamos constantes o pacientes en los momentos difíciles."],
     ["¿Habla de una persona sola?", "Habla en plural. Está en una lista sobre cómo vivir juntos: compartir, recibir en casa, alegrarse y llorar con los demás. La paciencia aparece como algo que se sostiene en grupo."],
   ),
   "paciencia/3": t(
@@ -47,7 +47,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "gratitud/1": t(
     ["¿Hay que estar siempre alegre?", "Las frases son muy cortas y suenan absolutas. La misma carta habla de pérdidas y de gente que está triste, así que no pide fingir. Muchos lo leen como una dirección, no como un estado de ánimo continuo."],
-    ["¿Qué es «orar sin cesar»?", "No puede ser rezar en voz alta todo el día: Pablo trabajaba con sus manos. Suele entenderse como volver a ello a menudo. En el cristianismo oriental inspiró la costumbre de repetir una oración breve."],
+    ["¿Qué es «Orad sin cesar»?", "No puede ser rezar en voz alta todo el día: Pablo trabajaba con sus manos. Suele entenderse como volver a ello a menudo. En el cristianismo oriental inspiró la costumbre de repetir una oración breve."],
   ),
   "gratitud/2": t(
     ["¿Por qué se habla a sí mismo?", "«Bendice, alma mía» es una forma de darse ánimo. En hebreo, «alma» es la persona entera, no solo una parte interior. Quien reza se recuerda algo que podría olvidar."],
@@ -64,7 +64,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "perdon/3": t(
     ["¿Son setenta y siete o cuatrocientas noventa?", "El griego admite las dos lecturas y por eso cambian las traducciones. En ninguna se trata de llevar la cuenta: la respuesta va contra la idea de poner un límite."],
-    ["¿Hay que aguantar cualquier cosa?", "El texto habla de perdonar, no de seguir expuesto a un daño. En este mismo capítulo, unos versículos antes, se explica cómo hablar con quien ha hecho mal y qué hacer si no escucha."],
+    ["¿Hay que aguantar cualquier cosa?", "El texto habla de perdonar, no de seguir expuesto a un daño. Si hay malos tratos, lo primero es ponerse a salvo y pedir ayuda. En España, el 016 atiende a cualquier hora a mujeres que sufren violencia y a quienes las rodean."],
   ),
   "esperanza/1": t(
     ["¿A quién escribe Pablo?", "A cristianos de Roma que en su mayoría no conocía. Entre ellos había diferencias sobre comidas y fiestas. Esta bendición cierra la parte en la que les pide que se acojan unos a otros."],
@@ -79,7 +79,7 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Qué es «nuevas son cada mañana»?", "Habla de la misericordia de Dios. La imagen es la de algo que no se guarda de un día para otro: llega de nuevo cuando amanece."],
   ),
   "familia/1": t(
-    ["¿Por qué no se vuelve Rut a su casa?", "El texto no explica sus motivos: solo recoge sus palabras. Noemí le había dado permiso para irse, y Orfa lo hace sin que nadie se lo reproche."],
+    ["¿Por qué no se vuelve Rut a su casa?", "El texto no explica sus motivos: solo recoge sus palabras. Noemí le había dado permiso para irse, y Orfa, la otra nuera, lo hace sin que nadie se lo reproche."],
     ["¿Se leen estas frases en bodas?", "Sí, a menudo. En el relato, sin embargo, una mujer viuda se las dice a su suegra. Es una promesa de compañía entre dos personas que lo han perdido casi todo."],
   ),
   "familia/2": t(
@@ -87,12 +87,12 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿«Todo lo sufre» es aguantar maltrato?", "No se usa bien si se lee así. El mismo texto dice que el amor no hace nada indebido y se alegra de la verdad. Pablo escribe a una comunidad que competía entre sí, no a quien sufre violencia."],
   ),
   "familia/3": t(
-    ["¿Quiénes son «los hermanos»?", "El salmo se cantaba al peregrinar a Jerusalén, cuando se juntaban familias y pueblos distintos. Puede hablar de parientes o de toda la gente reunida."],
+    ["¿Quiénes son «los hermanos»?", "Suele pensarse que el salmo se cantaba al peregrinar a Jerusalén, cuando se juntaban familias y pueblos distintos. Puede hablar de parientes o de toda la gente reunida."],
     ["¿Dice que sea lo normal?", "Más bien lo celebra porque no se da por hecho. En la propia Biblia hay muchos hermanos que no se llevan: Caín y Abel, Jacob y Esaú, José y los suyos."],
   ),
   "consuelo/1": t(
     ["¿Qué son «los quebrantados de corazón»?", "En hebreo es, literalmente, quien tiene el corazón roto. El corazón era también el lugar de pensar y decidir, así que habla de alguien deshecho por dentro, no solo triste."],
-    ["¿Dice que se pasará pronto?", "No pone plazos. Habla de cercanía. El salmo sigue diciendo que son muchos los males del justo, así que no promete una vida sin golpes."],
+    ["¿Dice que se pasará pronto?", "No pone plazos. Habla de cercanía. El versículo siguiente dice que son muchos los males del justo, y añade que Dios lo librará de todos. No dice cuándo ni cómo."],
   ),
   "consuelo/2": t(
     ["¿Llorar es algo bueno?", "La frase no alaba el dolor. Dice que quienes lloran recibirán consuelo. En el mundo de entonces lo normal era llamar dichosa a la gente a la que todo le iba bien."],
@@ -104,11 +104,11 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "decisiones/1": t(
     ["¿Qué es aquí la sabiduría?", "En la tradición bíblica no es saber muchas cosas. Es saber vivir: elegir bien en lo concreto. Más adelante, la carta la describe como pacífica, amable y sin fingimiento."],
-    ["¿Y si pido y no veo nada claro?", "La carta no explica cómo llega esa sabiduría. Otros textos la relacionan con el consejo de varias personas, con el tiempo y con la experiencia."],
+    ["¿Y si pido y no veo nada claro?", "El versículo siguiente pide hacerlo con fe y sin dudar, pero la carta no explica cómo llega esa sabiduría. Otros textos la relacionan con el consejo de varias personas, con el tiempo y con la experiencia."],
   ),
   "decisiones/2": t(
     ["¿Dice que no piense?", "Dice que no te apoyes solo en tu prudencia. El mismo libro insiste en aprender, escuchar y pedir consejo, así que no va contra pensar."],
-    ["¿Qué es «enderezar las veredas»?", "Allanar un camino. En Proverbios la vida se describe como un sendero, y uno recto es uno por el que se avanza sin tropezar."],
+    ["¿Qué es «enderezará tus veredas»?", "Allanar un camino. En Proverbios la vida se describe como un sendero, y uno recto es uno por el que se avanza sin tropezar."],
   ),
   "decisiones/3": t(
     ["¿Qué es «tu palabra» aquí?", "El salmo 119 entero habla de la enseñanza de Dios, la Torá. Es el salmo más largo y va recorriendo el alfabeto hebreo letra a letra."],
@@ -124,7 +124,7 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿La serpiente es el diablo?", "Aquí solo se dice que es un animal astuto. Más tarde, la tradición judía y la cristiana la relacionaron con el diablo, y el Apocalipsis une las dos imágenes."],
   ),
   "noe/1": t(
-    ["¿Hubo un diluvio de verdad?", "No hay pruebas de una inundación de todo el planeta. Otros pueblos de Mesopotamia contaban historias muy parecidas, como la de Gilgamesh, y puede que recuerden grandes crecidas de los ríos."],
+    ["¿Hubo un diluvio de verdad?", "No hay pruebas de una inundación de todo el planeta. Los pueblos de Mesopotamia contaban historias muy parecidas, como la de Gilgamesh, y puede que recuerden grandes crecidas de los ríos."],
     ["¿Por qué manda Dios algo así?", "El relato dice que la tierra estaba llena de violencia. Es una pregunta que incomoda a muchos lectores, también creyentes. El propio texto acaba con Dios decidiendo que no volverá a hacerlo."],
   ),
   "noe/2": t(
@@ -136,12 +136,12 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Existió Abraham?", "No se ha encontrado ninguna prueba fuera de la Biblia. Unos estudiosos piensan que el relato guarda recuerdos muy antiguos, y otros, que se escribió mucho después para explicar el origen del pueblo."],
   ),
   "abraham/2": t(
-    ["¿Quiénes eran los tres visitantes?", "El texto pasa de tres hombres a hablar de Jehová, sin aclararlo. Suelen entenderse como Dios acompañado de dos ángeles. Algunos cristianos vieron en ellos una imagen de la Trinidad."],
-    ["¿Por qué tanta comida?", "La hospitalidad era casi sagrada, porque en el desierto nadie sobrevivía solo. Abraham ofrece un bocado y sirve pan, carne, leche y manteca. Ofrecer poco y dar mucho era señal de buena educación."],
+    ["¿Quiénes eran los tres visitantes?", "El texto pasa de tres hombres a hablar de Jehová, sin aclararlo. Muchos entienden que es Dios con dos ángeles. La tradición judía habla de tres ángeles, y algunos cristianos vieron una imagen de la Trinidad."],
+    ["¿Por qué tanta comida?", "La hospitalidad era casi sagrada, porque viajar solo por tierras secas era peligroso. Abraham ofrece un bocado y sirve pan, carne, leche y cuajada (la «manteca» del pasaje). Ofrecer poco y dar mucho era señal de buena educación."],
   ),
   "jacob/1": t(
     ["¿Era una escalera de mano?", "La palabra hebrea solo sale aquí y no se sabe bien qué describe. Puede ser una escalinata, como la de las torres de los templos de Mesopotamia, por donde se pensaba que bajaban los dioses."],
-    ["¿Por qué echa aceite en la piedra?", "Era una forma de señalar que aquel sitio era especial. La piedra de la almohada se convierte en un recuerdo para quien pase después."],
+    ["¿Por qué echa aceite en la piedra?", "Era una forma de señalar que aquel sitio era especial. «Por título» quiere decir puesta en pie, como señal. La piedra de la almohada se convierte en un recuerdo para quien pase después."],
   ),
   "jacob/2": t(
     ["¿Qué le había hecho a Esaú?", "Primero le cambió sus derechos de hijo mayor por un plato de comida. Después se hizo pasar por él ante su padre, que era ciego, para recibir la bendición."],
@@ -152,7 +152,7 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Por qué el faraón mata a los niños?", "Teme que los israelitas sean muchos y se unan a sus enemigos. Antes lo había intentado con dos parteras, Sifra y Fúa, que lo desobedecieron. De ellas sí se dice el nombre; del faraón, no."],
   ),
   "moises/2": t(
-    ["¿Por qué se quita los zapatos?", "Era una señal de respeto ante un lugar santo, y todavía se hace en algunas religiones. El sitio no tenía nada especial: era un trozo de desierto con un arbusto."],
+    ["¿Por qué se quita los zapatos?", "Era una señal de respeto ante un lugar santo, y todavía se hace en algunas religiones. El sitio es el Horeb, que el pasaje llama «monte de Dios», pero Moisés solo había ido allí con las ovejas."],
     ["¿De dónde sale el nombre Jehová?", "En hebreo se escribía con cuatro consonantes, sin vocales, y por respeto se dejó de pronunciar. «Jehová» es una lectura posterior. Muchos estudiosos creen que sonaba como «Yahvé»."],
   ),
   "moises/3": t(
@@ -160,7 +160,7 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Dice algo la historia de Egipto?", "No hay ningún documento egipcio que cuente esta salida. Unos creen que detrás hay un grupo pequeño que escapó, y otros, que el relato se formó mucho más tarde."],
   ),
   "desierto/1": t(
-    ["¿Qué era el maná?", "El texto lo describe como algo menudo y redondo. Se ha pensado en la resina dulce de un arbusto del Sinaí, que cae al suelo por la noche. Otros prefieren dejarlo como un milagro."],
+    ["¿Qué era el maná?", "El texto lo describe como algo menudo y redondo. Se ha pensado en unas gotas dulces que dejan ciertos insectos en un arbusto del Sinaí, el tamarisco, y que caen al suelo. Otros prefieren dejarlo como un milagro."],
     ["¿Qué es un gomer?", "Una medida de algo más de dos litros. Era la ración de una persona para un día, igual para todos."],
   ),
   "desierto/2": t(
@@ -188,11 +188,11 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Ocurrió así?", "Es difícil saberlo. Otro pasaje, en el segundo libro de Samuel, dice que a Goliat lo mató un soldado llamado Elhanán. Se han propuesto varias explicaciones, sin acuerdo."],
   ),
   "david/3": t(
-    ["¿Qué hacía Saúl en la cueva?", "«Cubrir sus pies» es una forma educada de decir que entró a hacer sus necesidades. El rey más poderoso queda en la situación más indefensa. El relato tiene su humor."],
+    ["¿Qué hacía Saúl en la cueva?", "«Cubrir sus pies» es una forma educada de decir que entró a hacer sus necesidades. El rey, con tres mil hombres a sus órdenes, queda en la situación más indefensa. El relato tiene su humor."],
     ["¿Qué significa «el ungido de Jehová»?", "El rey, elegido y señalado con aceite. David cree que no le toca a él quitarlo, aunque sabe que será el siguiente. Prefiere esperar."],
   ),
   "david/4": t(
-    ["¿Qué fue de Betsabé?", "El texto no cuenta cómo se sintió. David la mandó llamar y ella no podía negarse fácilmente a un rey. Más adelante será la madre de Salomón y tendrá mucho peso en la corte."],
+    ["¿Qué fue de Betsabé?", "David la mandó llamar y ella no podía negarse fácilmente a un rey. El texto no cuenta cómo lo vivió; solo dice que después lloró a su marido. Más adelante será la madre de Salomón y tendrá mucho peso en la corte."],
     ["¿Por qué se castiga a otros por lo que hizo él?", "Es una de las cosas más difíciles del relato. En aquella época la familia se veía como una unidad. Otros textos de la Biblia rechazan que alguien pague por la culpa de otro."],
   ),
   "elias/1": t(
@@ -201,7 +201,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "elias/2": t(
     ["¿Qué es un «silbo apacible»?", "El hebreo es difícil: puede traducirse como una brisa suave, un susurro o el sonido de un silencio fino. Contrasta con el viento, el terremoto y el fuego de antes."],
-    ["¿Tenía depresión?", "No se puede saber de alguien de hace casi tres mil años. El texto describe cansancio, soledad y deseo de morir. Si eso te pasa a ti, busca ayuda hoy mismo: alguien cercano, un médico o el teléfono de emergencias."],
+    ["¿Tenía depresión?", "No se puede saber de alguien de hace casi tres mil años. El texto describe cansancio, soledad y deseo de morir. Si eso te pasa a ti, busca ayuda hoy mismo: alguien cercano, un médico o, en España, el 024, gratuito y a cualquier hora. Si hay peligro inmediato, el 112."],
   ),
   "ester/1": t(
     ["¿Por qué querían matar a los judíos?", "Mardoqueo no se inclinaba ante Amán, y este, ofendido, decidió vengarse de todo su pueblo. Ofreció al rey mucha plata a cambio de la orden."],
@@ -240,8 +240,8 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Les riñe por tener miedo?", "Les pregunta, y puede sonar a riña. Lo hace después de calmar el mar, no antes. Primero los pone a salvo y luego hablan."],
   ),
   "milagros/2": t(
-    ["¿Por qué era impura?", "La ley de entonces consideraba impura a una mujer mientras sangraba. No era un pecado, pero limitaba el contacto y la entrada al templo. A ella le duraba ya doce años."],
-    ["¿Dice que quien no se cura no tiene fe?", "No. Habla de esta mujer. La Biblia cuenta también de personas con mucha fe que siguieron enfermas, como Pablo. Usar esta frase para culpar a un enfermo es hacerle daño."],
+    ["¿Por qué era impura?", "La ley de entonces consideraba impura a una mujer mientras sangraba. No era un pecado, pero limitaba el contacto y la entrada al templo. A ella le duraba ya doce años. El texto la llama «azote», pero ahí quiere decir enfermedad, no castigo."],
+    ["¿Dice que quien no se cura no tiene fe?", "No. Habla de esta mujer. La Biblia habla también de personas con fe que enfermaban a menudo, como Timoteo. Usar esta frase para culpar a un enfermo es hacerle daño."],
   ),
   "pasion/1": t(
     ["¿Por qué Juan no cuenta el pan y el vino?", "Los otros evangelios lo cuentan en esa cena. Juan pone en su lugar el lavado de pies, y había hablado del pan en el capítulo 6. Quizá daba lo otro por conocido."],
@@ -256,11 +256,11 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Están todas las frases en todos los manuscritos?", "Algunos manuscritos antiguos de Lucas no tienen «Padre, perdónalos». Otros muchos sí. Los estudiosos discuten si se añadió o se quitó."],
   ),
   "pasion/4": t(
-    ["¿Era María Magdalena una prostituta?", "Los evangelios no lo dicen. La confundieron con otra mujer en un sermón famoso del siglo sexto. Aquí es la primera testigo, y la Iglesia la ha llamado apóstol de los apóstoles."],
-    ["¿Por qué le dice «No me toques»?", "También se puede traducir como suéltame o no me retengas. Parece que María lo está abrazando. Le pide que no se quede ahí, porque tiene algo que contar a los demás."],
+    ["¿Era María Magdalena una prostituta?", "Los evangelios no lo dicen. La confundieron con otra mujer en un sermón famoso del siglo sexto. Aquí es la primera testigo, y la tradición cristiana la ha llamado apóstol de los apóstoles."],
+    ["¿Por qué le dice «No me toques»?", "También se puede traducir como suéltame o no me retengas. Parece que María lo está abrazando. La razón que da es que aún no ha subido al Padre, una frase que se ha explicado de muchas maneras. Después la manda a contárselo a los demás."],
   ),
   "hechos/1": t(
-    ["¿Qué era Pentecostés antes de esto?", "Una fiesta judía, cincuenta días después de la Pascua. Celebraba la cosecha y, con el tiempo, la entrega de la ley en el Sinaí. Por eso había tanta gente de fuera."],
+    ["¿Qué era Pentecostés antes de esto?", "Una fiesta judía, Shavuot, que se sigue celebrando siete semanas después de la Pascua. Nació como fiesta de la cosecha y, con el tiempo, recordó también la entrega de la ley en el Sinaí. Muchos viajaban a Jerusalén para celebrarla."],
     ["¿Hablaban otros idiomas o los entendían?", "El texto dice las dos cosas: ellos hablan en otras lenguas y cada uno oye la suya. No aclara cómo. Lo que subraya es que nadie queda fuera."],
   ),
   "hechos/2": t(
@@ -268,17 +268,17 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Qué es «dar coces contra el aguijón»?", "Un refrán de campo. El aguijón era el palo con punta para guiar a los bueyes: si el animal le daba una patada, se hacía daño él solo."],
   ),
   "cartas/1": t(
-    ["¿Qué es un «címbalo que retiñe»?", "Un platillo de metal, muy ruidoso. En Corinto se trabajaba el bronce y se usaban en fiestas y templos. Pablo compara hablar bien sin amor con hacer ruido."],
+    ["¿Qué es un «címbalo que retiñe»?", "Un platillo de metal, muy ruidoso. Corinto era famosa por su bronce, y los platillos sonaban en fiestas y templos. Pablo dice que hasta la lengua de los ángeles, sin amor, es solo ruido."],
     ["¿Por qué el amor es mayor que la fe?", "Pablo no lo explica mucho. Suele entenderse que la fe y la esperanza hacen falta mientras no vemos del todo. El amor, en cambio, sigue cuando ya se ve."],
   ),
   "cartas/2": t(
-    ["¿Es una descripción del cielo?", "Está escrito con imágenes. Habla de un cielo nuevo y una tierra nueva, así que no piensa en irse a otro sitio, sino en este mundo renovado. Cada iglesia lo explica con sus matices."],
+    ["¿Es una descripción del cielo?", "Está escrito con imágenes. Habla de un cielo nuevo y una tierra nueva, y muchos lo entienden como este mundo renovado. Otros piensan en uno distinto que ocupa su lugar. El texto no da más detalles."],
     ["¿Quién es Juan?", "Alguien que se presenta con ese nombre, desterrado en la isla de Patmos. La tradición lo identifica con el apóstol. Muchos estudiosos creen que era otro Juan."],
   ),
 
   "jonas/1": t(
     ["¿Dónde estaba Tarsis?", "No se sabe con certeza. Muchos la sitúan en el sur de la península ibérica, en Tartesos. Lo claro es que quedaba en dirección contraria a Nínive, lo más lejos posible."],
-    ["¿Por qué los marineros no quieren tirarlo?", "Intentan remar hacia tierra antes de hacerlo y piden perdón. El relato deja mejor a esos extranjeros que al profeta, que hasta entonces dormía."],
+    ["¿Por qué los marineros no quieren tirarlo?", "Intentan remar hacia tierra antes de hacerlo y piden perdón. El relato deja mejor a esos extranjeros que al profeta, que dormía mientras ellos rezaban."],
   ),
   "jonas/2": t(
     ["¿Era una ballena?", "El texto dice «un gran pez», sin más. La ballena llegó después, con las traducciones y las imágenes. Al libro le interesa poco el animal y mucho la oración."],
@@ -286,7 +286,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "jonas/3": t(
     ["¿Qué era Nínive?", "Una gran ciudad de Asiria, el imperio que destruyó el reino de Israel. Para quien escuchaba la historia era la ciudad del enemigo."],
-    ["¿Por qué ayunan hasta los animales?", "Es una exageración buscada: cambia todo el mundo, del rey al ganado. El mensaje de Jonás tiene una sola frase y consigue más que muchos discursos de otros profetas."],
+    ["¿Por qué ayunan hasta los animales?", "Muchos lo leen como una exageración buscada: cambia todo el mundo, del rey al ganado. El mensaje de Jonás tiene una sola frase y consigue más que muchos discursos de otros profetas."],
   ),
   "jonas/4": t(
     ["¿Por qué se enfada Jonás?", "Porque Nínive se salva. Lo dice él mismo: sabía que Dios era clemente, y por eso había huido al principio."],
@@ -313,7 +313,7 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Hace mal en contar sus sueños?", "El texto no lo juzga. Cuenta que sus hermanos ya lo odiaban y que con los sueños lo odian más. Jacob le riñe, pero se queda pensando en ello."],
   ),
   "jose/2": t(
-    ["¿Por qué lo venden?", "Primero hablan de matarlo. Rubén propone dejarlo en un pozo, con idea de salvarlo, y Judá sugiere venderlo. En el relato también hay desacuerdo entre los hermanos."],
+    ["¿Por qué lo venden?", "Judá da dos razones: matarlo no les trae ningún provecho y, al fin y al cabo, es su hermano. Los demás aceptan. Rubén, que quería salvarlo, había propuesto antes dejarlo en el pozo."],
     ["¿Quiénes se lo llevan?", "El pasaje nombra a ismaelitas y a madianitas. Algunos creen que son dos nombres para el mismo grupo y otros, que se unieron dos versiones antiguas de la historia."],
   ),
   "jose/3": t(
@@ -334,11 +334,11 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "pedro/2": t(
     ["¿Por qué se hunde?", "Mateo dice que vio el viento fuerte y tuvo miedo. Hasta entonces caminaba. Pide ayuda con una frase muy corta y la mano llega enseguida."],
-    ["¿Es un reproche «hombre de poca fe»?", "Lo es, y llega cuando ya lo tiene sujeto. En Mateo, Jesús lo dice varias veces a sus discípulos: poca fe no es ninguna fe."],
+    ["¿Es un reproche «hombre de poca fe»?", "Lo es, y llega cuando ya lo tiene sujeto. En Mateo, Jesús lo dice varias veces a sus discípulos: tener poca fe no es lo mismo que no tener ninguna."],
   ),
   "pedro/3": t(
-    ["¿Qué significa el nombre Pedro?", "Piedra. En arameo es Cefas, y así lo llama Pablo en varias cartas. Su nombre de siempre era Simón."],
-    ["¿Se refiere a los papas?", "La Iglesia católica ve aquí el origen de esa autoridad. Muchas iglesias protestantes entienden que la roca es la fe que Pedro acaba de confesar. Las ortodoxas honran a Pedro sin darle ese poder sobre las demás."],
+    ["¿Qué significa el nombre Pedro?", "Piedra. En arameo es Cefas, y así lo llama Pablo en dos de sus cartas. Su nombre de siempre era Simón."],
+    ["¿Se refiere a los papas?", "La Iglesia católica ve aquí el origen de esa autoridad. Muchas iglesias protestantes entienden que la roca es la fe que Pedro acaba de confesar. Las ortodoxas honran a Pedro, pero no aceptan que el papa mande sobre todas las iglesias."],
   ),
   "pedro/4": t(
     ["¿Por qué lo niega?", "El texto no da motivos. Es de noche, han detenido a Jesús y tres personas lo reconocen. Unas horas antes había dicho que estaba dispuesto a morir con él."],
@@ -350,7 +350,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "jeremias/1": t(
     ["¿Era un niño?", "La palabra hebrea vale para un niño o un joven. Jeremías la usa como excusa: no sabe hablar. La respuesta no discute su edad, le promete compañía."],
-    ["¿Qué hacía un profeta?", "No era sobre todo adivinar el futuro. Decía en público lo que veía torcido en su sociedad y a dónde llevaba. Por eso muchos acabaron mal con reyes y sacerdotes."],
+    ["¿Qué hacía un profeta?", "Hablaba en nombre de Dios. Más que adivinar el futuro, decía en público lo que estaba torcido en su sociedad y adónde llevaba. Por eso muchos acabaron mal con reyes y sacerdotes."],
   ),
   "jeremias/2": t(
     ["¿Por qué un alfarero?", "Jeremías ve cómo una vasija sale mal y el alfarero hace otra con el mismo barro. La imagen une dos ideas: el barro está en sus manos y todavía se puede rehacer."],
@@ -362,10 +362,10 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "jeremias/4": t(
     ["¿Por qué les pide que planten huertos?", "Otros profetas prometían una vuelta rápida. Jeremías les dice que va para largo y que vivan: casas, huertos, hijos. Incluso que pidan por la ciudad que los tiene cautivos."],
-    ["¿Cuánto duró el destierro?", "La carta habla de setenta años. Desde la destrucción de Jerusalén hasta el permiso para volver pasaron unos cincuenta. Por eso hay quien lee setenta como número redondo, el de una vida."],
+    ["¿Cuánto duró el destierro?", "La carta habla de setenta años. Desde que se llevaron a los que reciben la carta hasta el permiso para volver pasaron unos sesenta; desde la destrucción de Jerusalén, unos cincuenta. Por eso hay quien lee setenta como número redondo, el de una vida."],
   ),
   "jeremias/5": t(
-    ["¿Escribió Jeremías este libro?", "La tradición se lo atribuye, y por eso va detrás del suyo. El texto no lleva firma y muchos estudiosos piensan en varios autores que vivieron la caída de Jerusalén."],
+    ["¿Escribió Jeremías este libro?", "La tradición se lo atribuye, y por eso en las Biblias cristianas va detrás del suyo. El texto no lleva firma y muchos estudiosos piensan en varios autores que vivieron la caída de Jerusalén."],
     ["¿Qué son el ajenjo y la hiel?", "Dos cosas muy amargas. Quien habla no esconde lo que siente. La esperanza llega después de decirlo, no en lugar de decirlo."],
   ),
   "babel/1": t(
@@ -391,12 +391,12 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Por qué se pregunta a sí mismo?", "«¿Por qué te abates, oh alma mía?» se repite como un estribillo. Es una conversación interior: una parte de él está hundida y otra intenta sostenerla."],
   ),
   "salmos/6": t(
-    ["¿La ayuda viene de los montes?", "La frase es una pregunta. En los montes había lugares de culto y también peligros para el viajero. La respuesta va más allá: de quien hizo el cielo y la tierra."],
+    ["¿La ayuda viene de los montes?", "Esta traducción antigua lo deja así, pero en hebreo es una pregunta: mira los montes y se pregunta de dónde le vendrá la ayuda. La respuesta está en el versículo siguiente: de quien hizo el cielo y la tierra."],
     ["¿Para qué se cantaba?", "Es uno de los cánticos graduales, quince salmos ligados a la subida a Jerusalén. Por eso habla de pies que no resbalan, del sol y de la noche."],
   ),
   "monte/1": t(
     ["¿Quiénes son «los pobres en espíritu»?", "Se suele entender como quienes saben que no se bastan solos. Lucas dice simplemente «los pobres». Se discute cuánto habla cada texto de dinero y cuánto de actitud."],
-    ["¿Es una lista de normas?", "No da órdenes. Llama dichosa a gente que nadie envidiaba: quien llora, quien tiene hambre de justicia, quien es perseguido. Da la vuelta a lo que se tenía por éxito."],
+    ["¿Es una lista de normas?", "No, es otra cosa. Llama dichosa a gente que nadie envidiaba: quien llora, quien tiene hambre de justicia, quien es perseguido. Da la vuelta a lo que se tenía por éxito."],
   ),
   "monte/2": t(
     ["¿Cómo puede la sal perder el sabor?", "La sal de entonces venía mezclada con otros minerales. Si la humedad se llevaba la sal, quedaba un polvo inútil. La imagen avisa de algo que ya no sirve para lo suyo."],
@@ -404,10 +404,10 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "monte/3": t(
     ["¿Poner la otra mejilla es dejarse pegar?", "El texto habla de no devolver el golpe. Hay quien ve una forma de resistir sin violencia. No es un consejo para quien sufre maltrato: ahí lo primero es ponerse a salvo."],
-    ["¿Qué era «ojo por ojo»?", "Una ley que limitaba la venganza: no más daño del recibido. Jesús propone ir un paso más allá y cortar la cadena."],
+    ["¿Qué era «ojo por ojo»?", "Una ley que limitaba la venganza: no más daño del recibido. Jesús propone ir un paso más allá y cortar la cadena. En cambio, «aborrecerás a tu enemigo» no aparece en la ley de Moisés, que incluso manda ayudar al enemigo si se le pierde un animal."],
   ),
   "monte/4": t(
-    ["¿Qué significa «santificado sea tu nombre»?", "Que se reconozca como santo, distinto. En hebreo, el nombre es la persona misma. Es una petición, como las que siguen: que venga tu reino, que se haga tu voluntad."],
+    ["¿Qué significa «santificado sea tu nombre»?", "Que se reconozca como santo, distinto. En la Biblia, el nombre representa a la persona. Es una petición, como las que siguen: que venga tu reino, que se haga tu voluntad."],
     ["¿Por qué dice «deudas»?", "En arameo, deuda y falta se decían con la misma palabra. Mateo escribe deudas y Lucas, pecados. Por eso hay versiones distintas del padrenuestro."],
   ),
   "monte/5": LILIES,
@@ -432,7 +432,7 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿La mentira siempre se descubre?", "El proverbio dice que dura un momento y que la verdad permanece. Es una observación general, más que una garantía para cada caso."],
   ),
   "parabolas/1": t(
-    ["¿No es raro dejar a las noventa y nueve?", "Sí, y ahí está la gracia. Un pastor prudente quizá no lo haría. La parábola exagera la alegría de encontrar a una sola."],
+    ["¿No es raro dejar a las noventa y nueve?", "Hoy nos choca, y muchos ven ahí una exageración. Jesús, en cambio, lo pregunta como si cualquiera fuera a hacerlo. La parábola exagera la alegría de encontrar a una sola."],
     ["¿Por qué la cuenta Jesús?", "Le critican por comer con gente mal vista. Contesta con tres historias seguidas sobre algo perdido: una oveja, una moneda y un hijo."],
   ),
   "parabolas/2": t(
@@ -441,7 +441,7 @@ export const TALKS: Record<string, TalkLine[]> = {
   ),
   "parabolas/3": PRODIGAL,
   "parabolas/4": t(
-    ["¿Tiene razón el hermano mayor?", "Ha trabajado años y nadie le ha hecho una fiesta. El padre no le dice que mienta. Sale también a buscarlo y le recuerda que todo lo suyo es de él."],
+    ["¿Tiene razón el hermano mayor?", "Ha trabajado años y nadie le ha hecho una fiesta. El padre no le dice que mienta. Sale también a buscarlo y le recuerda: «todas mis cosas son tuyas»."],
     ["¿Entra al final?", "No lo sabemos. La historia se corta con él fuera. Quienes criticaban a Jesús quedaban en ese mismo lugar: dentro o fuera de la fiesta."],
   ),
   "parabolas/5": t(

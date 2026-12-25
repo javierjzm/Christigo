@@ -65,7 +65,7 @@ export function Plans({ onBought, onSkip }: Props) {
   return (
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
       <ScrollView contentInsetAdjustmentBehavior="never" contentContainerStyle={{ paddingBottom: loose || onSkip ? 20 : 12 }}>
-        <Hero low art={first.art} title={ended ? "Tu viaje sigue guardado" : "Tu viaje está listo"} text={ended ? "Vuelve a Premium para seguir donde lo dejaste." : `${total} días por la Biblia. ${topics.length ? first.why : "Empieza por tres pasajes cortos."}`} />
+        <Hero low art={first.art} title={ended ? "Tu viaje sigue guardado" : "Tu viaje está listo"} text={ended ? "Puedes seguir leyendo gratis. Con Premium recuperas la explicación, la voz y las preguntas." : `${total} días por la Biblia. ${topics.length ? first.why : "Empieza por tres pasajes cortos."}`} />
         <View style={styles.column}>
           <View accessibilityRole="radiogroup" accessibilityLabel="Forma de pago" style={[styles.options, big && styles.stack]}>
             {OPTIONS.map((o) => {
@@ -96,7 +96,7 @@ export function Plans({ onBought, onSkip }: Props) {
           <View style={styles.block}>
             <Txt variant="title">Con Premium</Txt>
             <Point title="La explicación de cada lectura">Qué significa lo que has leído, en lenguaje de hoy.</Point>
-            <Point title="Escuchar en vez de leer">Cada lectura, su explicación y la Biblia entera, en voz alta.</Point>
+            <Point title="Escuchar en vez de leer">Cada lectura, su explicación y toda la Biblia de la app, en voz alta, con la voz de tu teléfono.</Point>
             <Point title="Una IA que te contesta a tu manera">
               {`${source !== "none" && mine.length ? mine.join(" ") : "Verás de qué versículos sale cada respuesta."} ${MESSAGES_PER_DAY} preguntas al día.`}
             </Point>
@@ -105,8 +105,8 @@ export function Plans({ onBought, onSkip }: Props) {
             <Point title="Un viaje a tu medida">Empieza por la parte que más te interesa, según tus respuestas.</Point>
           </View>
           <View style={styles.block}>
-            <Txt>Se renueva solo hasta que lo canceles. Se cancela con un toque en Tú, Premium, y lo conservas hasta el final de lo pagado.</Txt>
-            <Txt>Sin plan lees gratis la lectura y el versículo de cada día, y la Biblia entera.</Txt>
+            <Txt>Se renueva solo hasta que lo canceles. Para cancelarlo, entra en «Tú», toca «Premium» y después «Cancelar suscripción». Lo conservas hasta el final de lo pagado.</Txt>
+            <Txt>Sin plan lees gratis la lectura y el versículo de cada día, y los 66 libros de la Biblia Reina-Valera. No trae los siete libros que añade la Biblia católica.</Txt>
             {!signedIn && <Button kind="text" style={styles.left} onPress={() => router.push({ pathname: "/entrar", params: { motivo: "plan" } })}>Ya tengo cuenta</Button>}
           </View>
         </View>

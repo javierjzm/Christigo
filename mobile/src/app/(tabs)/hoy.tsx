@@ -51,7 +51,7 @@ export default function TodayScreen() {
             </View>
             <Button kind={rest ? "soft" : "main"} onPress={() => router.push("/sesion")}>{half ? "Seguir" : rest ? "Hacerlo ya" : "Empezar"}</Button>
             {!rest && after && <Txt>{`Mañana: «${after.title}»`}</Txt>}
-            {count === 0 && !half && <Txt>{`Cada día, una lectura corta${premium ? " con su explicación" : ""}. Vas tarjeta a tarjeta y paras cuando quieras.`}</Txt>}
+            {count === 0 && !half && <Txt>{`Cada día, una lectura corta${premium ? " con su explicación" : ""}. Avanzas a tu ritmo, parte por parte, y lo dejas cuando quieras.`}</Txt>}
           </>
         ) : (
           <>

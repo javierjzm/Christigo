@@ -12,7 +12,7 @@ export function preview(a: Answers): Preview {
     a.tone === "cercano" ? "Te entiendo, el miedo cansa mucho." : a.tone === "franco" ? "No." : undefined,
     outside ? "En los relatos de la Biblia tiene miedo gente que confía, y también Jesús." : "En la Biblia tiene miedo gente que confía, y también Jesús.",
     a.level === "nada" && a.length !== "breve" ? "Marcos es uno de los cuatro libros que cuentan su vida." : undefined,
-    a.style === "contexto" || a.length === "larga" || a.interest === "trasfondo" ? "Marcos lo sitúa en Jerusalén, la noche en que lo detienen." : undefined,
+    a.style === "contexto" || a.length === "larga" || a.interest === "trasfondo" ? "Marcos lo sitúa en Getsemaní, junto a Jerusalén, la noche en que lo detienen." : undefined,
   ].filter(Boolean).join(" ");
   return {
     question: q.text, text, ref: link.ref,

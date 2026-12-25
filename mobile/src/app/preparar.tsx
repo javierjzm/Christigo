@@ -76,7 +76,7 @@ export default function PrepareScreen() {
             </View>
             <ErrorNote error={prepare.error} />
             <Button disabled={short} onPress={send}>Preparar mis lecturas</Button>
-            <Txt variant="small">Una IA elige los pasajes y puede equivocarse. El texto sale siempre de la Biblia de la app.</Txt>
+            <Txt variant="small">Una IA elige los pasajes y puede equivocarse. A veces salen menos días de los que pides. Puedes pedirlas una vez al día. El texto sale siempre de la Biblia de la app.</Txt>
           </>
         );
   return (
@@ -95,5 +95,5 @@ const styles = StyleSheet.create({
   days: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   day: { minHeight: 56, flexGrow: 1, borderWidth: 2, borderRadius: 17, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
   wait: { gap: 8 },
-  dots: { marginLeft: -GUTTER, paddingTop: 10 },
+  dots: { paddingTop: 10 },
 });

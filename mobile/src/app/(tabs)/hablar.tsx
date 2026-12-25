@@ -85,7 +85,7 @@ function Sample() {
       <TabHead title="Preguntar" />
       <ScrollView contentContainerStyle={styles.sample}>
         <View style={styles.pad}>
-          <Txt>Con Premium preguntas lo que quieras de la Biblia y ves de qué versículos sale cada respuesta. También te preparo lecturas según lo que me cuentes. Este es un ejemplo.</Txt>
+          <Txt>Con Premium preguntas lo que quieras de la Biblia y ves de qué versículos sale cada respuesta. También te preparo lecturas según lo que me cuentes. Este ejemplo ya está preparado y tiene la misma forma que las respuestas de la IA.</Txt>
         </View>
         <Message item={{ key: "ejemplo", kind: "me", text: example.text }} answers={answers} writing={false} />
         <Prepared id={example.id} answers={answers} />
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   past: { marginHorizontal: -GUTTER, paddingTop: 8 },
   apart: { paddingTop: 26 },
   pastTitle: { paddingHorizontal: GUTTER, paddingBottom: 4 },
-  sample: { gap: 20, paddingBottom: 24, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
+  sample: { gap: 26, paddingBottom: 24, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   pad: { paddingHorizontal: GUTTER },
   offer: { borderTopWidth: 1.5, paddingHorizontal: GUTTER, paddingTop: 10, paddingBottom: 12, gap: 8, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
 });

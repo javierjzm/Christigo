@@ -33,11 +33,11 @@ export const QUESTIONS: Question[] = [
     summary: "La Biblia no da una respuesta única. Estos tres textos lo miran desde sitios distintos.",
     links: [
       { ref: "JOB 38:4", note: "Job pide una explicación. Dios le contesta con preguntas y no le dice la causa." },
-      { ref: "JOH 9:3", note: "Jesús rechaza que esa ceguera sea castigo por un pecado." },
+      { ref: "JOH 9:3", note: "Jesús rechaza que esa ceguera sea castigo por un pecado. El final se discute: unos leen un propósito y otros, el anuncio de lo que Jesús hace enseguida, curarlo." },
       { ref: "ROM 8:18", note: "Pablo no lo explica. Mira hacia lo que espera." },
     ],
     dispute: "Las tradiciones cristianas no coinciden en cómo encajan la libertad humana y la voluntad de Dios.",
-    closing: "¿Lo preguntas por algo que estás viviendo?",
+    closing: "¿Cuál de los tres textos te dice algo hoy?",
   },
   {
     id: "miedo",
@@ -45,7 +45,7 @@ export const QUESTIONS: Question[] = [
     topics: ["calma"],
     summary: "Estos textos no lo plantean así. Hay miedo en gente que confía, incluido Jesús.",
     links: [
-      { ref: "ISA 41:10", note: "“No temas” se dice a quien ya tiene miedo, y viene con una compañía." },
+      { ref: "ISA 41:10", note: "«No temas» se dice a quien ya tiene miedo, y viene con una compañía." },
       { ref: "PSA 56:3", note: "Miedo y confianza en la misma frase." },
       { ref: "MAR 14:33", note: "Jesús se angustia la noche antes de morir." },
     ],
@@ -73,22 +73,22 @@ export const QUESTIONS: Question[] = [
     links: [
       { ref: "GEN 50:20", note: "José perdona a sus hermanos y, aun así, llama mal a lo que le hicieron." },
       { ref: "LUK 17:3", note: "Aquí el perdón va junto a decir claramente lo que estuvo mal." },
-      { ref: "COL 3:13", note: "La carta toma el perdón recibido como medida del que se da." },
+      { ref: "COL 3:13", note: "La carta toma el perdón recibido como medida del que se da. «Sufriéndoos» quiere decir aquí teniéndoos paciencia." },
     ],
     dispute: "Se discute si hace falta que la otra persona se arrepienta para poder hablar de perdón.",
-    closing: "¿Qué parte de aquello necesitas que se reconozca?",
+    closing: "¿Qué diferencia ves tú entre perdonar y olvidar?",
   },
   {
     id: "gracias",
     text: "¿Hay que dar gracias por todo?",
     topics: ["gratitud"],
-    summary: "La frase más citada dice “en todo”. Agradecer en medio de algo malo no es lo mismo que agradecer lo malo.",
+    summary: "La frase más citada dice «en todo». Agradecer en medio de algo malo no es lo mismo que agradecer lo malo.",
     links: [
       { ref: "1TH 5:18", note: "Pablo pide gratitud dentro de cualquier situación." },
       { ref: "HAB 3:17-18", note: "Habacuc enumera todo lo que falta antes de hablar de alegría." },
       { ref: "PSA 13:1", note: "La queja también tiene sitio entre las oraciones." },
     ],
-    dispute: "Efesios 5:20 habla de dar gracias “de todo”, y hay quien lo entiende de forma más amplia.",
+    dispute: "Efesios 5:20 habla de dar gracias «de todo», y hay quien lo entiende de forma más amplia.",
     closing: "¿Qué puedes agradecer hoy sin fingir que lo demás va bien?",
   },
   {
@@ -110,8 +110,8 @@ export const QUESTIONS: Question[] = [
     topics: ["decisiones"],
     summary: "Estos textos hablan más de cómo vivir y de con quién pensarlo que de señales.",
     links: [
-      { ref: "MIC 6:8", note: "El profeta lo resume en una forma de tratar a los demás." },
-      { ref: "ROM 12:2", note: "Pablo lo une a cambiar la manera de pensar." },
+      { ref: "MIC 6:8", note: "El profeta lo resume en tres cosas: ser justo («hacer juicio»), querer la bondad y caminar con Dios con humildad." },
+      { ref: "ROM 12:2", note: "Pablo lo une a cambiar la manera de pensar. «No os conforméis a este siglo» quiere decir no os amoldéis a lo que hace todo el mundo." },
       { ref: "PRO 15:22", note: "Proverbios recomienda pedir consejo a varias personas." },
     ],
     dispute: "Hay tradiciones que esperan una guía concreta para cada decisión y otras que dejan elegir con libertad dentro de estos principios.",

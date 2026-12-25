@@ -134,7 +134,7 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
         <Txt variant="title">Qué significa</Txt>
         <Txt variant="heading">{step.why}</Txt>
         {paragraphs(step.meaning!).map((text) => <Txt key={text} variant="reading">{text}</Txt>)}
-        <Txt variant="small">Explicación escrita por Christigo, sin IA.</Txt>
+        <Txt variant="small">Explicación preparada por Christigo.</Txt>
       </CardFrame>
     );
   }

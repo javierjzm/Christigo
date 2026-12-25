@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
-import { GUTTER, useTheme } from "@/theme";
+import { useTheme } from "@/theme";
 
 /** Espera de la primera palabra. */
 export const Thinking = () => (
@@ -22,6 +22,6 @@ function Dot({ delay }: { delay: number }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flexDirection: "row", gap: 6, paddingHorizontal: GUTTER, paddingVertical: 10, alignSelf: "flex-start" },
+  wrap: { flexDirection: "row", gap: 6, paddingVertical: 10, alignSelf: "flex-start" },
   dot: { width: 9, height: 9, borderRadius: 5 },
 });

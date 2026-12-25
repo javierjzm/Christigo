@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BackHandler, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type TextInstance } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { effects } from "@/data/quiz";
+import { effects, type Answers } from "@/data/quiz";
 import { topicById, TOPICS } from "@/data/topics";
 import { focusOn, useScreenReader } from "@/lib/access";
 import { TOPIC_ART, type ArtId } from "@/lib/art";
@@ -122,9 +122,9 @@ export function Quiz({ onDone, onBack, start }: Props) {
     body = (
       <>
         <Txt ref={title} variant="display">Tres minutos para aprender a hablarte</Txt>
-        <Txt variant="reading">{`Son ${STEPS.length} preguntas cortas. Cada una cambia algo: cómo te respondo, qué te propongo leer o cuándo te aviso.`}</Txt>
+        <Txt variant="reading">{`Son ${STEPS.length} preguntas cortas. Cada una cambia algo: cómo te respondo, qué te propongo leer o a qué hora te propongo el aviso. Los avisos se encienden después, en «Tú».`}</Txt>
         <Txt variant="reading">Puedes saltarte cualquiera. Al final decides si se guardan.</Txt>
-        <Txt color={theme.muted}>Leer es gratis. Las explicaciones y la IA son de pago: al acabar ves el precio y decides.</Txt>
+        <Txt color={theme.muted}>Leer es gratis. Escuchar en voz alta, las explicaciones y preguntar a la inteligencia artificial (IA) son de pago: al acabar ves el precio y decides.</Txt>
       </>
     );
     foot = (
@@ -150,7 +150,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
     body = (
       <>
         <Txt ref={title} variant="display">Así te voy a responder</Txt>
-        <Txt color={theme.muted}>Un ejemplo, con lo que has elegido.</Txt>
+        <Txt color={theme.muted}>Un ejemplo ya preparado, con lo que has elegido. Las respuestas las da la IA y son de Premium.</Txt>
         <View style={[styles.mine, { backgroundColor: theme.mine }]} accessible accessibilityLabel={`Ejemplo de pregunta: ${sample.question}`}><Txt color={theme.onMine}>{sample.question}</Txt></View>
         <Txt variant="reading">{sample.text}</Txt>
         <Thread links={[{ ref: sample.ref, note: sample.note }]} still />
@@ -169,7 +169,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
     body = (
       <>
         <Txt ref={title} variant="display">¿Lees bien esta letra?</Txt>
-        <Txt>Elige la que te resulte más cómoda. Se puede cambiar cuando quieras en Tú.</Txt>
+        <Txt>Elige la que te resulte más cómoda. Se puede cambiar cuando quieras en «Tú».</Txt>
         <SizePicker />
       </>
     );
@@ -177,7 +177,10 @@ export function Quiz({ onDone, onBack, start }: Props) {
   } else if (page === "route") {
     const parts = buildJourney(given.answers, given.topics);
     const [first] = parts[0].stages;
-    const then = placeOf(parts, inOrder(parts, [], given.answers.interest)[1].steps[0].key)!.part;
+    const after = (interest?: Answers["interest"]) => placeOf(parts, inOrder(parts, [], interest)[1].steps[0].key)!.part;
+    const then = after(given.answers.interest);
+    // Solo es de Premium si lo contestado cambia el orden de la Biblia, que es el que sigue cualquiera.
+    const moved = then !== after();
     body = (
       <>
         <Txt ref={title} variant="display">Tu viaje por la Biblia</Txt>
@@ -191,7 +194,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
             </View>
           </View>
         ))}
-        <Txt>{`Después, con Premium, seguirías por «${then.name}», según lo que has contestado.`}</Txt>
+        <Txt>{moved ? `Después, con Premium, seguirías por «${then.name}», según lo que has contestado.` : `Después sigues por «${then.name}». Puedes cambiar de etapa cuando quieras.`}</Txt>
         <ErrorNote error={error} />
       </>
     );
@@ -200,8 +203,8 @@ export function Quiz({ onDone, onBack, start }: Props) {
     body = (
       <>
         <Txt ref={title} variant="display">¿Guardo tus respuestas?</Txt>
-        <Txt>Dicen cosas de tus creencias y de cómo estás. Solo sirven para adaptar lo que te cuento, y puedes verlas, cambiarlas o borrarlas cuando quieras en Tú.</Txt>
-        <Txt color={theme.muted}>{signedIn ? "Se guardan en tu cuenta." : "Se guardan en este teléfono y, si creas una cuenta, también en ella."} Si las usas solo hoy, se borran cuando abras la app otro día.</Txt>
+        <Txt>Dicen cosas de tus creencias y de cómo estás. Solo sirven para adaptar lo que te cuento, y puedes verlas, cambiarlas o borrarlas cuando quieras en «Tú».</Txt>
+        <Txt color={theme.muted}>{signedIn ? "Se guardan en tu cuenta." : "Se guardan en este teléfono y, si creas una cuenta, también en ella."} Si las usas solo hoy, se borran cuando abras la app otro día. Las que tuvieras guardadas de antes se borran ahora.</Txt>
         <ErrorNote error={error} />
       </>
     );

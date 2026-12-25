@@ -34,7 +34,7 @@ export default function YouScreen() {
       {signedIn && <Row title="Versículos guardados" value={saved ? String(saved) : undefined} onPress={() => router.push("/guardados")} />}
       <Txt variant="heading" style={styles.group}>Ajustes</Txt>
       <Row title="Letra y voz" value={SIZES.find((s) => s.value === size)?.label} onPress={() => router.push("/lectura")} />
-      <Row title="Versículo diario" value={reminder ?? "No"} onPress={() => router.push("/recordatorio")} />
+      <Row title="Aviso diario" value={reminder ?? "Apagado"} onPress={() => router.push("/recordatorio")} />
       {!premium && source !== "none" && <Row title="Tus respuestas" onPress={() => router.push("/respuestas")} />}
       {((premium && me?.ai) || me?.profile?.memoryConsent) && <Row title="Lo que recuerdo de ti" value={me?.profile?.memoryConsent ? "Activado" : "Apagado"} onPress={() => router.push("/recuerdos")} />}
       {((premium && me?.ai) || me?.profile?.chatConsent) && <Row title="Permisos de IA" onPress={() => router.push("/permisos")} />}
@@ -49,7 +49,7 @@ export default function YouScreen() {
       {signedIn && <Row title="Tu cuenta" value={me?.name || undefined} onPress={() => router.push("/cuenta")} />}
       {premium && <Row title="Premium" value="Activo" onPress={() => router.push("/premium")} />}
       <Row title="Privacidad" external onPress={() => void Linking.openURL(`${SERVER}/privacidad`)} />
-      <Txt variant="small" style={styles.credit}>{`Biblia Reina-Valera 1909, de eBible.org, con la ortografía actualizada. Cuadros de ${PAINTERS}. Todo en dominio público. Tipografía Gabarito, de Naipe Foundry.`}</Txt>
+      <Txt variant="small" style={styles.credit}>{`Biblia Reina-Valera 1909, de eBible.org, con parte de la ortografía actualizada. No trae los siete libros que añade la Biblia católica. Cuadros de ${PAINTERS}. Todo en dominio público. Tipografía Gabarito, de Naipe Foundry.`}</Txt>
     </StackScreen>
   );
 }
@@ -60,7 +60,7 @@ function Free() {
   return (
     <View style={[styles.known, { backgroundColor: theme.panel }]}>
       <Txt variant="heading">Christigo gratis</Txt>
-      <Txt>Tienes la lectura y el versículo de cada día, y la Biblia entera.</Txt>
+      <Txt>Tienes la lectura y el versículo de cada día, y los 66 libros de la Biblia Reina-Valera.</Txt>
       <Txt>Premium añade escucharlo todo, la explicación de cada lectura y una IA a la que preguntar.</Txt>
       <Button kind="soft" style={{ backgroundColor: theme.page }} onPress={() => router.push("/premium")}>Ver Premium</Button>
     </View>

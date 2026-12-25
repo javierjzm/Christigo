@@ -44,7 +44,7 @@ export default function EndedScreen() {
           )}
           <Block gap={6}>
             <Txt variant="heading">Leer sigue siendo gratis</Txt>
-            <Txt>La lectura y el versículo de cada día, y la Biblia entera. Dejas de tener la explicación y las preguntas.</Txt>
+            <Txt>La lectura y el versículo de cada día, y los 66 libros de la Biblia. Dejas de tener la explicación, la voz, las preguntas y las lecturas nuevas a tu medida.</Txt>
           </Block>
         </View>
       </ScrollView>

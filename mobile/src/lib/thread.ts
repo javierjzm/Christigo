@@ -4,6 +4,8 @@ export type Link = { ref: string; note: string };
 export type Block = { type: "text"; text: string } | { type: "thread"; links: Link[] } | { type: "dispute"; text: string };
 
 const DISPUTE = /^d[oó]nde no hay acuerdo\s*[.:]\s*/i;
+/** Lo que sigue al título pasa a ser una frase entera. */
+const disputed = (text: string) => { const rest = text.replace(DISPUTE, ""); return rest.charAt(0).toUpperCase() + rest.slice(1); };
 
 /**
  * Convierte la respuesta de la IA en texto e hilos de pasajes. La IA solo da la referencia, como
@@ -18,7 +20,7 @@ export function parseThread(content: string, writing = false): Block[] {
   const push = (paragraph: string) => {
     const clean = paragraph.trim();
     if (!clean) return;
-    blocks.push(DISPUTE.test(clean) ? { type: "dispute", text: clean.replace(DISPUTE, "") } : { type: "text", text: clean });
+    blocks.push(DISPUTE.test(clean) ? { type: "dispute", text: disputed(clean) } : { type: "text", text: clean });
   };
   pieces.forEach((piece, i) => {
     if (i % 2 === 0) {

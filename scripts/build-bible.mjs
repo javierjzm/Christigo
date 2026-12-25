@@ -17,19 +17,42 @@ function properCase(word) {
   return (frequency.get(capital) ?? 0) > (frequency.get(lower) ?? 0) ? capital : lower;
 }
 
+/** Erratas de la edición digital, no de la traducción: letras cambiadas, perdidas o de más. */
+const TYPOS = {
+  "GEN 11:6": ["han pensando", "han pensado"], "EXO 20:21": ["osbcuridad", "obscuridad"], "DEU 31:29": ["aparteréis", "apartaréis"],
+  "JOS 16:1": ["del los hijos", "de los hijos"], "1SA 28:10": ["Entoces", "Entonces"], "1KI 19:1": ["achab", "Achab"], "1CH 2:39": ["engedró", "engendró"],
+  "JOB 32:2": ["Bucita,,", "Bucita,"], "PSA 66:19": ["antendió", "atendió"], "PSA 69:15": ["suerba", "sorba"], "PSA 94:6": ["extanjero", "extranjero"],
+  "PSA 119:120": ["extremecido", "estremecido"], "PRO 11:7": ["espectativa", "expectativa"], "ISA 25:2": ["reedeficada", "reedificada"],
+  "ISA 31:8": ["cuhillo", "cuchillo"], "ISA 42:23": ["porvernir", "porvenir"], "LAM 3:11": ["depedazóme", "despedazóme"],
+  "NAH 1:10": ["entretegidas", "entretejidas"], "MAT 14:13": ["descierto", "desierto"], "ROM 13:13": ["pedencias", "pendencias"],
+};
+const pending = new Set(Object.keys(TYPOS));
+function fix(ref, text) {
+  const typo = TYPOS[ref];
+  if (!typo) return text;
+  if (!text.includes(typo[0])) throw new Error(`Ya no está la errata de ${ref}`);
+  pending.delete(ref);
+  return text.replace(typo[0], typo[1]);
+}
+
+/** "LA SEGUNDA suerte" -> "La segunda suerte"; "Y LLAMÓ Jehová" -> "Y llamó Jehová". Los nombres propios conservan la mayúscula. */
+const calm = (text) => text
+  .replace(/^([¡¿]*)(\p{Lu}+)( )(\p{Lu}{2,})(?!\p{L})/u, (_, open, first, space, word) => open + first[0] + first.slice(1).toLowerCase() + space + properCase(word))
+  .replace(/^([¡¿]*)(\p{Lu}{2,})(?!\p{L})/u, (_, open, word) => open + word[0] + word.slice(1).toLowerCase());
+
+// Los capítulos empiezan en mayúsculas. En los salmos, lo de antes es el encabezado:
 // "Salmo de David. JEHOVÁ es mi pastor" -> título "Salmo de David." y texto "Jehová es mi pastor".
 function clean(book, chapter, verse, raw) {
   let text = raw.replace(/[[\]]/g, "").replace(/\s+/g, " ").trim();
-  if (book === "PSA" && chapter === 119 && verse % 8 === 1) text = text.replace(/^[A-ZÁÉÍÓÚÑ]+\. /, "");
+  // La letra hebrea que abre cada estrofa.
+  if (book === "PSA" && chapter === 119 && verse % 8 === 1) text = text.replace(/^[A-ZÁÉÍÓÚÑ]+\.? (?=[¡¿]*\p{Lu})/u, "");
   if (verse !== 1) return text;
-  // "Y LLAMÓ Jehová" -> "Y llamó Jehová"; los nombres propios conservan la mayúscula.
-  text = text.replace(/^(\p{Lu}\p{Ll}*) (\p{Lu}{2,})(?!\p{L})/u, (_, first, word) => `${first} ${properCase(word)}`);
-  const m = /[¡¿]*(?<![\p{L}])([\p{Lu}]{2,}|[\p{Lu}](?= [\p{Ll}]))(?![\p{L}])/u.exec(text);
-  if (!m) return text;
-  if (book === "PSA" && m.index > 0) titles[chapter] = text.slice(0, m.index).trim();
-  else if (m.index > 0) return text;
-  const start = m[0].replace(m[1], m[1][0] + m[1].slice(1).toLowerCase());
-  return start + text.slice(m.index + m[0].length);
+  const start = /(?<!\p{L})(?:[¡¿]*\p{Lu} )?[¡¿]*\p{Lu}{2,}(?!\p{L})/u.exec(text)?.index ?? 0;
+  if (start === 0) return calm(text);
+  const before = text.slice(0, start).trim();
+  if (book === "PSA") { titles[chapter] = before; return calm(text.slice(start)); }
+  // Solo si abre una frase: "JEHOVÁ" o "YO SOY" en medio van así en el original.
+  return /[.:]$/.test(before) && book === "PRO" ? `${before} ${calm(text.slice(start))}` : text;
 }
 
 for (const line of source.split(/\r?\n/)) {
@@ -37,8 +60,9 @@ for (const line of source.split(/\r?\n/)) {
   if (!m) continue;
   const [, book, chapter, verse, text] = m;
   const chapters = (books[book] ??= []);
-  (chapters[chapter - 1] ??= [])[verse - 1] = clean(book, Number(chapter), Number(verse), text);
+  (chapters[chapter - 1] ??= [])[verse - 1] = fix(`${book} ${chapter}:${verse}`, clean(book, Number(chapter), Number(verse), text));
   count++;
 }
+if (pending.size) throw new Error(`Erratas sin aplicar: ${[...pending].join(", ")}`);
 writeFileSync("data/rv1909.json", modern(JSON.stringify({ books, titles })));
 console.log(Object.keys(books).join(" "), count);

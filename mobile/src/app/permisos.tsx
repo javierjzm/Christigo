@@ -28,7 +28,7 @@ export default function PermissionsScreen() {
   };
   return (
     <StackScreen>
-      <SwitchRow title="Conversaciones y lecturas a medida" detail="Lo que escribes, el pasaje y tus respuestas al cuestionario (también las de fe) se envían a un proveedor que no los conserva. La conversación se guarda en tu cuenta." value={profile.chatConsent} disabled={chat.isPending} onChange={setChat} />
+      <SwitchRow title="Conversaciones y «Lecturas para ti»" detail="Lo que escribes, el pasaje y tus respuestas al cuestionario (también las de fe) se envían a un proveedor que no los conserva. La conversación se guarda en tu cuenta." value={profile.chatConsent} disabled={chat.isPending} onChange={setChat} />
       <SwitchRow title="Recordar lo que cuentas" detail={profile.chatConsent ? "Hasta ocho frases cortas, que acompañan a tus preguntas. Las ves y las borras en «Lo que recuerdo de ti». Al apagarlo se borran." : "Necesita el permiso de arriba."} value={profile.memoryConsent} disabled={memory.isPending || !profile.chatConsent} onChange={setMemory} />
       <Block>
         <ErrorNote error={chat.error ?? memory.error} />

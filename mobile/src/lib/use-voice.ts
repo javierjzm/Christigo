@@ -37,7 +37,7 @@ export function useVoice(text: string, onEnd?: () => void) {
       parts.forEach((part, i) => Speech.speak(part, {
         language: "es-ES", voice: bestVoice(voices), rate,
         onDone: () => { if (current && i === parts.length - 1) ended(); },
-        onError: () => { if (current) { give(null); say("Este teléfono no puede leerlo en voz alta."); } },
+        onError: () => { if (current) { give(null); say("No ha sonado. Comprueba en los ajustes del teléfono que tienes una voz en español."); } },
       }));
     });
     return () => { current = false; void Speech.stop(); };

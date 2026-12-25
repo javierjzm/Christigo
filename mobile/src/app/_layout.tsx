@@ -140,7 +140,7 @@ function Navigator() {
         <Stack.Screen name="preparar" options={{ title: "Lecturas para ti" }} />
         <Stack.Screen name="lecturas/[id]" />
         <Stack.Screen name="fin" options={{ headerShown: false, animation: "fade" }} />
-        <Stack.Screen name="guardados" options={{ title: "Guardado" }} />
+        <Stack.Screen name="guardados" options={{ title: "Versículos guardados" }} />
         <Stack.Screen name="permisos" options={{ title: "Permisos de IA" }} />
         <Stack.Screen name="cuenta" options={{ title: "Tu cuenta" }} />
       </Stack.Protected>

@@ -16,7 +16,7 @@ const MIN_MESSAGE = 25;
 const SYSTEM = `Decides si un mensaje de una persona contiene algo que convenga recordar para acompañarla mejor en próximas conversaciones sobre la Biblia.
 
 Recibes lo que ya se recuerda, numerado, y un mensaje nuevo. Respondes con:
-- recuerdo: una sola frase en español, de menos de 15 palabras, dirigida a la persona de tú. Por ejemplo: "Lees por la noche, cuando los niños duermen." Vacío si no hay nada que recordar, que es lo normal.
+- recuerdo: una sola frase en español, de menos de 15 palabras, dirigida a la persona de tú. Por ejemplo: "Lees por la noche, cuando los niños duermen." Vacío si no hay nada que recordar, que es lo normal. No sabes si es hombre o mujer: evita las palabras que lo supongan («cansado», «sola») salvo que lo haya dicho.
 - sustituye: el número del recuerdo que queda anticuado por el nuevo, o 0 si no hay ninguno.
 
 Solo sirve lo que la persona dice de su propia vida y seguirá siendo cierto dentro de unas semanas: su familia, su trabajo, un cambio que está viviendo, qué busca al leer o qué le cuesta entender. No sirven las preguntas sobre la Biblia, el ánimo de un día ni lo que tú supongas.

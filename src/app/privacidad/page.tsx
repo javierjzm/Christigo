@@ -10,19 +10,19 @@ export default function Privacy() {
       <main className="sheet mt-8 grid gap-4 text-lg [&_h2]:mt-4">
         <h1>Cómo tratamos tus datos</h1>
         <h2>Qué guardamos</h2>
-        <p>Tu nombre, tu correo y una versión cifrada de tu contraseña. También tus lecturas, pasajes guardados, avance en los planes y, si la tienes, el estado de tu suscripción.</p>
+        <p>Tu nombre, tu correo y una versión cifrada de tu contraseña. También tus lecturas, pasajes guardados, avance en el viaje y, si la tienes, el estado de tu suscripción. Cada vez que entras anotamos la dirección de internet (IP) y el tipo de aparato, por seguridad. Si usas la app sin cuenta, todo eso se queda en tu teléfono.</p>
         <h2>Temas y respuestas del principio</h2>
         <p>Los temas que eliges y las respuestas del cuestionario de la app (qué te trae, cómo llevas estas semanas, tu relación con la fe, tu tradición y cómo quieres que te respondamos) pueden revelar tus creencias, un dato especialmente protegido. Puedes saltarte cualquiera. Solo los guardamos en tu cuenta si nos das permiso, y puedes borrarlos cuando quieras.</p>
         <p>Cada lectura del historial conserva el tema con el que se eligió. El historial se borra con la cuenta.</p>
         <h2>Inteligencia artificial</h2>
         <p>Es opcional y necesita tu permiso. Las peticiones pasan por OpenRouter, que las entrega a un proveedor con dos condiciones: no conservarlas y no usarlas para entrenar modelos.</p>
         <p>Si activas las notas con IA, enviamos el tema de la lectura y varios pasajes posibles. Si usas las conversaciones, enviamos lo que escribes, los mensajes anteriores de esa conversación, el pasaje sobre el que preguntas y, para adaptar la respuesta, tus temas y tus respuestas del principio, incluida tu relación con la fe si la has contado. Nunca añadimos tu nombre, tu correo ni tu historial de lecturas.</p>
-        <p>Las conversaciones se guardan en tu cuenta para que puedas volver a ellas. Puedes borrarlas una a una, o todas a la vez si retiras el permiso, que borra también los recuerdos y las lecturas a medida. Si nos avisas de una respuesta inadecuada, guardamos ese texto para revisarlo.</p>
+        <p>Las conversaciones se guardan en tu cuenta para que puedas volver a ellas. Puedes borrarlas una a una, o todas a la vez si retiras el permiso, que borra también los recuerdos y las lecturas a medida. Si nos avisas de una respuesta inadecuada, guardamos ese texto para revisarlo, y se queda hasta que borres la cuenta.</p>
         <p>Con otro permiso, apagado al principio, Christigo recuerda hasta ocho frases cortas de lo que cuentas en las conversaciones, como que lees por la noche. Para eso enviamos cada mensaje a la misma IA, y las frases acompañan a tus siguientes preguntas. Las ves, las corriges y las borras una a una. Un filtro descarta lo que trate de crisis, violencia, salud, vida sexual o nombres propios. Puede fallar: si ves algo que no quieres, bórralo. Al retirar el permiso se borra todo.</p>
-        <p>Si pides lecturas a medida, enviamos solo lo que escribes en ese momento. Guardamos las lecturas y su título, no lo que contaste.</p>
+        <p>Si pides lecturas a medida, enviamos solo lo que escribes en ese momento. Guardamos las lecturas, su título y una frase con el motivo de cada una, que puede dar pistas de lo que contaste. Lo que escribiste no se guarda.</p>
         <p>Anotamos cuánto usas la IA cada día y lo que cuesta, sin ningún texto.</p>
         <h2>Pagos y avisos</h2>
-        <p>Stripe gestiona los pagos y Christigo no ve tu tarjeta. Los recordatorios pasan por el servicio de avisos de tu navegador.</p>
+        <p>En la web, Stripe gestiona los pagos y Christigo no ve tu tarjeta; los recordatorios pasan por el servicio de avisos de tu navegador. En la app, los avisos se crean en tu teléfono y no salen de él.</p>
         <h2>Lo que puedes hacer</h2>
         <p>Desde tu cuenta puedes descargar tus datos, cambiar tus permisos o borrar la cuenta entera. No vendemos datos ni usamos publicidad.</p>
       </main>
