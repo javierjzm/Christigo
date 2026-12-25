@@ -27,20 +27,30 @@ clave se puede usar el simulador que explica el README de la raíz.
 ## Qué es gratis y qué es de pago
 
 - **Al acabar el cuestionario** sale la pantalla de los planes ([oferta.tsx](src/app/oferta.tsx)), una sola vez. Abajo, en pequeño, «Seguir sin IA, solo para leer».
-- **Gratis:** pestañas Leer y Tú. La Biblia entera, las historias, dos recorridos, el versículo diario con aviso, los pasajes de hoy, la voz, compartir, y guardar (con cuenta).
-- **Premium:** además, Camino y Preguntar. Toda la IA es de pago y lo comprueba el servidor. Las pestañas se ocultan en [\_layout.tsx](src/app/(tabs)/_layout.tsx).
+- **Gratis:** la sesión del día con su lectura, el viaje entero, la Biblia, el versículo diario con aviso, la voz, compartir, y guardar (con cuenta).
+- **Premium:** la explicación escrita de cada día, hablar con la IA y que el cuestionario decida por dónde se empieza. Toda la IA es de pago y lo comprueba el servidor.
+- **Invitaciones.** Sin Premium, la sesión enseña una sola invitación, con precio y con «Seguir leyendo» igual de visible. Nada de cuentas atrás, culpa ni precios escondidos.
 - **Extensión de las respuestas.** En el cuestionario, «Lo justo» y «Con calma» se ven con su plan y su precio, pero solo se pueden elegir con Premium.
-- **Al terminar Premium** se explica una vez qué se conserva ([fin.tsx](src/app/fin.tsx)). El camino queda guardado y las conversaciones se pueden releer, pero no seguir.
+- **Al terminar Premium** se explica una vez qué se conserva ([fin.tsx](src/app/fin.tsx)). Lo leído queda guardado y las conversaciones se pueden releer, pero no seguir.
 - El precio se ve antes de crear la cuenta, se avisa desde el principio del cuestionario y se cancela con un toque.
 
 ## Diseño
 
-- **Camino.** Lo primero que se ve con Premium. Empieza con tres pasos según el cuestionario; al acabar una etapa se elige la siguiente entre dos o tres propuestas ([route.ts](src/lib/route.ts)). Lo que ya se ha empezado no cambia al cambiar las respuestas. Sin rachas.
-- **Paso.** Leer el pasaje como historia y hablarlo ([paso.tsx](src/app/paso.tsx)). Cada uno trae preguntas con respuesta escrita (`src/content/talks.ts` en la raíz), que no gastan preguntas de la IA.
-- **Preguntar.** Se abre con el pasaje que toca y admite cualquier otra pregunta. Conversación adaptada al cuestionario del principio (16 preguntas, unos tres minutos, todo se puede saltar). Cada respuesta enseña de qué versículos sale y dónde no hay acuerdo.
-- **Leer.** Perfiles de personajes y recorridos, con sus partes, que se añaden al camino como etapa ([profiles.ts](src/lib/profiles.ts)); la Biblia entera y pasajes de hoy. La Biblia como historias a pantalla completa, con voz opcional. El muro del día tiene final.
-- **Los cuadros ponen el color.** Son pintura clásica en dominio público (`src/lib/art.ts`). La interfaz es blanca o negra, con un solo rojo (`src/theme/colors.ts`); los errores van en granate para no confundirse con el botón de pagar. Manual en `marca/`.
-- **Sin racha ni premios.** Los anillos solo indican qué partes quedan por leer.
+Pensado para mayores de 40 años. Reglas que cumplen todas las pantallas:
+
+- Un solo botón rojo, abajo y con un verbo. Los iconos llevan siempre su palabra.
+- Nada avanza solo ni depende de deslizar, mantener pulsado o acertar en una zona invisible.
+- Letra de 17, 19 y 22, con tamaño Normal, Grande y Muy grande dentro de la app ([size-picker.tsx](src/components/size-picker.tsx)), que se suma al del teléfono.
+- El texto va sobre fondo liso, nunca encima del cuadro.
+
+Cuatro pestañas para todo el mundo, y «Tú» arriba a la derecha:
+
+- **Hoy.** Una tarjeta y un botón: «Empezar». Abre la sesión ([sesion.tsx](src/app/sesion.tsx)): versículo, para situarte, lectura, qué significa, hablarlo y para llevarte. Las tarjetas las decide [cards.ts](src/lib/cards.ts) y se retoma donde se dejó.
+- **Viaje.** Cuánto se lleva y todas las partes, con sus etapas en Hecho, Ahora o Pendiente ([route.ts](src/lib/route.ts)). Cualquier etapa se puede empezar cuando se quiera. Sin rachas ni premios.
+- **Preguntar.** Escribir una pregunta y volver a las conversaciones anteriores. Cada respuesta enseña de qué versículos sale y dónde no hay acuerdo. Las preguntas propuestas llevan respuesta escrita (`src/content/talks.ts` en la raíz) y no gastan IA.
+- **Biblia.** Los libros y el buscador. Los capítulos se leen página a página, con voz opcional.
+
+**Los cuadros ponen el color.** Son pintura clásica en dominio público (`src/lib/art.ts`). La interfaz es blanca o negra, con un solo rojo (`src/theme/colors.ts`); los errores van en granate para no confundirse con el botón principal. Manual en `marca/`.
 
 ## Decisiones
 

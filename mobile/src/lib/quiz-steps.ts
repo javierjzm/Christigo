@@ -55,7 +55,7 @@ export function withChoice(given: Given, step: Step, ids: string[]): Given {
 
 /** Segundos que se tarda en contestar, para decir cuánto queda. */
 const seconds = (step: Step) => (step.message ? 16 : step.max ? 12 : 8);
-/** Vista del pasaje, ejemplo, primera pregunta y permiso. */
+/** Vista del pasaje, tamaño de letra, ejemplo, viaje y permiso. */
 const EXTRAS = 34;
 export const timeLeft = (from: number) => STEPS.slice(from).reduce((n, s) => n + seconds(s), EXTRAS);
 export function timeLabel(from: number) {

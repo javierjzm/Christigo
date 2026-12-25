@@ -19,7 +19,7 @@ export function Report({ content, intro }: { content: string; intro?: string }) 
     <View>
       <View style={intro ? styles.line : styles.alone}>
         {intro && <Txt variant="small" style={styles.grow}>{intro}</Txt>}
-        <IconButton icon={open ? "close" : "flag"} label={open ? "Cerrar el aviso" : "Informar de este texto"} color={theme.muted} onPress={() => setOpen(!open)} />
+        <IconButton icon={open ? "close" : "flag"} word={open ? "Cerrar" : "Informar"} label={open ? "Cerrar el aviso" : "Informar de este texto"} color={theme.muted} onPress={() => setOpen(!open)} />
       </View>
       {open && (
         <View style={styles.reasons}>

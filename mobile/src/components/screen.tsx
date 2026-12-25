@@ -1,11 +1,21 @@
+import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
+import { IconButton } from "./icon-button";
 import { Txt } from "./text";
 
-/** Pantalla de pestaña: título, acciones a la derecha y contenido que pasa por debajo de la barra. */
-export function TabScreen({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
+/** Título de una pestaña y, siempre a la derecha, la entrada a Tú. */
+export const TabHead = ({ title }: { title: string }) => (
+  <View style={styles.head}>
+    <Txt variant="display" style={styles.fill}>{title}</Txt>
+    <IconButton icon="person" word="Tú" label="Tú: letra, avisos y cuenta" onPress={() => router.push("/tu")} />
+  </View>
+);
+
+/** Pantalla de pestaña: título, entrada a Tú y contenido que pasa por debajo de la barra. */
+export function TabScreen({ title, children }: { title: string; children: ReactNode }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -14,10 +24,7 @@ export function TabScreen({ title, actions, children }: { title: string; actions
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[styles.tab, { paddingTop: Platform.OS === "ios" ? 6 : insets.top + 6 }]}
       >
-        <View style={styles.head}>
-          <Txt variant="display" style={styles.fill}>{title}</Txt>
-          {actions}
-        </View>
+        <TabHead title={title} />
         {children}
       </ScrollView>
       {/* El contenido no se mezcla con la hora y la batería. */}

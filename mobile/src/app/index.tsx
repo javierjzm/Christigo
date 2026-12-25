@@ -15,7 +15,7 @@ export default function Entry() {
   // Con una pregunta a medias se vuelve a ella, no al principio.
   const waiting = useTalk().blocked !== null;
   if (expired !== null) return <Go to="/entrar?motivo=caducada" />;
-  return <Go to={needsQuiz ? "/inicio" : premium ? waiting ? "/hablar" : "/camino" : offer ? "/oferta" : "/leer"} />;
+  return <Go to={needsQuiz ? "/inicio" : offer && !premium ? "/oferta" : waiting && premium ? "/hablar" : "/hoy"} />;
 }
 
 /**

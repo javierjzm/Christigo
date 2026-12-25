@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { MESSAGES_PER_DAY, PLANS } from "@/data/plans";
+import { MESSAGES_PER_DAY } from "@/data/plans";
 import { effects } from "@/data/quiz";
 import { useBigText } from "@/lib/access";
 import { PRICE, setPlan, usePlan, type Interval } from "@/lib/offer";
@@ -18,10 +18,9 @@ import { ErrorNote } from "./state";
 import { Txt } from "./text";
 
 const OPTIONS: { id: Interval; name: string; price: string; detail: string }[] = [
-  { id: "year", name: "Anual", price: PRICE.year, detail: "Un pago al año. Sale a 5 € al mes." },
+  { id: "year", name: "Anual", price: PRICE.year, detail: "Un pago al año. Sale a 5 € al mes." },
   { id: "month", name: "Mensual", price: PRICE.month, detail: "Se paga y se renueva cada mes." },
 ];
-const names = PLANS.filter((p) => p.premium).map((p) => `«${p.name}»`);
 
 type Props = {
   onBought: () => void;
@@ -41,7 +40,8 @@ export function Plans({ onBought, onSkip }: Props) {
   const ended = useEnded() !== null;
   const buy = useDemoSubscription();
   const interval = usePlan();
-  const [first] = useRoute().stages;
+  const { parts, total } = useRoute();
+  const [first] = parts[0].stages;
   const price = OPTIONS.find((o) => o.id === interval)!.price;
   const mine = effects(answers).slice(0, 3);
   // Sin sitio, los botones van al final de la página y no tapan lo que se está leyendo.
@@ -65,7 +65,7 @@ export function Plans({ onBought, onSkip }: Props) {
   return (
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
       <ScrollView contentInsetAdjustmentBehavior="never" contentContainerStyle={{ paddingBottom: loose || onSkip ? 20 : 12 }}>
-        <Hero low art={first.art} title={ended ? "Tu camino sigue guardado" : "Tu camino está listo"} text={ended ? "Vuelve a Premium para seguir donde lo dejaste." : topics.length ? first.why : "Empieza por tres pasajes cortos. Después eliges tú."} />
+        <Hero low art={first.art} title={ended ? "Tu viaje sigue guardado" : "Tu viaje está listo"} text={ended ? "Vuelve a Premium para seguir donde lo dejaste." : `${total} días por la Biblia. ${topics.length ? first.why : "Empieza por tres pasajes cortos."}`} />
         <View style={styles.column}>
           <View accessibilityRole="radiogroup" accessibilityLabel="Forma de pago" style={[styles.options, big && styles.stack]}>
             {OPTIONS.map((o) => {
@@ -95,16 +95,16 @@ export function Plans({ onBought, onSkip }: Props) {
           </View>
           <View style={styles.block}>
             <Txt variant="title">Con Premium</Txt>
-            <Point title="Un camino paso a paso">Lees un pasaje corto y lo hablamos. Al acabar una etapa, eliges la siguiente.</Point>
+            <Point title="La explicación de cada lectura">Qué significa lo que has leído, en lenguaje de hoy.</Point>
             <Point title="Una IA que te contesta a tu manera">
               {source !== "none" && mine.length ? mine.join(" ") : "Pregunta lo que quieras. Verás de qué versículos sale cada respuesta."}
             </Point>
             <Point title={`${MESSAGES_PER_DAY} preguntas al día`}>Sobre lo que lees o sobre cualquier otra parte de la Biblia.</Point>
-            <Point title={`${names.length} recorridos más`}>{`${names.slice(0, -1).join(", ")} y ${names.at(-1)}.`}</Point>
+            <Point title="Un viaje a tu medida">Empieza por la parte que más te interesa, según tus respuestas.</Point>
           </View>
           <View style={styles.block}>
             <Txt>Se renueva solo hasta que lo canceles. Se cancela con un toque en Tú, Premium, y lo conservas hasta el final de lo pagado.</Txt>
-            <Txt>Sin plan lees gratis la Biblia entera, las historias y los pasajes de hoy.</Txt>
+            <Txt>Sin plan lees gratis la lectura y el versículo de cada día, y la Biblia entera.</Txt>
             {!signedIn && <Button kind="text" style={styles.left} onPress={() => router.push({ pathname: "/entrar", params: { motivo: "plan" } })}>Ya tengo cuenta</Button>}
           </View>
         </View>
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   stop: { flex: 1, alignItems: "center", gap: 7, paddingHorizontal: 4 },
   line: { flexDirection: "row", alignItems: "center", gap: 14 },
   medal: { borderWidth: 4, borderRadius: 33 },
-  stopName: { fontSize: 16, lineHeight: 20 },
+  stopName: { fontSize: 17, lineHeight: 21 },
   block: { paddingHorizontal: GUTTER, paddingVertical: 20, gap: 14 },
   point: { flexDirection: "row", gap: 11 },
   check: { marginTop: 3 },

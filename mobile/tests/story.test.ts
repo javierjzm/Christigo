@@ -2,10 +2,9 @@ import { describe, expect, test } from "vitest";
 import { BOOKS } from "@/data/books";
 import { PLANS } from "@/data/plans";
 import { TOPICS } from "@/data/topics";
-import { ART, artOf, PLAN_ART, TOPIC_ART } from "@/lib/art";
+import { ART, PLAN_ART, TOPIC_ART } from "@/lib/art";
 import { chapterCount, getChapter, getPassage } from "@/lib/bible";
-import { dailyFeed, excerpt } from "@/lib/feed";
-import { buildStory, labelCapacity, SERIES, splitText } from "@/lib/story";
+import { buildStory, excerpt, pageCapacity, SERIES } from "@/lib/story";
 import { parseThread } from "@/lib/thread";
 
 test("cada tema y cada plan tiene su cuadro", () => {
@@ -18,8 +17,7 @@ describe("historias", () => {
     for (const s of SERIES) s.parts.forEach((part, i) => {
       expect(getPassage(part.ref).length, part.ref).toBeGreaterThan(0);
       const story = buildStory({ serie: s.id, parte: String(i + 1) })!;
-      expect(Boolean(story.next)).toBe(i < s.parts.length - 1);
-      for (const { shot: [art, x, y, zoom] } of story.slides) {
+      for (const { shot: [art, x, y, zoom] } of story.pages) {
         expect(ART[art]).toBeDefined();
         expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
         expect(Math.max(x, y)).toBeLessThanOrEqual(100);
@@ -27,19 +25,22 @@ describe("historias", () => {
       }
     });
   });
-  test("cualquier capítulo de la Biblia cabe entero en páginas", () => {
+  test("cualquier capítulo de la Biblia sale entero, en páginas de versículos completos", () => {
     for (const book of Object.keys(BOOKS)) for (let c = 1; c <= chapterCount(book); c++) {
       const story = buildStory({ libro: book, capitulo: String(c) });
       const verses = getChapter(book, c);
       expect(story, `${book} ${c}`).not.toBeNull();
-      const plain = (s: string) => s.replace(/\s+/g, "");
-      expect(plain(story!.slides.map((s) => s.text).join(""))).toBe(plain(verses.map((v) => v.text).join("")));
-      expect(Math.max(...story!.slides.map((s) => s.text.length))).toBeLessThanOrEqual(260);
+      expect(story!.pages.flatMap((p) => p.verses)).toEqual(verses);
+      for (const page of story!.pages) {
+        expect(getPassage(page.ref)).toHaveLength(page.verses.length);
+        // Solo un versículo suelto puede pasar del tamaño pedido.
+        if (page.verses.length > 1) expect(page.verses.reduce((n, v) => n + v.text.length, 0)).toBeLessThanOrEqual(300);
+      }
     }
   });
   test("empieza en el versículo pedido y rechaza lo que no existe", () => {
     const story = buildStory({ libro: "JOH", capitulo: "3", v: "16" })!;
-    expect(story.slides[story.start].number).toBe(16);
+    expect(story.pages[story.start].verses.map((v) => v.number)).toContain(16);
     for (const p of [{}, { libro: "XXX", capitulo: "1" }, { libro: "JOH", capitulo: "99" }, { serie: "no" }, { plan: "salmos", dia: "9" }, { pasajes: "MAT 99:1" }]) {
       expect(buildStory(p)).toBeNull();
     }
@@ -48,27 +49,14 @@ describe("historias", () => {
     for (const p of PLANS) p.days.forEach((_, i) => expect(buildStory({ plan: p.id, dia: String(i + 1) })?.question).toBeTruthy());
   });
   test("con letra grande las páginas son más cortas", () => {
-    expect(labelCapacity(357, 560, 1)).toBe(260);
-    expect(labelCapacity(357, 560, 2)).toBeLessThan(200);
-    expect(splitText("Uno, dos y tres; cuatro, cinco y seis.", 24)).toEqual(["Uno, dos y tres;", "cuatro, cinco y seis."]);
+    const sizes = [1, 1.35, 2].map((scale) => pageCapacity(390, 844, scale));
+    expect(sizes).toEqual([...sizes].sort((a, b) => b - a));
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(130);
+    expect(buildStory({ libro: "JON", capitulo: "1" }, sizes[2])!.pages.length).toBeGreaterThan(buildStory({ libro: "JON", capitulo: "1" }, sizes[0])!.pages.length);
   });
-});
-
-describe("muro", () => {
-  test("cinco publicaciones distintas, iguales todo el día y otras mañana", () => {
-    const today = dailyFeed("2026-12-24", ["calma"]);
-    expect(new Set(today.map((p) => p.ref)).size).toBe(5);
-    expect(dailyFeed("2026-12-24", ["calma"])).toEqual(today);
-    expect(dailyFeed("2026-12-25", ["calma"]).map((p) => p.ref)).not.toEqual(today.map((p) => p.ref));
-    expect(dailyFeed("2026-12-24", TOPICS.map((t) => t.id))).toHaveLength(5);
-    expect(dailyFeed("2026-12-24", [])).toHaveLength(5);
-  });
-  test("cada publicación abre una historia y su texto cabe", () => {
-    for (let d = 1; d <= 28; d++) for (const p of dailyFeed(`2027-02-${d}`, ["perdon"])) {
-      expect(buildStory(p.story), p.ref).not.toBeNull();
-      expect(ART[artOf(p.ref)]).toBeDefined();
-      expect(excerpt(p.ref).text.length).toBeLessThan(270);
-    }
+  test("el principio de un pasaje cabe en un aviso y acaba bien", () => {
+    expect(excerpt("PSA 23:1-4", 60)).toBe("Jehová es mi pastor; nada me faltará.");
+    for (const t of TOPICS) for (const p of t.passages) expect(excerpt(p.ref, 170).length, p.ref).toBeLessThanOrEqual(204);
   });
 });
 

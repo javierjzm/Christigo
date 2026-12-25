@@ -17,12 +17,13 @@ import { MESSAGES_PER_DAY } from "@/data/plans";
 import { QUESTIONS } from "@/data/questions";
 import type { Answers } from "@/data/quiz";
 import { TALKS } from "@/data/talks";
-import { announce } from "@/lib/access";
+import { announce, useBigText } from "@/lib/access";
 import { artOf } from "@/lib/art";
 import { formatRef } from "@/lib/bible";
 import { stepByKey } from "@/lib/profiles";
 import { useMe, usePremium } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
+import { useTextSize } from "@/lib/reading-prefs";
 import { errorText } from "@/lib/server";
 import { useTalk, type Item } from "@/lib/talk";
 import { fonts, GUTTER, MAX_WIDTH, useTheme } from "@/theme";
@@ -38,31 +39,34 @@ const FOLLOW: Partial<Record<NonNullable<Answers["obstacle"]>, string>> = {
 const follow = (answers: Answers) => [FOLLOW[answers.obstacle ?? "nada"] ?? "Explícamelo más sencillo", "¿Qué pasa antes y después?", "¿Quién lo escribió y para quién?"];
 
 /** Para empezar a hablar de un pasaje cualquiera. */
-const OPENERS = ["¿Qué quiere decir?", "¿Qué pasa antes y después?", "¿Cómo se nota esto en un día normal?"];
+const OPENERS = ["¿Cómo se nota esto en un día normal?", "¿Qué pasa antes y después?", "¿Qué quiere decir?"];
 
 export type Idea = { text: string; go: () => void };
 type Props = {
   head: ReactNode;
   /** Lo que se ve antes de la primera pregunta. */
   intro: ReactNode;
-  /** Las preguntas con que empezar, bajo la introducción. */
-  starts: Idea[];
-  /** En un paso, la introducción sigue arriba al hablar y solo se sugiere sobre su pasaje. */
+  /** Las preguntas con que empezar, bajo la introducción, y sobre qué son. */
+  starts: Idea[]; startsTitle?: string;
+  /** En la sesión del día, la introducción sigue arriba al hablar y solo se sugiere sobre su lectura. */
   inStep?: boolean;
+  /** Bajo las preguntas de empezar, mientras no se ha preguntado nada. Con esto, el campo de escribir sube arriba. */
+  below?: ReactNode;
   /** Bajo el campo de texto. Desaparece al escribir. */
   foot?: ReactNode;
   /** Margen de abajo cuando no hay teclado. */
   bottom?: number;
 };
 
-/** Preguntas de un paso que aún no se han hecho. */
-export function useStepIdeas(step: string | null | undefined): Idea[] {
+/** Hasta tres preguntas sobre una lectura que aún no se han hecho, sin las primeras "skip", ya contestadas. Las escritas van delante. */
+export function useStepIdeas(step: string | null | undefined, skip = 0): Idea[] {
   const talk = useTalk();
   if (!step) return [];
   const used = talk.items.flatMap((i) => (i.kind === "step" && i.step === step ? i.n : []));
-  // Sin respuestas escritas para ese pasaje, las sugerencias las contesta la IA.
-  if (!TALKS[step]) return OPENERS.filter((text) => !talk.items.some((i) => i.kind === "me" && i.text === text)).map((text) => ({ text, go: () => { talk.begin(step); talk.ask(text, stepByKey(step)?.ref); } }));
-  return TALKS[step].flatMap((line, n) => (used.includes(n) ? [] : { text: line.q, go: () => talk.askStep(step, n) }));
+  const written = (TALKS[step] ?? []).flatMap((line, n) => (n < skip || used.includes(n) ? [] : { text: line.q, go: () => talk.askStep(step, n) }));
+  // Estas las contesta la IA.
+  const open = OPENERS.filter((text) => !talk.items.some((i) => i.kind === "me" && i.text === text)).map((text) => ({ text, go: () => { talk.begin(step); talk.ask(text, stepByKey(step)?.ref); } }));
+  return [...written, ...open].slice(0, 3 - skip);
 }
 
 /** Preguntas con respuesta escrita que aún no se han hecho, primero las de sus temas. */
@@ -90,8 +94,8 @@ export function Starts({ ideas, on }: { ideas: Idea[]; on?: string }) {
   );
 }
 
-/** La conversación y dónde escribir. La usan la pestaña Preguntar y cada paso del camino. */
-export function Chat({ head, intro, starts, inStep = false, foot, bottom = 0 }: Props) {
+/** La conversación y dónde escribir. La usan la pestaña Preguntar y la sesión del día. */
+export function Chat({ head, intro, starts, startsTitle, inStep = false, below: after, foot, bottom = 0 }: Props) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const typing = useKeyboardState((k) => k.isVisible);
@@ -141,13 +145,41 @@ export function Chat({ head, intro, starts, inStep = false, foot, bottom = 0 }: 
     talk.ask(draft);
     setDraft("");
   };
-  const ofStep = useStepIdeas(talk.topic);
+  const ofStep = useStepIdeas(talk.topic, inStep ? 1 : 0);
+  const fontSize = 19 * useTextSize();
+  const big = useBigText();
+  /** Antes de preguntar nada, el campo es lo primero de la pantalla. */
+  const upper = Boolean(after) && !started;
   const general = useGeneralIdeas(6);
   const ideas = !started || busy || blocked ? [] : [
     ...(last?.kind === "answer" ? follow(reader.answers).map((text) => ({ text, go: () => talk.ask(text) })) : []),
     ...ofStep,
     ...(inStep || last?.kind === "answer" ? [] : general),
   ];
+
+  const composer = (
+    <>
+      {quote && (
+        <View style={styles.quote}>
+          <Medal art={artOf(quote)} size={34} />
+          <Txt variant="strong" style={styles.fill}>{formatRef(quote)}</Txt>
+          <IconButton icon="close" word="Quitar" label={`Quitar ${formatRef(quote)} de la pregunta`} onPress={() => talk.setQuote(null)} />
+        </View>
+      )}
+      <View style={[styles.composer, big && styles.stack]}>
+        <TextInput
+          ref={field} value={draft} onChangeText={setDraft} multiline={!big} rows={Platform.OS === "web" ? 1 : undefined} maxLength={2000}
+          placeholder={quote ? "¿Qué quieres saber?" : inStep ? "Escribe tu pregunta" : "Pregunta lo que sea"} placeholderTextColor={theme.muted} accessibilityLabel="Tu pregunta"
+          selectionColor={theme.mark} style={[styles.input, { color: theme.ink, backgroundColor: theme.panel, fontSize }]}
+        />
+        <Pressable accessibilityRole="button" accessibilityLabel={busy ? "Parar la respuesta" : "Enviar"}
+          accessibilityState={{ disabled: !busy && !draft.trim() }} disabled={status === "loading" || (!busy && !draft.trim())} onPress={busy ? talk.stop : send}
+          style={({ pressed }) => [styles.send, { backgroundColor: !busy && !draft.trim() ? theme.line : pressed ? theme.redPressed : theme.red }]}>
+          <Txt variant="strong" color={!busy && !draft.trim() ? theme.muted : theme.onRed}>{busy ? "Parar" : "Enviar"}</Txt>
+        </Pressable>
+      </View>
+    </>
+  );
 
   return (
     <View ref={root} style={[styles.fill, { backgroundColor: theme.page }]} onLayout={() => root.current?.measureInWindow((_x, y, _w, h) => setBelow(Math.max(0, Dimensions.get("screen").height - y - h)))}>
@@ -156,7 +188,7 @@ export function Chat({ head, intro, starts, inStep = false, foot, bottom = 0 }: 
           {status === "loading" ? <Loading /> : talk.failure ? <Failure error={talk.failure.error} retry={() => talk.open(talk.failure!.id)} /> : (
             <ScrollView ref={list} style={styles.fill} contentContainerStyle={styles.thread} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive"
               onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
-              {(!started || inStep) && <View style={styles.intro}>{intro}{!started && <Starts ideas={starts} />}</View>}
+              {(!started || inStep) && <View style={styles.intro}>{intro}{upper && composer}{!started && startsTitle && <Txt variant="strong">{startsTitle}</Txt>}{!started && <Starts ideas={starts} />}{!started && after}</View>}
               {turns.map((turn, i) => {
                 const final = i === turns.length - 1;
                 return (
@@ -164,40 +196,13 @@ export function Chat({ head, intro, starts, inStep = false, foot, bottom = 0 }: 
                     {turn.items.map((item) => <Message key={item.key} item={item} answers={reader.answers} writing={status === "writing" && item === last} />)}
                     {final && status === "thinking" && <Thinking />}
                     {final && blocked && <Gate />}
+                    {final && ideas.length > 0 && <View style={styles.more}><Txt variant="strong">Puedes seguir por aquí</Txt><Starts ideas={ideas.slice(0, 3)} /></View>}
                   </View>
                 );
               })}
             </ScrollView>
           )}
-          {ideas.length > 0 && !quote && (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.ideasBox} contentContainerStyle={styles.ideas}>
-              {ideas.map((idea) => (
-                <Pressable key={idea.text} accessibilityRole="button" onPress={idea.go}
-                  style={({ pressed }) => [styles.idea, { borderColor: theme.line }, pressed && styles.pressed]}>
-                  <Txt variant="strong" maxFontSizeMultiplier={1.5} style={styles.ideaText}>{idea.text}</Txt>
-                </Pressable>
-              ))}
-            </ScrollView>
-          )}
-          {quote && (
-            <View style={styles.quote}>
-              <Medal art={artOf(quote)} size={34} />
-              <Txt variant="strong" style={styles.fill}>{formatRef(quote)}</Txt>
-              <IconButton icon="close" label={`No preguntar sobre ${formatRef(quote)}`} onPress={() => talk.setQuote(null)} />
-            </View>
-          )}
-          <View style={styles.composer}>
-            <TextInput
-              ref={field} value={draft} onChangeText={setDraft} multiline rows={Platform.OS === "web" ? 1 : undefined} maxLength={2000}
-              placeholder={quote ? "¿Qué quieres saber?" : inStep ? "Escribe tu pregunta" : "Pregunta lo que sea"} placeholderTextColor={theme.muted} accessibilityLabel="Tu pregunta"
-              selectionColor={theme.mark} style={[styles.input, { color: theme.ink, backgroundColor: theme.panel }]}
-            />
-            <Pressable accessibilityRole="button" accessibilityLabel={status === "thinking" || status === "writing" ? "Detener la respuesta" : "Enviar"}
-              accessibilityState={{ disabled: !busy && !draft.trim() }} disabled={status === "loading" || (!busy && !draft.trim())} onPress={busy ? talk.stop : send}
-              style={({ pressed }) => [styles.send, { backgroundColor: !busy && !draft.trim() ? theme.line : pressed ? theme.redPressed : theme.red }]}>
-              <Icon name={busy ? "stop" : "send"} color={!busy && !draft.trim() ? theme.muted : theme.onRed} />
-            </Pressable>
-          </View>
+          {!upper && <View style={styles.lower}>{composer}</View>}
           {me?.ai && me.profile?.chatConsent && me.messagesLeft > 0 && me.messagesLeft <= 3 && !busy && (
             <Txt variant="small" center style={styles.left}>{me.messagesLeft === 1 ? "Te queda 1 pregunta hoy" : `Te quedan ${me.messagesLeft} preguntas hoy`}</Txt>
           )}
@@ -257,7 +262,7 @@ function Gate() {
   if (blocked.reason === "consent") return <View style={styles.gateBox}><ChatConsent onAllowed={() => go.current()} /></View>;
   const card = {
     premium: { title: "Tu plan ha terminado", text: "Las preguntas las contesta la IA, que es de Premium. La tuya te espera aquí.", action: "Ver Premium", go: () => router.push("/premium") },
-    off: { title: "La IA no está disponible ahora", text: "Puedes seguir con tu camino, la Biblia y las preguntas de abajo, que ya tienen respuesta escrita.", action: "Volver a intentarlo", go: retry },
+    off: { title: "La IA no está disponible ahora", text: "Puedes seguir con tu viaje, la Biblia y las preguntas de abajo, que ya tienen respuesta escrita.", action: "Volver a intentarlo", go: retry },
     limit: { title: `Has hecho las ${MESSAGES_PER_DAY} preguntas de hoy`, text: `Mañana tendrás otras ${MESSAGES_PER_DAY}. Las que ya tienen respuesta escrita no cuentan.`, action: undefined, go: retry },
     error: { title: "No ha llegado la respuesta", text: blocked.error ? errorText(blocked.error) : "La has detenido antes de que empezara. Cuenta como una de las de hoy.", action: "Volver a preguntar", go: retry },
   }[blocked.reason];
@@ -275,22 +280,21 @@ const styles = StyleSheet.create({
   column: { flex: 1, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   thread: { paddingTop: 6, paddingBottom: 12, gap: 24 },
   intro: { paddingHorizontal: GUTTER, gap: 18 },
-  starts: { gap: 9 },
+  starts: { gap: 12 },
   start: { minHeight: 56, borderRadius: 17, paddingHorizontal: 18, paddingVertical: 13, flexDirection: "row", alignItems: "center", gap: 12 },
   pressed: { opacity: 0.75 },
   turn: { gap: 20 },
   mine: { alignSelf: "flex-end", maxWidth: "84%", marginRight: GUTTER, borderRadius: 21, borderBottomRightRadius: 5, paddingHorizontal: 16, paddingVertical: 11, gap: 8 },
-  mineText: { fontSize: 18, lineHeight: 25 },
+  mineText: { fontSize: 19, lineHeight: 27 },
   cite: { flexDirection: "row", alignItems: "center", gap: 9 },
-  citeText: { fontSize: 15, lineHeight: 20, flexShrink: 1 },
-  ideasBox: { flexGrow: 0 },
-  ideas: { gap: 8, paddingHorizontal: GUTTER, paddingTop: 8, paddingBottom: 2 },
-  idea: { minHeight: 44, borderWidth: 2, borderRadius: 22, paddingHorizontal: 16, justifyContent: "center" },
-  ideaText: { fontSize: 16, lineHeight: 21 },
-  quote: { flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: GUTTER, paddingRight: 10, paddingTop: 6 },
-  composer: { flexDirection: "row", alignItems: "flex-end", gap: 8, paddingHorizontal: GUTTER, paddingTop: 8, paddingBottom: 9 },
-  input: { flex: 1, minHeight: 50, maxHeight: 150, borderRadius: 25, paddingHorizontal: 19, paddingTop: 13, paddingBottom: 13, fontFamily: fonts.text, fontSize: 18, textAlignVertical: "center" },
-  send: { width: 50, height: 50, borderRadius: 25, alignItems: "center", justifyContent: "center" },
+  citeText: { fontSize: 17, lineHeight: 23, flexShrink: 1 },
+  lower: { paddingHorizontal: GUTTER, paddingTop: 8, paddingBottom: 9, gap: 6 },
+  quote: { flexDirection: "row", alignItems: "center", gap: 10 },
+  composer: { flexDirection: "row", alignItems: "flex-end", gap: 8 },
+  input: { flex: 1, minHeight: 56, maxHeight: 150, borderRadius: 28, paddingHorizontal: 19, paddingTop: 15, paddingBottom: 15, fontFamily: fonts.text, textAlignVertical: "center" },
+  stack: { flexDirection: "column", alignItems: "stretch" },
+  send: { minHeight: 56, borderRadius: 28, paddingHorizontal: 20, alignItems: "center", justifyContent: "center" },
+  more: { paddingHorizontal: GUTTER, gap: 10 },
   left: { paddingBottom: 8 },
   under: { paddingHorizontal: GUTTER, paddingBottom: 10 },
   answer: { gap: 12, paddingHorizontal: GUTTER },

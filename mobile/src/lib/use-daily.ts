@@ -14,12 +14,12 @@ const DAYS = 14;
 
 function useDailyState() {
   const { topics } = useReader();
-  const { stages } = useRoute();
+  const { parts } = useRoute();
   const done = useIsDone();
   const day = useDay();
   const saved = useStore(store);
   const known = saved && stepByKey(saved.key) ? saved : null;
-  const order = dailyOrder(topics, stages[0].steps.map((s) => s.key));
+  const order = dailyOrder(topics, parts[0].stages[0].steps.map((s) => s.key));
   return { day, known, order, done };
 }
 

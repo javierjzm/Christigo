@@ -35,7 +35,7 @@ export default function PremiumScreen() {
         </View>
         <Txt variant="title">{sub.interval === "year" ? "Plan anual" : "Plan mensual"}</Txt>
         <Txt>{sub.cancelled ? `Cancelado. Conservas Premium hasta el ${fullDate(sub.endsAt)} y no se cobrará nada más.` : `Se renueva el ${fullDate(sub.endsAt)}.`}</Txt>
-        <Button onPress={() => router.dismissTo("/camino")}>Ir a mi camino</Button>
+        <Button onPress={() => router.dismissTo("/hoy")}>Ir a Hoy</Button>
         <ErrorNote error={cancel.error} />
         <Button kind="soft" busy={cancel.isPending} onPress={() => cancel.mutate(!sub.cancelled)}>{sub.cancelled ? "Reactivar" : "Cancelar suscripción"}</Button>
       </Block>

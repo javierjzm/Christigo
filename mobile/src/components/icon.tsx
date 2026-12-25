@@ -24,13 +24,10 @@ const icons = {
   flag: { ios: "flag", android: "flag", web: "flag" },
   trash: { ios: "trash", android: "delete", web: "delete" },
   lock: { ios: "lock", android: "lock", web: "lock" },
-  pause: { ios: "pause.fill", android: "pause", web: "pause" },
-  play: { ios: "play.fill", android: "play_arrow", web: "play_arrow" },
   voice: { ios: "speaker.wave.2", android: "volume_up", web: "volume_up" },
-  mute: { ios: "speaker.slash", android: "volume_off", web: "volume_off" },
   text: { ios: "text.alignleft", android: "notes", web: "notes" },
-  story: { ios: "rectangle.portrait.on.rectangle.portrait.angled", android: "amp_stories", web: "amp_stories" },
   compose: { ios: "square.and.pencil", android: "edit_square", web: "edit_square" },
+  person: { ios: "person", android: "person", web: "person" },
   search: { ios: "magnifyingglass", android: "search", web: "search" },
 } satisfies Record<string, Name>;
 

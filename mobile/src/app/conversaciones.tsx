@@ -44,7 +44,7 @@ export default function ConversationsScreen() {
           <View style={styles.grow}>
             <Row title={c.title} detail={[c.ref && formatRef(c.ref), relativeDay(c.updatedAt)].filter(Boolean).join(", ")} onPress={() => open(c.id)} />
           </View>
-          <IconButton icon="trash" label={`Borrar «${c.title}»`} disabled={remove.isPending} onPress={() => confirm(c.id)} />
+          <IconButton icon="trash" word="Borrar" label={`Borrar «${c.title}»`} disabled={remove.isPending} onPress={() => confirm(c.id)} />
         </View>
       ))}
       <Block><ErrorNote error={remove.error} /></Block>

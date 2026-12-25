@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Biblia" };
 export default function Bible() {
   return (
     <>
-      <PageTitle title="Biblia">Reina-Valera 1909, completa y con su ortografía original.</PageTitle>
+      <PageTitle title="Biblia">Reina-Valera 1909, completa y con la ortografía actualizada.</PageTitle>
       <div className="grid gap-8">
         {[["Antiguo Testamento", OLD_TESTAMENT], ["Nuevo Testamento", NEW_TESTAMENT]].map(([title, books]) => (
           <section key={title as string} className="sheet">

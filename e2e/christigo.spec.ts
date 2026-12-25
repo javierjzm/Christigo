@@ -36,16 +36,15 @@ test("recorrido completo de una persona nueva", async ({ page }) => {
   await page.goto("/planes/salmos");
   await page.getByRole("button", { name: "Terminar el día 1" }).click();
   await expect(page.getByRole("heading", { name: "Mirar el cielo" })).toBeVisible();
+  // Leer es gratis: todos los planes se abren sin Premium.
   await page.goto("/planes/rut");
-  await expect(page.getByText("Este plan forma parte de Premium")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tres viudas" })).toBeVisible();
 
   await page.goto("/suscripcion");
   await page.getByLabel(/Mensual/).check();
   await page.getByRole("button", { name: "Ir al pago" }).click();
   await page.getByRole("button", { name: "Activar Premium de prueba" }).click();
   await page.waitForURL("/suscripcion");
-  await page.goto("/planes/rut");
-  await expect(page.getByRole("heading", { name: "Tres viudas" })).toBeVisible();
 
   // Cancelar es un solo clic y conserva lo pagado.
   await page.goto("/suscripcion");

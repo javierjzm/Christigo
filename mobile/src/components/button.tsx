@@ -44,11 +44,11 @@ export function Button({ children, icon, kind = "main", small, busy = false, dis
 }
 
 const styles = StyleSheet.create({
-  base: { minHeight: 54, paddingHorizontal: 22, paddingVertical: 10, borderRadius: 27, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 9 },
-  small: { minHeight: 44, paddingHorizontal: 17, paddingVertical: 8, borderRadius: 22 },
-  text: { paddingHorizontal: 6, minHeight: 46 },
+  base: { minHeight: 56, paddingHorizontal: 22, paddingVertical: 10, borderRadius: 28, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 9 },
+  small: { minHeight: 48, paddingHorizontal: 17, paddingVertical: 8, borderRadius: 24 },
+  text: { paddingHorizontal: 6, minHeight: 48 },
   label: { flexShrink: 1, textAlign: "center" },
-  smallLabel: { fontSize: 16, lineHeight: 21 },
+  smallLabel: { fontSize: 17, lineHeight: 23 },
   pressed: { opacity: 0.75 },
   hidden: { opacity: 0 },
   busy: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center" },

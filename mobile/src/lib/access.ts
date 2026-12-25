@@ -1,5 +1,6 @@
 import { useSyncExternalStore, type RefObject } from "react";
 import { AccessibilityInfo, Platform, useWindowDimensions } from "react-native";
+import { useTextSize } from "./reading-prefs";
 
 type Event = "screenReaderChanged" | "darkerSystemColorsChanged" | "highTextContrastChanged";
 
@@ -25,8 +26,10 @@ const contrast = Platform.OS === "ios"
 export const useScreenReader = () => useSyncExternalStore(reader.subscribe, reader.get, reader.get);
 /** "Aumentar contraste" en iOS y "Texto de alto contraste" en Android. */
 export const useMoreContrast = () => useSyncExternalStore(contrast.subscribe, contrast.get, contrast.get);
+/** Cuánto crece la letra en total: el ajuste del teléfono por el de la app. */
+export const useScale = () => useWindowDimensions().fontScale * useTextSize();
 /** Con letra grande, lo que iba en dos columnas pasa a una. */
-export const useBigText = () => useWindowDimensions().fontScale >= 1.35;
+export const useBigText = () => useScale() >= 1.35;
 
 /** Lee un cambio que no tiene el foco. No hace nada sin lector de pantalla. */
 export const announce = (text: string) => { if (reader.get()) AccessibilityInfo.announceForAccessibility(text); };

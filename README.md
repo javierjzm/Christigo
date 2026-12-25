@@ -23,7 +23,7 @@ Para empezar de cero, para la app y borra esa carpeta.
 - Lectura diaria según los temas elegidos, con notas de Christigo o, con Premium, escritas con IA
 - Racha con dos pausas automáticas por semana, y logros
 - Cinco planes de siete días
-- Biblia Reina-Valera 1909 completa
+- Biblia Reina-Valera 1909 completa, con la ortografía actualizada (`scripts/ortografia.mjs`)
 - Suscripción mensual o anual que se cancela con un clic
 - Recordatorio diario mediante avisos del navegador
 - Descarga de datos y borrado de cuenta

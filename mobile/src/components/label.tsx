@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { useTextSize } from "@/lib/reading-prefs";
 import { fonts, OVER } from "@/theme";
 
 export type LabelProps = { text: string; number?: number; size: number; maxScale?: number };
@@ -10,7 +11,7 @@ export type LabelProps = { text: string; number?: number; size: number; maxScale
  */
 export function Label({ text, number, size, maxScale = 1.6 }: LabelProps) {
   const { fontScale } = useWindowDimensions();
-  const fontSize = size * Math.min(fontScale, maxScale);
+  const fontSize = size * Math.min(fontScale * useTextSize(), maxScale);
   const lineHeight = Math.round(fontSize * 1.36);
   const pad = Math.round(fontSize * 0.42);
   const prefix = number ? `${number}  ` : "";

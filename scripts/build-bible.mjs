@@ -1,6 +1,7 @@
-// Convierte el texto VPL de eBible.org (Reina-Valera 1909, dominio público) en data/rv1909.json.
+// Convierte el texto VPL de eBible.org (Reina-Valera 1909, dominio público) en data/rv1909.json, con la ortografía actualizada.
 // Uso: node scripts/build-bible.mjs ruta/spaRV1909_vpl.txt
 import { readFileSync, writeFileSync } from "node:fs";
+import { modern } from "./ortografia.mjs";
 
 const books = {};
 const titles = {}; // encabezados de los salmos, que el original une al versículo 1
@@ -39,5 +40,5 @@ for (const line of source.split(/\r?\n/)) {
   (chapters[chapter - 1] ??= [])[verse - 1] = clean(book, Number(chapter), Number(verse), text);
   count++;
 }
-writeFileSync("data/rv1909.json", JSON.stringify({ books, titles }));
+writeFileSync("data/rv1909.json", modern(JSON.stringify({ books, titles })));
 console.log(Object.keys(books).join(" "), count);

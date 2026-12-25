@@ -16,12 +16,12 @@ export type Step = {
   /** Para llevarse al terminar. */
   question?: string;
 };
-/** Personaje, libro o recorrido con sus partes. Es lo que se explora en Leer y lo que se añade al camino como etapa. */
-export type Profile = { id: string; name: string; about: string; art: ArtId; premium: boolean; kind: "story" | "plan"; count: number };
+/** Personaje, libro o recorrido con sus partes: una etapa del viaje. */
+export type Profile = { id: string; name: string; about: string; art: ArtId };
 
 export const PROFILES: Profile[] = [
-  ...SERIES.map((s): Profile => ({ id: s.id, name: s.name, about: s.about, art: s.art, premium: false, kind: "story", count: s.parts.length })),
-  ...PLANS.map((p): Profile => ({ id: p.id, name: p.name, about: p.summary, art: PLAN_ART[p.id] ?? "mar", premium: p.premium, kind: "plan", count: p.days.length })),
+  ...SERIES.map((s): Profile => ({ id: s.id, name: s.name, about: s.about, art: s.art })),
+  ...PLANS.map((p): Profile => ({ id: p.id, name: p.name, about: p.summary, art: PLAN_ART[p.id] ?? "mar" })),
 ];
 export const profileById = (id: string) => PROFILES.find((p) => p.id === id);
 
@@ -37,7 +37,8 @@ export function stepsOf(id: string): Step[] {
   const steps: Step[] = series
     ? series.parts.map((part, i) => ({
         key: `${id}/${i + 1}`, title: part.title, ref: part.ref, minutes: minutesOf(part.ref), art: part.shots?.[0][0] ?? series.art,
-        story: { serie: id, parte: String(i + 1) },
+        // El resumen sitúa la primera parte. Las siguientes ya vienen de la anterior.
+        note: i === 0 ? series.about : undefined, story: { serie: id, parte: String(i + 1) },
       }))
     : (plan?.days ?? []).map((day, i) => ({
         key: `${id}/${i + 1}`, title: day.title, ref: day.ref, minutes: minutesOf(day.ref), art: artOf(day.ref),
@@ -70,12 +71,5 @@ export function stepByKey(key: string): Step | undefined {
   return topicById(id) ? topicStep(id, Number(n) - 1) : stepsOf(id)[Number(n) - 1];
 }
 
-/** Partes hechas de un perfil, en orden, sin abrir sus pasajes. */
-export const partsDone = (p: Profile, done: (key: string) => boolean) => Array.from({ length: p.count }, (_, i) => done(`${p.id}/${i + 1}`));
-
 /** "Jonás 1:1-16, 3 min" */
-export const stepDetail = (step: Step) => `${formatRef(step.ref)}, ${step.minutes} min`;
-export const profileDetail = (p: Profile) => {
-  const minutes = stepsOf(p.id).reduce((n, s) => n + s.minutes, 0);
-  return `${p.count === 1 ? "1 paso" : `${p.count} pasos`}, ${minutes} min`;
-};
+export const stepDetail = (step: Step) => `${formatRef(step.ref)}, ${step.minutes} min`;

@@ -39,7 +39,7 @@ function useAccount<T>(key: string, schema: z.ZodType<T>, enabled = true) {
   return useQuery({ queryKey: [key], queryFn: () => api(schema, "GET", key), enabled: signedIn && enabled });
 }
 export const useMe = () => useAccount("me", Me);
-/** Con Premium hay camino, IA y todos los recorridos. Sin él, la app es para leer. */
+/** Leer y el viaje son de todos. Con Premium hay además explicación e IA. */
 export const usePremium = () => useMe().data?.premium ?? false;
 /** El plan que tuvo quien ya no tiene Premium. */
 export const useEnded = () => {
@@ -86,7 +86,7 @@ export function useSaveFavorite() {
 export const useSavePlanDay = () =>
   useSend((input: { plan: string; day: number; done: boolean }) => api(PlanDays, "PUT", "plans", input), "plans", []);
 
-/** Etapas del camino, en orden. */
+/** Etapas elegidas por la persona, en orden. */
 export function useSaveRoute() {
   const queries = useQueryClient();
   return useMutation({

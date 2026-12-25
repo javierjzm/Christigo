@@ -56,7 +56,7 @@ export default function ChapterScreen() {
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
       <Stack.Screen options={{
         title: `${BOOKS[book]} ${chapter}`,
-        headerRight: () => <IconButton icon="story" label="Ver como historia" onPress={() => router.replace({ pathname: "/historia", params: { libro: book, capitulo: String(chapter) } })} />,
+        headerRight: () => <IconButton icon="book" word="Por páginas" onPress={() => router.replace({ pathname: "/historia", params: { libro: book, capitulo: String(chapter) } })} />,
       }} />
       <FlatList
         key={`${book}${chapter}`} ref={list} data={verses} keyExtractor={(v) => String(v.number)} renderItem={renderItem}
@@ -66,7 +66,7 @@ export default function ChapterScreen() {
           if (target > 0) requestAnimationFrame(() => list.current?.scrollToIndex({ index: target, animated: false, viewPosition: 0.2 }));
         }}
         onScrollToIndexFailed={({ averageItemLength, index }) => list.current?.scrollToOffset({ offset: averageItemLength * index, animated: false })}
-        contentContainerStyle={[styles.column, { paddingBottom: insets.bottom + (chosen ? 100 : 28) }]}
+        contentContainerStyle={[styles.column, { paddingBottom: insets.bottom + (chosen ? 190 : 28) }]}
         ListHeaderComponent={
           <View style={styles.head}>
             {title && <Txt variant="small">{title}</Txt>}
@@ -91,11 +91,11 @@ function VerseBar({ passage, onClose, bottom }: { passage: string; onClose: () =
   const { saved, toggle } = useSaved(passage);
   return (
     <View style={[styles.bar, { backgroundColor: theme.panel, paddingBottom: bottom + 8 }]}>
-      <Txt variant="strong" style={styles.fill}>{formatRef(passage)}</Txt>
-      {premium && <IconButton icon="talk" label="Preguntar sobre este versículo" onPress={() => { talk.setQuote(passage); router.dismissTo("/hablar"); }} />}
-      <IconButton icon={saved ? "saved" : "save"} label={saved ? "Quitar de guardados" : "Guardar versículo"} onPress={toggle} />
-      <IconButton icon="share" label="Compartir versículo" onPress={() => void sharePassage(passage)} />
-      <IconButton icon="close" label="Cerrar" onPress={onClose} />
+      <Txt variant="strong" style={styles.whole}>{formatRef(passage)}</Txt>
+      {premium && <IconButton icon="talk" word="Preguntar" label="Preguntar sobre este versículo" onPress={() => { talk.setQuote(passage); router.dismissTo("/hablar"); }} />}
+      <IconButton icon={saved ? "saved" : "save"} word={saved ? "Guardado" : "Guardar"} label={saved ? "Guardado. Toca para quitarlo" : "Guardar versículo"} onPress={toggle} />
+      <IconButton icon="share" word="Compartir" label="Compartir versículo" onPress={() => void sharePassage(passage)} />
+      <IconButton icon="close" word="Cerrar" onPress={onClose} />
     </View>
   );
 }
@@ -106,8 +106,9 @@ const styles = StyleSheet.create({
   column: { width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   head: { paddingHorizontal: GUTTER, paddingBottom: 10 },
   verse: { flexDirection: "row", minHeight: 44, paddingLeft: 12, paddingRight: GUTTER, paddingVertical: 6 },
-  number: { width: 34, textAlign: "right", paddingRight: 9, lineHeight: 27, fontSize: 15 },
+  number: { width: 38, textAlign: "right", paddingRight: 9, lineHeight: 32, fontSize: 17 },
   text: { flex: 1 },
   nav: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: GUTTER, paddingTop: 32, gap: 16 },
-  bar: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", alignItems: "center", paddingLeft: GUTTER, paddingRight: 12, paddingTop: 8 },
+  whole: { width: "100%", paddingLeft: 11 },
+  bar: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", flexWrap: "wrap", alignItems: "center", paddingHorizontal: 7, paddingTop: 12 },
 });

@@ -22,8 +22,8 @@ export default function SavedScreen() {
       contentContainerStyle={{ paddingBottom: insets.bottom + 24, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" }}
       ListEmptyComponent={
         <View style={styles.empty}>
-          <Txt>Guarda un versículo con el marcador que verás en Leer y aparecerá aquí.</Txt>
-          <Button kind="soft" onPress={() => router.dismissTo("/leer")}>Ir a Leer</Button>
+          <Txt>Toca «Guardar» debajo de un versículo y aparecerá aquí.</Txt>
+          <Button kind="soft" onPress={() => router.dismissTo("/biblia")}>Abrir la Biblia</Button>
         </View>
       }
       renderItem={({ item }) => {
@@ -35,8 +35,8 @@ export default function SavedScreen() {
             <View style={styles.foot}>
               <Txt variant="strong" color={theme.mark} style={styles.grow} accessibilityRole="button" accessibilityHint="Abre el capítulo"
                 onPress={() => router.push({ pathname: "/historia", params: { libro: ref.book, capitulo: String(ref.chapter), v: String(ref.from) } })}>{formatRef(item)}</Txt>
-              <IconButton icon="share" label={`Compartir ${formatRef(item)}`} onPress={() => void sharePassage(item)} />
-              <IconButton icon="saved" label={`Quitar ${formatRef(item)} de guardados`} onPress={() => save.mutate({ ref: item, saved: false })} />
+              <IconButton icon="share" word="Compartir" label={`Compartir ${formatRef(item)}`} onPress={() => void sharePassage(item)} />
+              <IconButton icon="saved" word="Quitar" label={`Quitar ${formatRef(item)} de guardados`} onPress={() => save.mutate({ ref: item, saved: false })} />
             </View>
           </View>
         );
@@ -48,6 +48,6 @@ export default function SavedScreen() {
 const styles = StyleSheet.create({
   empty: { padding: GUTTER, gap: 18 },
   item: { paddingHorizontal: GUTTER, paddingTop: 18, paddingBottom: 6, borderBottomWidth: 1.5 },
-  foot: { flexDirection: "row", alignItems: "center", marginRight: -10 },
+  foot: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", marginRight: -10 },
   grow: { flex: 1, paddingVertical: 11 },
 });

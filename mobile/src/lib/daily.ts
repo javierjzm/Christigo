@@ -1,8 +1,8 @@
 import { TOPICS, type Topic } from "@/data/topics";
 import { formatRef } from "./bible";
 import { addDays, daysBetween } from "./dates";
-import { excerpt } from "./feed";
 import { stepByKey } from "./profiles";
+import { excerpt } from "./story";
 
 /** El versículo que toca: su clave, como "calma/4", desde qué día y cuándo se leyó. */
 export type Daily = { key: string; since: string; read: string | null };
@@ -18,7 +18,7 @@ function mix(topics: Topic[]) {
   const most = Math.max(0, ...topics.map((t) => t.passages.length));
   return Array.from({ length: most }, (_, i) => topics.filter((t) => i < t.passages.length).map((t) => `${t.id}/${i + 1}`)).flat();
 }
-/** Orden de los versículos: primero los de sus temas. Sin los que ya son pasos del camino. */
+/** Orden de los versículos: primero los de sus temas. Sin los que ya son del viaje. */
 export const dailyOrder = (topics: string[], inRoute: string[]) =>
   [...mix(TOPICS.filter((t) => topics.includes(t.id))), ...mix(TOPICS.filter((t) => !topics.includes(t.id)))].filter((key) => !inRoute.includes(key));
 
@@ -54,5 +54,5 @@ export function noticeText({ key, turn }: Pick<Notice, "key" | "turn">, show: bo
   const name = formatRef(step.ref);
   if (turn === 1 && step.note) return { title: `El contexto de ${name}`, body: step.note };
   if (turn === 2 && step.question) return { title: `Una pregunta con ${name}`, body: step.question };
-  return { title: name, body: `«${excerpt(step.ref, 170).text}»` };
+  return { title: name, body: `«${excerpt(step.ref, 170)}»` };
 }

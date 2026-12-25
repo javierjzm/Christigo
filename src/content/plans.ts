@@ -36,7 +36,7 @@ export const PLANS: Plan[] = [
     id: "palabras",
     name: "Hablar y escuchar",
     summary: "Consejos antiguos sobre conversaciones difíciles, de Proverbios a Santiago.",
-    premium: true,
+    premium: false,
     days: [
       { title: "Pronto para oír", ref: "JAM 1:19-20", question: "¿Con quién quieres escuchar más hoy?" },
       { title: "La respuesta blanda", ref: "PRO 15:1-4", question: "¿Qué frase habrías dicho de otra forma?" },
@@ -51,7 +51,7 @@ export const PLANS: Plan[] = [
     id: "rut",
     name: "Rut, de principio a fin",
     summary: "Una historia completa sobre lealtad, migración y volver a empezar.",
-    premium: true,
+    premium: false,
     days: [
       { title: "Tres viudas", ref: "RUT 1:1-14", question: "¿Qué pierde cada una de ellas?" },
       { title: "Dondequiera que vayas", ref: "RUT 1:15-22", question: "¿Quién te ha acompañado sin tener que hacerlo?" },
@@ -66,7 +66,7 @@ export const PLANS: Plan[] = [
     id: "parabolas",
     name: "Siete parábolas",
     summary: "Relatos cortos con final abierto: semillas, monedas, caminos y hermanos.",
-    premium: true,
+    premium: false,
     days: [
       { title: "La oveja", ref: "LUK 15:1-7", question: "¿Desde qué personaje has leído la historia?" },
       { title: "La moneda", ref: "LUK 15:8-10", question: "¿Qué has buscado con paciencia hasta encontrarlo?" },

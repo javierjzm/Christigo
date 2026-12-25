@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   options: { gap: 9 },
   option: { minHeight: 56, borderRadius: 17, paddingHorizontal: 18, paddingVertical: 13, flexDirection: "row", alignItems: "center", gap: 12 },
   words: { flex: 1, gap: 3 },
-  sample: { fontSize: 16, lineHeight: 22 },
+  sample: { fontSize: 17, lineHeight: 24 },
   box: { width: 24, height: 24, borderWidth: 2, alignItems: "center", justifyContent: "center" },
   square: { borderRadius: 7 },
   round: { borderRadius: 12 },

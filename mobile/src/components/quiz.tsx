@@ -9,9 +9,9 @@ import { topicById, TOPICS } from "@/data/topics";
 import { focusOn, useScreenReader } from "@/lib/access";
 import { TOPIC_ART, type ArtId } from "@/lib/art";
 import { formatRef } from "@/lib/bible";
-import { excerpt } from "@/lib/feed";
 import { stepDetail } from "@/lib/profiles";
-import { buildRoute, propose } from "@/lib/route";
+import { buildJourney, inOrder, placeOf } from "@/lib/route";
+import { excerpt } from "@/lib/story";
 import { preview } from "@/lib/quiz-preview";
 import { chosenIn, NOTHING, PARTS, STEPS, timeLabel, withChoice, type Given, type Step } from "@/lib/quiz-steps";
 import { useFinishQuiz } from "@/lib/reader";
@@ -22,20 +22,21 @@ import { Icon } from "./icon";
 import { Label } from "./label";
 import { Medal, Picture } from "./picture";
 import { QuizQuestion } from "./quiz-question";
+import { SizePicker } from "./size-picker";
 import { ErrorNote } from "./state";
 import { Txt } from "./text";
 import { Thread } from "./thread";
 
-type Page = Step | "intro" | "verse" | "result" | "route" | "save";
+type Page = Step | "intro" | "verse" | "size" | "result" | "route" | "save";
 const questionsFrom = STEPS.filter((s) => s.part < 2);
-const FULL: Page[] = ["intro", ...questionsFrom, "verse", ...STEPS.filter((s) => s.part === 2), "result", "route", "save"];
+const FULL: Page[] = ["intro", ...questionsFrom, "verse", ...STEPS.filter((s) => s.part === 2), "size", "result", "route", "save"];
 const AGAIN: Page[] = [...STEPS, "result", "save"];
 const isStep = (page: Page): page is Step => typeof page === "object";
 
 type Props = {
   onDone: () => void;
   onBack: () => void;
-  /** Con respuestas previas no se repiten la entrada ni el camino. */
+  /** Con respuestas previas no se repiten la entrada ni el viaje. */
   start?: Given;
 };
 
@@ -106,9 +107,9 @@ export function Quiz({ onDone, onBack, start }: Props) {
   };
 
   const topic = topicById(given.topics[0] ?? "") ?? TOPICS[0];
-  const art: ArtId = isStep(page) ? page.art : { intro: "babel", verse: TOPIC_ART[topic.id], result: "caminante", route: "estrellas", save: "hijo" }[page] as ArtId;
+  const art: ArtId = isStep(page) ? page.art : { intro: "babel", verse: TOPIC_ART[topic.id], size: "trigal", result: "caminante", route: "estrellas", save: "hijo" }[page] as ArtId;
   // Con ocho temas o tres respuestas de muestra el panel ocupa casi todo: el cuadro se encuadra en lo que queda.
-  const tall = !isStep(page) ? page === "result" : page.key === "topics" || Boolean(page.message);
+  const tall = !isStep(page) ? page === "size" : page.key === "topics" || Boolean(page.message);
   const top = insets.top + 58;
 
   let body: ReactNode;
@@ -123,7 +124,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
         <Txt ref={title} variant="display">Tres minutos para aprender a hablarte</Txt>
         <Txt variant="reading">{`Son ${STEPS.length} preguntas cortas. Cada una cambia algo: cómo te respondo, qué te propongo leer o cuándo te aviso.`}</Txt>
         <Txt variant="reading">Puedes saltarte cualquiera. Al final decides si se guardan.</Txt>
-        <Txt color={theme.muted}>Leer es gratis. El camino a tu medida y la IA son de pago: al acabar ves el precio y decides.</Txt>
+        <Txt color={theme.muted}>Leer es gratis. Las explicaciones y la IA son de pago: al acabar ves el precio y decides.</Txt>
       </>
     );
     foot = (
@@ -164,32 +165,33 @@ export function Quiz({ onDone, onBack, start }: Props) {
       </>
     );
     foot = <Button onPress={() => go()}>Seguir</Button>;
-  } else if (page === "route") {
-    const [first] = buildRoute(given.answers, given.topics, []);
-    const later = propose(given.answers, given.topics, [], () => false).slice(0, 2).map((p) => p.name);
+  } else if (page === "size") {
     body = (
       <>
-        <Txt ref={title} variant="display">Este es tu camino</Txt>
-        <Txt>En cada paso lees un pasaje corto y después lo hablamos. Empiezas por estos tres.</Txt>
-        {first.steps.map((step) => (
-          <View key={step.key} style={styles.stage} accessible accessibilityLabel={`${step.title}. ${stepDetail(step)}`}>
-            <View style={styles.rail}>
-              <View style={[styles.thread, { backgroundColor: theme.ring }]} />
-              <Medal art={step.art} size={46} />
-            </View>
+        <Txt ref={title} variant="display">¿Lees bien esta letra?</Txt>
+        <Txt>Elige la que te resulte más cómoda. Se puede cambiar cuando quieras en Tú.</Txt>
+        <SizePicker />
+      </>
+    );
+    foot = <Button onPress={() => go()}>Seguir</Button>;
+  } else if (page === "route") {
+    const parts = buildJourney(given.answers, given.topics);
+    const [first] = parts[0].stages;
+    const then = placeOf(parts, inOrder(parts, [], given.answers.interest)[1].steps[0].key)!.part;
+    body = (
+      <>
+        <Txt ref={title} variant="display">Tu viaje por la Biblia</Txt>
+        <Txt>{`${parts.flatMap((p) => p.stages).flatMap((s) => s.steps).length} días, con una lectura corta cada uno. Empiezas por estas tres.`}</Txt>
+        {first.steps.map((step, i) => (
+          <View key={step.key} style={styles.stage} accessible accessibilityLabel={`Día ${i + 1}. ${step.title}. ${stepDetail(step)}`}>
+            <Medal art={step.art} size={56} />
             <View style={styles.grow}>
-              <Txt variant="strong">{step.title}</Txt>
+              <Txt variant="strong">{`${i + 1}. ${step.title}`}</Txt>
               <Txt color={theme.muted}>{stepDetail(step)}</Txt>
             </View>
           </View>
         ))}
-        <View style={styles.stage} accessible accessibilityLabel={`Después eliges tú. Por ejemplo, ${later.join(" o ")}`}>
-          <View style={[styles.rail, styles.open, { borderColor: theme.ring, backgroundColor: theme.page }]}><Icon name="forward" color={theme.mark} size={18} /></View>
-          <View style={styles.grow}>
-            <Txt variant="strong">Después eliges tú</Txt>
-            <Txt color={theme.muted}>{`Por ejemplo, ${later.join(" o ")}.`}</Txt>
-          </View>
-        </View>
+        <Txt>{`Después, con Premium, seguirías por «${then.name}», según lo que has contestado.`}</Txt>
         <ErrorNote error={error} />
       </>
     );
@@ -198,7 +200,7 @@ export function Quiz({ onDone, onBack, start }: Props) {
     body = (
       <>
         <Txt ref={title} variant="display">¿Guardo tus respuestas?</Txt>
-        <Txt>Dicen cosas de tus creencias y de cómo estás. Solo sirven para adaptar lo que te cuento, y puedes verlas, cambiarlas o borrarlas cuando quieras en la pestaña Tú.</Txt>
+        <Txt>Dicen cosas de tus creencias y de cómo estás. Solo sirven para adaptar lo que te cuento, y puedes verlas, cambiarlas o borrarlas cuando quieras en Tú.</Txt>
         <Txt color={theme.muted}>{signedIn ? "Se guardan en tu cuenta." : "Se guardan en este teléfono y, si creas una cuenta, también en ella."} Si las usas solo hoy, se borran cuando abras la app otro día.</Txt>
         <ErrorNote error={error} />
       </>
@@ -215,11 +217,11 @@ export function Quiz({ onDone, onBack, start }: Props) {
     <View style={styles.fill}>
       <StatusBar style="light" />
       <Animated.View key={art} entering={FadeIn.duration(350)} exiting={FadeOut.duration(350)} pointerEvents="none"
-        style={[styles.art, { height: width > height ? height : tall ? Math.max(200, height * 0.32) : page === "verse" ? height * 0.66 : height * 0.75 }]}><Picture art={art} /></Animated.View>
+        style={[styles.art, { height: width > height ? height : page === "result" || page === "route" ? height * 0.45 : tall ? Math.max(200, height * 0.32) : page === "verse" ? height * 0.66 : height * 0.75 }]}><Picture art={art} /></Animated.View>
       {page === "verse" && (
-        <View style={[styles.verse, { paddingTop: top + 10 }]}><Label text={excerpt(topic.passages[0].ref).text} size={21} maxScale={1.3} /></View>
+        <View style={[styles.verse, { paddingTop: top + 10 }]}><Label text={excerpt(topic.passages[0].ref)} size={21} maxScale={1.3} /></View>
       )}
-      <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={back} style={[styles.back, { top: insets.top + 6 }]}><Icon name="back" color={OVER.ink} size={22} /></Pressable>
+      <Pressable accessibilityRole="button" onPress={back} style={[styles.back, { top: insets.top + 6 }]}><Icon name="back" color={OVER.ink} size={22} /><Txt variant="strong" color={OVER.ink} maxFontSizeMultiplier={1.4}>Atrás</Txt></Pressable>
       <View style={[styles.panel, { backgroundColor: theme.page, maxHeight: height - top }]}>
         {isStep(page) && <Progress step={page} />}
         <Animated.View key={at} entering={FadeIn.duration(220)} style={styles.shrink}>
@@ -258,13 +260,13 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   art: { position: "absolute", top: 0, left: 0, right: 0 },
   verse: { position: "absolute", top: 0, left: 0, right: 0, paddingHorizontal: 18, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
-  back: { position: "absolute", left: 10, width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.55)", zIndex: 2 },
+  back: { position: "absolute", left: 10, minHeight: 48, borderRadius: 24, paddingLeft: 10, paddingRight: 16, flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "rgba(0,0,0,0.7)", zIndex: 2 },
   panel: { borderTopLeftRadius: 26, borderTopRightRadius: 26, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center", overflow: "hidden" },
   content: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 10, gap: 14 },
   contentAlone: { paddingTop: 24 },
   foot: { paddingHorizontal: 20, paddingTop: 8, gap: 8 },
   // Igual de alto que el botón al que sustituye, para que nada salte al elegir.
-  skip: { minHeight: 54 },
+  skip: { minHeight: 56 },
   progress: { paddingHorizontal: 20, paddingTop: 18, gap: 8 },
   parts: { flexDirection: "row", gap: 5 },
   part: { flex: 1, height: 5, borderRadius: 3, overflow: "hidden" },
@@ -274,8 +276,5 @@ const styles = StyleSheet.create({
   changes: { borderRadius: 22, padding: 18, gap: 10, marginTop: 4 },
   change: { flexDirection: "row", gap: 11 },
   check: { marginTop: 3 },
-  stage: { flexDirection: "row", gap: 14, minHeight: 74 },
-  rail: { width: 46 },
-  open: { height: 46, borderRadius: 23, borderWidth: 3, alignItems: "center", justifyContent: "center" },
-  thread: { position: "absolute", left: 21.5, width: 3, top: 40, bottom: -20 },
+  stage: { flexDirection: "row", alignItems: "center", gap: 14 },
 });

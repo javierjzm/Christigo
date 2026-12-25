@@ -7,7 +7,7 @@ import { useEnded } from "./queries";
 const told = createStore<string | null>("verso.fin", null);
 export const setTold = told.set;
 
-/** Al terminar Premium se explica una vez qué ha cambiado, en lugar de que el camino desaparezca sin más. */
+/** Al terminar Premium se explica una vez qué ha cambiado, en lugar de que falten cosas sin más. */
 export function useEndNotice() {
   const endsAt = useEnded()?.endsAt;
   const last = useStore(told);

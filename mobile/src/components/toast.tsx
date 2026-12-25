@@ -36,5 +36,5 @@ export function Toast() {
 
 const styles = StyleSheet.create({
   toast: { position: "absolute", alignSelf: "center", maxWidth: "88%", borderRadius: 22, paddingHorizontal: 20, paddingVertical: 11 },
-  text: { fontSize: 16, lineHeight: 21 },
+  text: { fontSize: 18, lineHeight: 24 },
 });

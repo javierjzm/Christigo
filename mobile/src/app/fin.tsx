@@ -12,7 +12,7 @@ import { setTold } from "@/lib/use-end-notice";
 import { useRoute } from "@/lib/use-route";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
 
-const leave = () => router.replace("/leer");
+const leave = () => router.replace("/hoy");
 
 /** Una vez, cuando termina Premium: qué se guarda, qué sigue siendo gratis y cómo volver. */
 export default function EndedScreen() {
@@ -21,7 +21,7 @@ export default function EndedScreen() {
   const ended = useEnded();
   const premium = usePremium();
   const talks = useMe().data?.profile?.chatConsent ?? false;
-  const { count, next, stages } = useRoute();
+  const { count, total, next, parts } = useRoute();
   const endsAt = ended?.endsAt;
   useEffect(() => { if (endsAt) setTold(endsAt); }, [endsAt]);
   // Se ha renovado mientras estaba abierta.
@@ -30,21 +30,21 @@ export default function EndedScreen() {
   return (
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
       <ScrollView contentInsetAdjustmentBehavior="never">
-        <Hero art={next?.art ?? stages[0].art} title="Tu Premium ha terminado" text={past ? `Terminó el ${fullDate(endsAt)}.` : undefined} />
+        <Hero art={next?.art ?? parts[0].stages[0].art} title="Tu Premium ha terminado" text={past ? `Terminó el ${fullDate(endsAt)}.` : undefined} />
         <View style={styles.column}>
           <Block gap={6}>
-            <Txt variant="heading">Tu camino se queda guardado</Txt>
-            <Txt>{`${count === 0 ? "Está como lo dejaste." : count === 1 ? "Llevas un paso hecho." : `Llevas ${count} pasos hechos.`}${next ? ` El siguiente es «${next.title}».` : ""}`}</Txt>
+            <Txt variant="heading">Tu viaje se queda guardado</Txt>
+            <Txt>{`${count === 0 ? "Está como lo dejaste." : `Llevas ${count} de ${total} días.`}${next ? ` El siguiente es «${next.title}».` : ""}`}</Txt>
           </Block>
           {talks && (
             <Block gap={6}>
               <Txt variant="heading">Tus conversaciones también</Txt>
-              <Txt>Puedes releerlas o borrarlas en la pestaña Tú.</Txt>
+              <Txt>Puedes releerlas o borrarlas en Preguntar.</Txt>
             </Block>
           )}
           <Block gap={6}>
             <Txt variant="heading">Leer sigue siendo gratis</Txt>
-            <Txt>La Biblia entera, las historias y el versículo de cada día.</Txt>
+            <Txt>La lectura y el versículo de cada día, y la Biblia entera. Dejas de tener la explicación y las preguntas.</Txt>
           </Block>
         </View>
       </ScrollView>

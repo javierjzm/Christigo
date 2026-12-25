@@ -122,9 +122,8 @@ test("lectura, racha, guardados y planes", async () => {
   expect((await api("POST", "today/extra", { topic: "perdon" })).status).toBe(409);
   expect((await api("PUT", "favorites", { ref: "PSA 23:1", saved: true })).body).toEqual(["PSA 23:1"]);
   expect((await api("PUT", "plans", { plan: "salmos", day: 1, done: true })).body.salmos).toEqual([1]);
-  expect((await api("PUT", "plans", { plan: "rut", day: 1, done: true })).status).toBe(403);
-  await api("POST", "subscription/demo", { interval: "month" });
-  expect((await api("PUT", "plans", { plan: "rut", day: 1, done: true })).status).toBe(200);
+  // Leer es gratis: ninguna lectura del viaje pide Premium.
+  expect((await api("PUT", "plans", { plan: "rut", day: 1, done: true })).body.rut).toEqual([1]);
 });
 
 test("el camino se anota en la cuenta, y un tema solo si se ha dado permiso", async () => {

@@ -24,7 +24,7 @@ export default function PermissionsScreen() {
       <SwitchRow title="Conversaciones" detail="Lo que escribes, el pasaje y tus respuestas al cuestionario (también las de fe) se envían a un proveedor que no los conserva. La conversación se guarda en tu cuenta." value={profile.chatConsent} disabled={chat.isPending} onChange={setChat} />
       <Block>
         <ErrorNote error={chat.error} />
-        <Txt variant="small">Sin este permiso siguen funcionando tu camino, las historias, la Biblia y las preguntas con respuesta escrita.</Txt>
+        <Txt variant="small">Sin este permiso siguen funcionando tu viaje, la Biblia y las preguntas con respuesta escrita.</Txt>
       </Block>
     </StackScreen>
   );

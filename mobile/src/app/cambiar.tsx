@@ -11,7 +11,7 @@ import { chosenIn, stepByKey, withChoice, type Given, type Step } from "@/lib/qu
 import { useFinishQuiz, useReader } from "@/lib/reader";
 import { useTalk } from "@/lib/talk";
 
-const close = () => { if (router.canGoBack()) router.back(); else router.replace("/tu"); };
+const close = () => { if (router.canGoBack()) router.back(); else router.replace("/hoy"); };
 
 /** Con "pregunta" se cambia una sola respuesta. Sin ella, se repasa el cuestionario entero. */
 export default function ChangeAnswersScreen() {

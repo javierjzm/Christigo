@@ -1,84 +1,105 @@
 import { router } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-screens/experimental";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/button";
-import { Chat, Starts, useGeneralIdeas, useStepIdeas } from "@/components/chat";
+import { Chat, Message, useStepIdeas } from "@/components/chat";
 import { IconButton } from "@/components/icon-button";
-import { Medal } from "@/components/picture";
+import { Row } from "@/components/row";
+import { TabHead } from "@/components/screen";
 import { Txt } from "@/components/text";
-import type { Answers } from "@/data/quiz";
+import { Prepared } from "@/components/thread";
+import { MESSAGES_PER_DAY } from "@/data/plans";
+import { QUESTIONS } from "@/data/questions";
 import { formatRef } from "@/lib/bible";
+import { relativeDay } from "@/lib/dates";
+import { PRICE } from "@/lib/offer";
 import { stepByKey } from "@/lib/profiles";
+import { useConversations, useMe, usePremium } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
-import { placeOf } from "@/lib/route";
 import { useTalk } from "@/lib/talk";
-import { useDaily } from "@/lib/use-daily";
 import { useRoute } from "@/lib/use-route";
-import { GUTTER, useTheme } from "@/theme";
+import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
 
-const GREETING: Record<NonNullable<Answers["motive"]>, string> = {
-  entender: "Quieres entender la Biblia.",
-  momento: "Aquí puedes ir despacio.",
-  dudas: "Vienes con dudas, y aquí caben.",
-  habito: "Quieres leer más a menudo.",
-  curiosidad: "Vienes con curiosidad.",
-};
-
-/** Preguntar parte del pasaje que toca, y deja sitio para cualquier otra pregunta. */
+/** Preguntar a la IA. Sin Premium se enseña un ejemplo entero y lo que cuesta. */
 export default function TalkScreen() {
   const theme = useTheme();
-  const talk = useTalk();
-  const { motive } = useReader().answers;
-  const { stages, next, halfway } = useRoute();
-  const step = (talk.topic ? stepByKey(talk.topic) : undefined) ?? next;
-  const place = step && placeOf(stages, step.key);
-  const ofStep = useStepIdeas(step?.key);
-  const general = useGeneralIdeas(4);
-  const daily = useDaily().step.key;
-  const started = talk.items.length > 0;
   return (
     <SafeAreaView edges={{ bottom: true }} style={[styles.fill, { backgroundColor: theme.page }]}>
-      <Chat
-        head={(
-          <View style={styles.head}>
-            <Txt variant="display" style={styles.fill}>Preguntar</Txt>
-            {started && <IconButton icon="compose" label="Empezar otra conversación" onPress={talk.reset} />}
-          </View>
-        )}
-        intro={(
-          <>
-            <Txt variant="reading">{`${motive ? `${GREETING[motive]} ` : ""}Pregúntame lo que quieras de la Biblia. Te enseño de qué versículos sale cada respuesta.`}</Txt>
-            {step && (
-              <View style={[styles.step, { backgroundColor: theme.panel }]}>
-                <View style={styles.what}>
-                  <Medal art={step.art} size={52} />
-                  <View style={styles.fill}>
-                    <Txt variant="small">{place?.label ?? (step.key === daily ? "Versículo de hoy" : "Lo último que has abierto")}</Txt>
-                    <Txt variant="heading">{step.title}</Txt>
-                    <Txt variant="small">{formatRef(step.ref)}</Txt>
-                  </View>
-                </View>
-                <Starts ideas={ofStep} on={theme.page} />
-                <View style={styles.pair}>
-                  <Button small kind="text" onPress={() => talk.setQuote(step.ref)}>Escribir otra</Button>
-                  <Button small kind="text" onPress={() => router.push({ pathname: "/historia", params: step.story })}>Leer el pasaje</Button>
-                </View>
-              </View>
-            )}
-            <Txt variant="heading">{step ? "Otras preguntas" : "Para empezar"}</Txt>
-          </>
-        )}
-        starts={general}
-        foot={started && halfway && talk.topic === next?.key && <Button kind="soft" onPress={() => router.push({ pathname: "/paso", params: { clave: next!.key } })}>Volver al paso y terminarlo</Button>}
-      />
+      {usePremium() ? <Asking /> : <Sample />}
     </SafeAreaView>
+  );
+}
+
+function Asking() {
+  const talk = useTalk();
+  const { next } = useRoute();
+  const step = (talk.topic ? stepByKey(talk.topic) : undefined) ?? next;
+  const ideas = useStepIdeas(step?.key);
+  const started = talk.items.length > 0;
+  return (
+    <Chat
+      head={(
+        <>
+          <TabHead title="Preguntar" />
+          {started && <View style={styles.again}><IconButton icon="compose" word="Empezar otra conversación" onPress={talk.reset} /></View>}
+        </>
+      )}
+      intro={<Txt>Pregunta lo que quieras de la Biblia. Verás de qué versículos sale cada respuesta.</Txt>}
+      starts={ideas}
+      below={<Past />}
+      startsTitle={step && `Sobre «${step.title}», ${formatRef(step.ref)}`}
+    />
+  );
+}
+
+/** Las últimas conversaciones, para volver a ellas. */
+function Past() {
+  const consent = useMe().data?.profile?.chatConsent ?? false;
+  const list = useConversations(consent).data ?? [];
+  const talk = useTalk();
+  if (!list.length) return <View />;
+  return (
+    <View style={styles.past}>
+      <Txt variant="heading" style={styles.pastTitle}>Tus conversaciones</Txt>
+      {list.slice(0, 3).map((c) => <Row key={c.id} title={c.title} detail={[c.ref && formatRef(c.ref), relativeDay(c.updatedAt)].filter(Boolean).join(", ")} onPress={() => talk.open(c.id)} />)}
+      <Row title="Ver todas o borrar" onPress={() => router.push("/conversaciones")} />
+    </View>
+  );
+}
+
+function Sample() {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const { answers } = useReader();
+  const saved = useMe().data?.profile?.chatConsent ?? false;
+  const example = QUESTIONS[0];
+  return (
+    <View style={[styles.fill, { paddingTop: insets.top }]}>
+      <TabHead title="Preguntar" />
+      <ScrollView contentContainerStyle={styles.sample}>
+        <View style={styles.pad}>
+          <Txt>Con Premium preguntas lo que quieras de la Biblia y ves de qué versículos sale cada respuesta. Este es un ejemplo.</Txt>
+        </View>
+        <Message item={{ key: "ejemplo", kind: "me", text: example.text }} answers={answers} writing={false} />
+        <Prepared id={example.id} answers={answers} />
+        {saved && <Row title="Tus conversaciones" detail="Puedes releerlas o borrarlas" onPress={() => router.push("/conversaciones")} />}
+      </ScrollView>
+      <View style={[styles.offer, { borderColor: theme.line }]}>
+        <Txt variant="small" center>{`${MESSAGES_PER_DAY} preguntas al día. ${PRICE.month} o ${PRICE.year}.`}</Txt>
+        <Button onPress={() => router.push("/premium")}>Ver Premium</Button>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  head: { flexDirection: "row", alignItems: "center", minHeight: 56, paddingLeft: GUTTER, paddingRight: 8, paddingTop: 4 },
-  step: { borderRadius: 22, padding: 16, paddingBottom: 8, gap: 14 },
-  what: { flexDirection: "row", alignItems: "center", gap: 13 },
-  pair: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: 14 },
+  again: { paddingHorizontal: 7, alignItems: "flex-start" },
+  // Las filas llegan de borde a borde.
+  past: { marginHorizontal: -GUTTER, paddingTop: 8 },
+  pastTitle: { paddingHorizontal: GUTTER, paddingBottom: 4 },
+  sample: { gap: 20, paddingBottom: 24, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
+  pad: { paddingHorizontal: GUTTER },
+  offer: { borderTopWidth: 1.5, paddingHorizontal: GUTTER, paddingTop: 10, paddingBottom: 12, gap: 8, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
 });
