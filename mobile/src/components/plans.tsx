@@ -18,7 +18,7 @@ import { ErrorNote } from "./state";
 import { Txt } from "./text";
 
 const OPTIONS: { id: Interval; name: string; price: string; detail: string }[] = [
-  { id: "year", name: "Anual", price: PRICE.year, detail: "Un pago al año. Sale a 5 € al mes." },
+  { id: "year", name: "Anual", price: PRICE.year, detail: "Un pago al año. Sale a 5 € al mes, la mitad." },
   { id: "month", name: "Mensual", price: PRICE.month, detail: "Se paga y se renueva cada mes." },
 ];
 

@@ -1,16 +1,21 @@
 import { useEffect, useEffectEvent } from "react";
-import { dailyOn, dailyOrder, planNotices, type Daily } from "./daily";
+import { dailyOn, dailyOrder, planNotices, planVerses, type Daily } from "./daily";
 import { daysBetween } from "./dates";
 import { createStore, useStore } from "./local";
+import { planOffers, useOffersSince } from "./offer";
+import { usePremium } from "./queries";
 import { stepByKey } from "./steps";
 import { useDay, useNeedsQuiz, useReader } from "./reader";
 import { syncReminders } from "./reminders";
 import { useIsDone } from "./use-plan-days";
 import { useReadToday, useRoute } from "./use-route";
+import { showVerses } from "./widget";
 
 const store = createStore<Daily | null>("verso.versiculo", null);
 /** Días programados por adelantado. Quien deja de abrir la app deja de recibir avisos. */
 const DAYS = 14;
+/** El widget no molesta: sigue cambiando un mes. */
+const WIDGET_DAYS = 30;
 
 function useDailyState() {
   const { topics } = useReader();
@@ -36,12 +41,19 @@ export function useDaily() {
   };
 }
 
-/** Mantiene los avisos al día con lo leído. */
+/** Mantiene los avisos y el widget al día con lo leído. */
 export function useDailyNotices() {
   const { day, known, order, done } = useDailyState();
   const needsQuiz = useNeedsQuiz();
   const read = useReadToday();
-  const plan = needsQuiz ? "" : JSON.stringify(planNotices(day, DAYS, read, known, order, done));
+  const premium = usePremium();
+  const since = useOffersSince();
+  const { next, after } = useRoute();
+  const plan = needsQuiz ? "" : JSON.stringify({
+    notices: planNotices(day, DAYS, read, known, order, done),
+    offers: premium ? [] : planOffers(day, DAYS, since, [next?.why, after?.why]),
+  });
+  const verses = needsQuiz ? "" : JSON.stringify(planVerses(day, WIDGET_DAYS, known, order, done));
   const start = useEffectEvent(() => { if (!known) store.set(dailyOn(day, null, order, done)); });
   useEffect(() => {
     if (!plan) return;
@@ -49,4 +61,5 @@ export function useDailyNotices() {
     start();
     void syncReminders(JSON.parse(plan));
   }, [plan]);
+  useEffect(() => { if (verses) showVerses(JSON.parse(verses)); }, [verses]);
 }

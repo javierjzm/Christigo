@@ -12,6 +12,7 @@ import { dayMinutes, usePlace } from "@/lib/cards";
 import { usePremium } from "@/lib/queries";
 import { placeOf } from "@/lib/route";
 import { useDaily } from "@/lib/use-daily";
+import { useOpenWidget } from "@/lib/use-open-notice";
 import { useRoute } from "@/lib/use-route";
 import { GUTTER, OVER, useTheme } from "@/theme";
 
@@ -20,6 +21,7 @@ const greeting = (hour: number) => (hour < 6 || hour >= 21 ? "Buenas noches" : h
 /** Lo primero que se ve: la lectura de hoy, un botón y cuánto se lleva. */
 export default function TodayScreen() {
   const theme = useTheme();
+  useOpenWidget();
   const { parts, next, after, count, total, today } = useRoute();
   const premium = usePremium();
   const daily = useDaily();

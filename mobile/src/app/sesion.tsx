@@ -1,21 +1,20 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
-import { ScrollView, StyleSheet, useWindowDimensions, View, type TextInstance } from "react-native";
+import { Platform, ScrollView, StyleSheet, useWindowDimensions, View, type TextInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Bar } from "@/components/bar";
 import { Button } from "@/components/button";
 import { CardFoot, CardFrame, CardHead, Passage } from "@/components/card-frame";
 import { Chat, useStepIdeas } from "@/components/chat";
-import { Icon } from "@/components/icon";
 import { IconButton } from "@/components/icon-button";
+import { Invite } from "@/components/invite";
 import { Picture } from "@/components/picture";
 import { Txt } from "@/components/text";
 import { Toast } from "@/components/toast";
 import { focusOn, useScale } from "@/lib/access";
 import { formatRef, passageText } from "@/lib/bible";
 import { cardsOf, readPlace, savePlace, type Card, type Place, paragraphs } from "@/lib/cards";
-import { PRICE } from "@/lib/offer";
 import { stepByKey, type Step } from "@/lib/steps";
 import { usePremium } from "@/lib/queries";
 import { isWhole, placeOf } from "@/lib/route";
@@ -24,6 +23,7 @@ import { pictureHeight, shotOf } from "@/lib/story";
 import { useTalk } from "@/lib/talk";
 import { useDaily } from "@/lib/use-daily";
 import { pageAt, usePages } from "@/lib/use-pages";
+import { useReminder } from "@/lib/use-reminder";
 import { useFinishStep, useRoute } from "@/lib/use-route";
 import { useSaved } from "@/lib/use-saved";
 import { GUTTER, MAX_WIDTH, OVER, useTheme } from "@/theme";
@@ -104,7 +104,7 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
     value: (index + (card === "reading" ? (onPage + 1) / pages.length : 1)) / cards.length,
     onClose: leave,
   };
-  const foot = <CardFoot next={card === "close" ? "Terminar" : "Siguiente"} onNext={() => go(1)} onBack={index > 0 || onPage > 0 ? () => go(-1) : undefined} />;
+  const foot = <CardFoot next={card === "close" ? "Terminar" : card === "invite" ? "Seguir leyendo" : "Siguiente"} onNext={() => go(1)} onBack={index > 0 || onPage > 0 ? () => go(-1) : undefined} />;
   const frame = { ...head, id: `${card}${onPage}`, foot };
 
   if (card === "talk") return <Talking step={step} head={<CardHead {...head} />} foot={foot} />;
@@ -138,7 +138,7 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
       </CardFrame>
     );
   }
-  if (card === "invite") return <CardFrame {...frame}><Invite about={step.why!} /></CardFrame>;
+  if (card === "invite") return <CardFrame {...frame}><Invite step={step} /></CardFrame>;
   if (card === "close") {
     return (
       <CardFrame {...frame} shot={shotOf(step.art)} speech={step.question}>
@@ -168,27 +168,6 @@ function Keep({ passage }: { passage: string }) {
   );
 }
 
-/** Lo que añade Premium a este día, con su precio. Se pasa con «Siguiente», como las demás. */
-function Invite({ about }: { about: string }) {
-  const theme = useTheme();
-  return (
-    <>
-      <Txt variant="title">Qué significa</Txt>
-      <View style={[styles.invite, { backgroundColor: theme.panel }]}>
-        <View style={styles.locked}>
-          <Icon name="lock" color={theme.ink} size={22} />
-          <Txt variant="strong" style={styles.grow}>Con Premium</Txt>
-        </View>
-        <Txt variant="heading">{about}</Txt>
-        <Txt>Cada día tienes la explicación de lo que has leído, puedes escucharlo todo y preguntar lo que no entiendas.</Txt>
-        <Txt variant="strong">{`${PRICE.month} o ${PRICE.year}`}</Txt>
-        <Button kind="soft" style={{ backgroundColor: theme.page }} onPress={() => router.push("/premium")}>Ver Premium</Button>
-      </View>
-      <Txt>Si no te interesa, toca «Siguiente».</Txt>
-    </>
-  );
-}
-
 function Talking({ step, head, foot }: { step: Step; head: ReactNode; foot: ReactNode }) {
   const talk = useTalk();
   const ideas = useStepIdeas(step.key, 2);
@@ -213,6 +192,7 @@ function Ended({ step, onNext }: { step: Step; onNext: (step: Step) => void }) {
   const insets = useSafeAreaInsets();
   const { parts, done, next, count, total } = useRoute();
   const picture = pictureHeight(useWindowDimensions().height, useScale()) > 0;
+  const reminder = useReminder();
   const title = useRef<TextInstance>(null);
   useEffect(() => focusOn(title), []);
   const at = placeOf(parts, step.key);
@@ -227,6 +207,12 @@ function Ended({ step, onNext }: { step: Step; onNext: (step: Step) => void }) {
           <Bar value={count / total} />
         </View>
         <Txt>{next ? `Mañana: «${next.title}»` : "Has terminado el viaje entero. La Biblia sigue aquí cuando quieras."}</Txt>
+        {reminder === null && Platform.OS !== "web" && (
+          <View style={styles.remind}>
+            <Txt>¿Quieres que te avise mañana? Te llega el versículo del día, a tu hora.</Txt>
+            <Button kind="text" small icon="bell" style={styles.left} onPress={() => router.push("/recordatorio")}>Elegir la hora</Button>
+          </View>
+        )}
       </ScrollView>
       <View style={[styles.actions, { paddingBottom: insets.bottom + 12 }]}>
         <Button onPress={() => router.dismissTo("/hoy")}>Volver a Hoy</Button>
@@ -238,14 +224,13 @@ function Ended({ step, onNext }: { step: Step; onNext: (step: Step) => void }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  grow: { flex: 1 },
   missing: { flex: 1, alignItems: "center", justifyContent: "center", gap: 20, padding: 30 },
   keep: { flexDirection: "row", flexWrap: "wrap", marginLeft: -11 },
-  invite: { borderRadius: 22, padding: 18, gap: 12 },
-  locked: { flexDirection: "row", alignItems: "center", gap: 9 },
   intro: { gap: 8 },
   ended: { padding: GUTTER, gap: 16, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   art: { height: 200, borderRadius: 22, overflow: "hidden", backgroundColor: OVER.onLabel },
   count: { gap: 8 },
+  remind: { gap: 4 },
+  left: { alignSelf: "flex-start", paddingHorizontal: 0 },
   actions: { paddingHorizontal: GUTTER, paddingTop: 12, gap: 12, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
 });

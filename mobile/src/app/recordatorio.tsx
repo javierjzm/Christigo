@@ -7,10 +7,14 @@ import { Block, StackScreen } from "@/components/screen";
 import { Txt } from "@/components/text";
 import type { Answers } from "@/data/quiz";
 import { noticeText } from "@/lib/daily";
+import { isoDate } from "@/lib/dates";
+import { setOffersSince, useOffersSince } from "@/lib/offer";
+import { usePremium } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
-import { cancelReminders, enableReminder, readReminder, type Reminder } from "@/lib/reminders";
+import { allowNotices, disableReminder, enableReminder, readReminder, type Reminder } from "@/lib/reminders";
 import { useDaily } from "@/lib/use-daily";
 import { formatTime } from "@/lib/use-reminder";
+import { hasWidget } from "@/lib/widget";
 import { useTheme } from "@/theme";
 
 /** Hora propuesta según el momento elegido en el cuestionario. */
@@ -38,7 +42,15 @@ export default function ReminderScreen() {
   const toggle = async (value: boolean) => {
     if (value) return enable(time);
     setOn(false);
-    await cancelReminders();
+    await disableReminder();
+  };
+  const premium = usePremium();
+  const offers = useOffersSince() !== null;
+  const toggleOffers = async (value: boolean) => {
+    if (!value) return setOffersSince(null);
+    const allowed = await allowNotices("ofertas").catch(() => false);
+    if (allowed) setOffersSince(isoDate());
+    setDenied(!allowed);
   };
   const notice = noticeText({ key: step.key, turn: Math.min(turn, 2) }, time.show ?? false);
   const value = new Date(2026, 0, 1, time.hour, time.minute);
@@ -61,6 +73,14 @@ export default function ReminderScreen() {
         </View>
         <Txt>Si no lo lees, vuelve al día siguiente y al otro; con «Enseñar el versículo» encendido, primero trae su contexto y después una pregunta. Luego pasa al próximo.</Txt>
         <Txt variant="small">Los avisos se crean en este teléfono. Si pasas dos semanas sin abrir Christigo, paran solos.</Txt>
+        {hasWidget() && (
+          <>
+            <Txt variant="heading">En la pantalla de inicio</Txt>
+            <Txt>{Platform.OS === "ios"
+              ? "Mantén el dedo en un hueco de la pantalla de inicio, toca «Editar» y «Añadir widget», y busca Christigo."
+              : "Mantén el dedo en un hueco de la pantalla de inicio, toca «Widgets» y busca Christigo. Cambia de versículo cuando abres la app."}</Txt>
+          </>
+        )}
         {denied && (
           <>
             <Txt accessibilityRole="alert">El teléfono no permite avisos de Christigo. Puedes activarlos en los ajustes del sistema.</Txt>
@@ -68,6 +88,9 @@ export default function ReminderScreen() {
           </>
         )}
       </Block>
+      {(!premium || offers) && (
+        <SwitchRow title="Recibir ofertas de Premium" detail="Un aviso con publicidad a la semana como mucho, por la tarde: qué añade Premium y cuánto cuesta. Se apaga aquí." value={offers} onChange={(v) => void toggleOffers(v)} />
+      )}
     </StackScreen>
   );
 }

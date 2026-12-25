@@ -47,6 +47,12 @@ export function planNotices(today: string, days: number, readToday: boolean, sav
   });
 }
 
+/** Qué versículo toca en los próximos días si no se abre la app. Solo los días en que cambia. */
+export function planVerses(today: string, days: number, saved: Daily | null, order: string[], done: Done) {
+  const all = Array.from({ length: days }, (_, i) => addDays(today, i)).map((date) => ({ date, key: dailyOn(date, saved, order, done).key }));
+  return all.filter((v, i) => v.key !== all[i - 1]?.key);
+}
+
 /** Lo que dice el aviso. Sin "show" no se ve nada personal en la pantalla bloqueada. */
 export function noticeText({ key, turn }: Pick<Notice, "key" | "turn">, show: boolean) {
   const step = stepByKey(key);

@@ -4,6 +4,7 @@ import { Button } from "@/components/button";
 import { Row } from "@/components/row";
 import { StackScreen } from "@/components/screen";
 import { Txt } from "@/components/text";
+import { CONTACT } from "@/data/contact";
 import { effects } from "@/data/quiz";
 import { topicById } from "@/data/topics";
 import { ART } from "@/lib/art";
@@ -49,6 +50,7 @@ export default function YouScreen() {
       {signedIn && <Row title="Tu cuenta" value={me?.name || undefined} onPress={() => router.push("/cuenta")} />}
       {premium && <Row title="Premium" value="Activo" onPress={() => router.push("/premium")} />}
       <Row title="Privacidad" external onPress={() => void Linking.openURL(`${SERVER}/privacidad`)} />
+      <Row title="Escribirnos" detail={CONTACT} external onPress={() => void Linking.openURL(`mailto:${CONTACT}`).catch(() => {})} />
       <Txt variant="small" style={styles.credit}>{`Biblia Reina-Valera 1909, de eBible.org, con parte de la ortografía actualizada. No trae los siete libros que añade la Biblia católica. Cuadros de ${PAINTERS}. Todo en dominio público. Tipografía Gabarito, de Naipe Foundry.`}</Txt>
     </StackScreen>
   );

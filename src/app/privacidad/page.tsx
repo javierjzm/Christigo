@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/ui";
+import { CONTACT } from "@/content/contact";
 
 export const metadata: Metadata = { title: "Privacidad" };
 
@@ -22,9 +23,10 @@ export default function Privacy() {
         <p>Si pides lecturas a medida, enviamos solo lo que escribes en ese momento. Guardamos las lecturas, su título y una frase con el motivo de cada una, que puede dar pistas de lo que contaste. Lo que escribiste no se guarda.</p>
         <p>Anotamos cuánto usas la IA cada día y lo que cuesta, sin ningún texto.</p>
         <h2>Pagos y avisos</h2>
-        <p>En la web, Stripe gestiona los pagos y Christigo no ve tu tarjeta; los recordatorios pasan por el servicio de avisos de tu navegador. En la app, los avisos se crean en tu teléfono y no salen de él.</p>
+        <p>En la web, Stripe gestiona los pagos y Christigo no ve tu tarjeta; los recordatorios pasan por el servicio de avisos de tu navegador. En la app, los avisos se crean en tu teléfono y no salen de él. Los que llevan ofertas de Premium solo llegan si los activas, uno a la semana como mucho, y se apagan en «Tú», «Aviso diario».</p>
         <h2>Lo que puedes hacer</h2>
-        <p>Desde tu cuenta puedes descargar tus datos, cambiar tus permisos o borrar la cuenta entera. No vendemos datos ni usamos publicidad.</p>
+        <p>Desde tu cuenta puedes descargar tus datos, cambiar tus permisos o borrar la cuenta entera. No vendemos datos ni enseñamos anuncios de otras empresas.</p>
+        <p>Para cualquier duda o petición sobre tus datos, escribe a <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
       </main>
     </div>
   );
