@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[
+  {"id":"nombre","type":"string","label":"Nombre de la app","default":"Christigo"},
+  {"id":"lema","type":"string","label":"Lema","default":"Tu Biblia como amigo."},
+  {"id":"logo","type":"string","label":"Logotipo del cierre (vacío: nombre en Gabarito)","default":"assets/marca/logo.svg"}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Anuncio de 40 segundos</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Gabarito"; font-weight: 500; src: url("assets/fuentes/Gabarito_500Medium.ttf"); }
+@font-face { font-family: "Gabarito"; font-weight: 700; src: url("assets/fuentes/Gabarito_700Bold.ttf"); }
+@font-face { font-family: "Gabarito"; font-weight: 900; src: url("assets/fuentes/Gabarito_900Black.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url("assets/fuentes/InterVariable.woff2") format("woff2"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0e0f12; font-family: "Gabarito", sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0e0f12; color: #fff; }
+#root > div, .capa { position: absolute; }
+.lleno { left: 0; top: 0; width: 1080px; height: 1920px; }
+
+/* 1. Gancho */
+#gancho { background: #fff; color: #0e0f12; overflow: hidden; z-index: 6; }
+#levitico { position: absolute; left: 236px; top: 0; width: 780px; font-weight: 500; font-size: 37px; line-height: 54px; }
+#levitico p { margin-bottom: 20px; }
+#levitico b { color: #d92d12; font-weight: 700; margin-right: 14px; }
+#velo { position: absolute; inset: 0; background: #fff; }
+.titular { position: absolute; left: 226px; width: 830px; font-weight: 900; font-size: 128px; line-height: 176px; letter-spacing: -4px; color: #fff; }
+.titular span { background: #0e0f12; padding: 4px 30px 12px; border-radius: 26px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#t1 { top: 470px; } #t2 { top: 868px; }
+
+/* El hilo */
+.hilo { background: #d92d12; }
+#carril { left: 139.500px; top: 0; width: 9px; height: 1920px; transform-origin: 50% 0; z-index: 7; }
+#parada { left: 98px; top: 950px; width: 92px; height: 92px; border-radius: 50%; border: 9px solid #d92d12; background: #fff; z-index: 8; }
+#hilo2 { left: 139.500px; top: 424px; width: 9px; height: 124px; transform-origin: 50% 0; z-index: 30; }
+
+/* Rótulos: paradas de un mismo camino */
+#paradas { left: 0; top: 0; width: 1080px; height: 1920px; z-index: 8; }
+.nodo { position: absolute; left: 0; width: 1080px; height: 200px; display: flex; align-items: center; }
+.medalla { position: absolute; left: 78px; top: 34px; width: 132px; height: 132px; border-radius: 50%; border: 9px solid #d92d12; background: #0e0f12; padding: 6px; }
+.medalla img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.nodo h2 { position: absolute; left: 246px; top: 0; width: 750px; height: 200px; display: flex; align-items: center; font-weight: 900; font-size: 76px; line-height: 80px; letter-spacing: -2.200px; text-wrap: balance; }
+
+/* El teléfono: por dentro se mide en los puntos de la app, 390 de ancho */
+#tel { left: 0; top: 0; width: 390px; height: 693.34px; transform-origin: 0 0; overflow: hidden; background: #0e0f12; z-index: 20; }
+#tel .p { position: absolute; left: 0; top: 0; width: 390px; }
+#tel img.p, #tel video { display: block; width: 390px; }
+#p-portada { height: 760px; top: auto !important; bottom: 0; }
+#p-portada img { width: 390px; height: 760px; display: block; }
+#p-nombre { position: absolute; left: 22px; top: 371px; width: 346px; height: 68px; font-weight: 900; font-size: 64px; line-height: 68px; letter-spacing: -2.800px; white-space: nowrap; }
+#p-lema { position: absolute; left: 22px; top: 445px; width: 346px; font-weight: 700; font-size: 26px; line-height: 31px; white-space: nowrap; }
+#w-historia { height: 844px; background: #000; }
+#w-historia video { height: 693.34px; }
+#dia { top: auto !important; bottom: 0; height: 844px; }
+.blanco { background: #fff; }
+#tel #tapa-hilo { left: 47px; top: 370.500px; width: 10px; height: 130px; transform-origin: 50% 100%; }
+#tel #tapa-salmo { left: 8px; top: 492px; width: 382px; height: 170px; }
+
+/* Teclado del sistema */
+#teclado { top: 508px !important; height: 336px; background: #d3d6dc; padding: 8px 3px; font-family: "Inter", sans-serif; color: #111; }
+.fila { display: flex; justify-content: center; gap: 6px; height: 43px; margin-bottom: 11px; }
+.fila i { font-style: normal; font-weight: 400; font-size: 22px; line-height: 42px; text-align: center; width: 32px; height: 43px; background: #fff; border-radius: 5px; box-shadow: 0 1px 0 #898b90; }
+.fila.n i { width: 32px; }
+.fila .g { background: #adb2bd; width: 44px; }
+
+/* Pantalla bloqueada de iOS */
+#w-bloqueo { height: 844px; background: #05070f; font-family: "Inter", sans-serif; color: #fff; }
+#w-bloqueo > img { position: absolute; left: -330px; top: 0; width: 1090px; height: 844px; display: block; }
+#w-bloqueo .s { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.34), rgba(0,0,0,.05) 45%, rgba(0,0,0,.35)); }
+#fecha { position: absolute; left: 0; width: 390px; top: 78px; text-align: center; font-weight: 600; font-size: 19px; }
+#hora { position: absolute; left: 0; width: 390px; top: 92px; text-align: center; font-weight: 600; font-size: 88px; line-height: 104px; letter-spacing: -3px; }
+#aviso { position: absolute; left: 10px; top: 262px; width: 370px; min-height: 90px; border-radius: 24px; background: rgba(238,240,246,.93); color: #0b0c0f; padding: 14px 15px 15px 62px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+#aviso img { position: absolute; left: 13px; top: 50%; margin-top: -19px; width: 38px; height: 38px; border-radius: 9px; }
+#aviso b { display: block; font-weight: 600; font-size: 16px; line-height: 21px; }
+#aviso span { position: absolute; right: 15px; top: 15px; font-size: 13.500px; line-height: 20px; color: #5b5f69; }
+#aviso p { font-size: 16px; line-height: 21px; font-weight: 400; }
+
+#r-historia { left: 72px; top: 474px; width: 936px; z-index: 31; font-weight: 900; font-size: 122px; line-height: 122px; letter-spacing: -4.500px; text-shadow: 0 4px 44px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35); }
+
+/* El dedo */
+#dedos { z-index: 60; }
+.toque { left: 0; top: 0; width: 104px; height: 104px; z-index: 40; }
+.toque .d { position: absolute; inset: 0; border-radius: 50%; background: rgba(14,15,18,.34); border: 6px solid #fff; box-shadow: 0 6px 22px rgba(0,0,0,.4); }
+.toque .o { position: absolute; inset: 0; border-radius: 50%; border: 7px solid #fff; box-shadow: 0 0 0 2px rgba(14,15,18,.18); }
+
+/* Cierre */
+#cierre { z-index: 50; background: #0e0f12; }
+#c-logo { position: absolute; left: 190px; top: 330px; width: 700px; height: 522px; }
+#c-logo img { width: 700px; height: 522px; object-fit: contain; display: block; }
+#c-nombre { position: absolute; left: -150px; width: 1000px; bottom: 0; text-align: center; font-weight: 900; font-size: 190px; line-height: 200px; letter-spacing: -8px; white-space: nowrap; }
+#c-lema { position: absolute; left: 40px; width: 1000px; top: 896px; text-align: center; font-weight: 700; font-size: 76px; line-height: 90px; letter-spacing: -1.500px; }
+#c-hilo { position: absolute; left: 535.500px; top: 1010px; width: 9px; height: 150px; transform-origin: 50% 0; }
+#c-boton { position: absolute; left: 200px; top: 1150px; width: 680px; height: 148px; border-radius: 74px; background: #d92d12; }
+#c-boton-texto { position: absolute; left: 200px; top: 1150px; width: 680px; height: 148px; line-height: 144px; text-align: center; font-weight: 700; font-size: 74px; letter-spacing: -1px; }
+#c-letra { position: absolute; left: 40px; width: 1000px; top: 1352px; text-align: center; font-weight: 500; font-size: 42px; line-height: 56px; color: #d5d8de; }
+#c-letra p { width: 1000px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="40">
+
+  <div id="carril" class="hilo"></div>
+  <div id="parada"></div>
+
+  <div id="gancho" class="lleno">
+    <div id="levitico" data-layout-ignore><p><b>1</b>Y habló Jehová á Moisés y á Aarón, diciendo:</p><p><b>2</b>Cuando el hombre tuviere en la piel de su carne hinchazón, ó postilla, ó mancha blanca, y hubiere en la piel de su carne como llaga de lepra, será traído á Aarón el sacerdote, ó á uno de los sacerdotes sus hijos:</p><p><b>3</b>Y el sacerdote mirará la llaga en la piel de la carne: si el pelo en la llaga se ha vuelto blanco, y pareciere la llaga más hundida que la tez de la carne, llaga de lepra es; y el sacerdote le reconocerá, y le dará por inmundo.</p><p><b>4</b>Y si en la piel de su carne hubiere mancha blanca, pero no pareciere más hundida que la tez, ni su pelo se hubiere vuelto blanco, entonces el sacerdote encerrará al llagado por siete días;</p><p><b>5</b>Y al séptimo día el sacerdote lo mirará; y si la llaga á su parecer se hubiere estancado, no habiéndose extendido en la piel, entonces el sacerdote le volverá á encerrar por otros siete días.</p><p><b>6</b>Y al séptimo día el sacerdote le reconocerá de nuevo; y si parece haberse oscurecido la llaga, y que no ha cundido en la piel, entonces el sacerdote lo dará por limpio: era postilla; y lavará sus vestidos, y será limpio.</p><p><b>7</b>Mas si hubiere ido creciendo la postilla en la piel, después que fué mostrado al sacerdote para ser limpio, será visto otra vez del sacerdote:</p><p><b>8</b>Y si reconociéndolo el sacerdote, ve que la postilla ha crecido en la piel, el sacerdote lo dará por inmundo: es lepra.</p><p><b>9</b>Cuando hubiere llaga de lepra en el hombre, será traído al sacerdote;</p><p><b>10</b>Y el sacerdote mirará, y si pareciere tumor blanco en la piel, el cual haya mudado el color del pelo, y se descubre asimismo la carne viva,</p><p><b>11</b>Lepra es envejecida en la piel de su carne; y le dará por inmundo el sacerdote, y no le encerrará, porque es inmundo.</p><p><b>12</b>Mas si brotare la lepra cundiendo por el cutis, y ella cubriere toda la piel del llagado desde su cabeza hasta sus pies, á toda vista de ojos del sacerdote;</p><p><b>13</b>Entonces el sacerdote le reconocerá; y si la lepra hubiere cubierto toda su carne, dará por limpio al llagado: hase vuelto toda ella blanca; y él es limpio.</p><p><b>14</b>Mas el día que apareciere en él la carne viva, será inmundo.</p><p><b>15</b>Y el sacerdote mirará la carne viva, y lo dará por inmundo. Es inmunda la carne viva: es lepra.</p><p><b>16</b>Mas cuando la carne viva se mudare y volviere blanca, entonces vendrá al sacerdote;</p><p><b>17</b>Y el sacerdote mirará, y si la llaga se hubiere vuelto blanca, el sacerdote dará por limpio al que tenía la llaga, y será limpio.</p><p><b>18</b>Y cuando en la carne, en su piel, hubiere apostema, y se sanare,</p><p><b>19</b>Y sucediere en el lugar de la apostema tumor blanco, ó mancha blanca embermejecida, será mostrado al sacerdote:</p><p><b>20</b>Y el sacerdote mirará; y si pareciere estar más baja que su piel, y su pelo se hubiere vuelto blanco, darálo el sacerdote por inmundo: es llaga de lepra que se originó en la apostema.</p><p><b>21</b>Y si el sacerdote la considerare, y no pareciere en ella pelo blanco, ni estuviere más baja que la piel, sino oscura, entonces el sacerdote lo encerrará por siete días:</p><p><b>22</b>Y si se fuere extendiendo por la piel, entonces el sacerdote lo dará por inmundo: es llaga.</p><p><b>23</b>Empero si la mancha blanca se estuviere en su lugar, que no haya cundido, es la costra de la apostema; y el sacerdote lo dará por limpio.</p><p><b>24</b>Asimismo cuando la carne tuviere en su piel quemadura de fuego, y hubiere en lo sanado del fuego mancha blanquecina, bermejiza ó blanca,</p><p><b>25</b>El sacerdote la mirará; y si el pelo se hubiere vuelto blanco en la mancha, y pareciere estar más hundida que la piel, es lepra que salió en la quemadura; y el sacerdote declarará al sujeto inmundo, por ser llaga de lepra.</p><p><b>26</b>Mas si el sacerdote la mirare, y no pareciere en la mancha pelo blanco, ni estuviere más baja que la tez, sino que está oscura, le encerrará el sacerdote por siete días;</p><p><b>27</b>Y al séptimo día el sacerdote la reconocerá: si se hubiere ido extendiendo por la piel, el sacerdote lo dará por inmundo: es llaga de lepra.</p><p><b>28</b>Empero si la mancha se estuviere en su lugar, y no se hubiere extendido en la piel, sino que está oscura, hinchazón es de la quemadura: darálo el sacerdote por limpio; que señal de la quemadura es.</p><p><b>29</b>Y al hombre ó mujer que le saliere llaga en la cabeza, ó en la barba,</p><p><b>30</b>El sacerdote mirará la llaga; y si pareciere estar más profunda que la tez, y el pelo en ella fuera rubio y adelgazado, entonces el sacerdote lo dará por inmundo: es tiña, es lepra de la cabeza ó de la barba.</p><p><b>31</b>Mas cuando el sacerdote hubiere mirado la llaga de la tiña, y no pareciere estar más profunda que la tez, ni fuere en ella pelo negro, el sacerdote encerrará al llagado de la tiña por siete días:</p><p><b>32</b>Y al séptimo día el sacerdote mirará la llaga: y si la tiña no pareciere haberse extendido, ni hubiere en ella pelo rubio, ni pareciere la tiña más profunda que la tez,</p><p><b>33</b>Entonces lo trasquilarán, mas no trasquilarán el lugar de la tiña: y encerrará el sacerdote al que tiene la tiña por otros siete días.</p><p><b>34</b>Y al séptimo día mirará el sacerdote la tiña; y si la tiña no hubiere cundido en la piel, ni pareciere estar más profunda que la tez, el sacerdote lo dará por limpio; y lavará sus vestidos, y será limpio.</p><p><b>35</b>Empero si la tiña se hubiere ido extendiendo en la piel después de su purificación,</p><p><b>36</b>Entonces el sacerdote la mirará; y si la tiña hubiere cundido en la piel, no busque el sacerdote el pelo rubio, es inmundo.</p><p><b>37</b>Mas si le pareciere que la tiña está detenida, y que ha salido en ella el pelo negro, la tiña está sanada; él está limpio, y por limpio lo dará el sacerdote.</p><p><b>38</b>Asimismo el hombre ó mujer, cuando en la piel de su carne tuviere manchas, manchas blancas,</p><p><b>39</b>El sacerdote mirará: y si en la piel de su carne parecieren manchas blancas algo oscurecidas, es empeine que brotó en la piel, está limpia la persona.</p><p><b>40</b>Y el hombre, cuando se le pelare la cabeza, es calvo, mas limpio.</p><p><b>41</b>Y si á la parte de su rostro se le pelare la cabeza, es calvo por delante, pero limpio.</p><p><b>42</b>Mas cuando en la calva ó en la antecalva hubiere llaga blanca rojiza, lepra es que brota en su calva ó en su antecalva.</p><p><b>43</b>Entonces el sacerdote lo mirará, y si pareciere la hinchazón de la llaga blanca rojiza en su calva ó en su antecalva, como el parecer de la lepra de la tez de la carne,</p><p><b>44</b>Leproso es, es inmundo; el sacerdote lo dará luego por inmundo; en su cabeza tiene su llaga.</p><p><b>45</b>Y el leproso en quien hubiere llaga, sus vestidos serán deshechos y su cabeza descubierta, y embozado pregonará: ¡Inmundo! ¡inmundo!</p><p><b>46</b>Todo el tiempo que la llaga estuviere en él, será inmundo; estará impuro: habitará solo; fuera del real será su morada.</p></div>
+    <div id="velo"></div>
+    <div id="t1" class="titular"><span>Empiezas la Biblia.</span></div>
+    <div id="t2" class="titular"><span>La dejas en Levítico.</span></div>
+  </div>
+
+  <div id="paradas">
+    <div class="nodo"><div class="medalla"><img src="assets/cuadros/medalla-babel.jpg" alt="" /></div><h2>Cuéntale qué buscas y qué te frena</h2></div>
+    <div class="nodo"><div class="medalla"><img src="assets/cuadros/medalla-caminante.jpg" alt="" /></div><h2>Y se adapta a ti</h2></div>
+    <div class="nodo"><div class="medalla"><img src="assets/cuadros/medalla-espigas.jpg" alt="" /></div><h2>Te prepara un camino, paso a paso</h2></div>
+    <div class="nodo"><div class="medalla"><img src="assets/cuadros/medalla-ola.jpg" alt="" /></div><h2>Pregunta lo que te preocupa</h2></div>
+    <div class="nodo"><div class="medalla"><img src="assets/cuadros/medalla-lirios.jpg" alt="" /></div><h2>Responde una IA, con los versículos delante</h2></div>
+    <div class="nodo"><div class="medalla"><img src="assets/cuadros/medalla-trigal.jpg" alt="" /></div><h2>Y cada día, un versículo</h2></div>
+  </div>
+
+  <div id="tel">
+    <div class="p" id="p-portada">
+      <img src="assets/pantallas/portada.jpg" alt="" />
+      <div id="p-nombre" data-var-text="nombre">Christigo</div>
+      <div id="p-lema" data-var-text="lema">Tu Biblia como amigo.</div>
+    </div>
+    <img class="p" id="q03a" src="assets/pantallas/quiz-q03-a.jpg" alt="" />
+    <img class="p" id="q03b" src="assets/pantallas/quiz-q03-b.jpg" alt="" />
+    <img class="p" id="q09a" src="assets/pantallas/quiz-q09-a.jpg" alt="" />
+    <img class="p" id="q09b" src="assets/pantallas/quiz-q09-b.jpg" alt="" />
+    <img class="p" id="q11a" src="assets/pantallas/quiz-q11-a.jpg" alt="" />
+    <img class="p" id="q11b" src="assets/pantallas/quiz-q11-b.jpg" alt="" />
+    <div class="p" id="w-adapta"><video id="v-adapta" src="assets/pantallas/adapta.mp4" data-start="9.3" data-duration="2.8" data-track-index="1" muted playsinline></video></div>
+    <div class="p" id="w-camino"><video id="v-camino" src="assets/pantallas/camino.mp4" data-start="11.3" data-duration="4.1" data-track-index="2" muted playsinline></video></div>
+    <div class="p blanco" id="w-escribir"><video id="v-escribir" src="assets/pantallas/escribir.mp4" data-start="20.2" data-duration="3.4" data-track-index="1" muted playsinline></video><div class="p" id="teclado"></div></div>
+    <div class="p" id="w-historia"><video id="v-historia" src="assets/pantallas/historia.mp4" data-start="14.95" data-duration="5.8" data-track-index="1" muted playsinline></video></div>
+    <div class="p blanco" id="w-respuesta" style="height:1150px"><div class="p" id="rueda"><video id="v-respuesta" src="assets/pantallas/respuesta.mp4" data-start="23.3" data-duration="6.6" data-track-index="2" muted playsinline></video><div class="p blanco" id="tapa-hilo"></div><div class="p blanco" id="tapa-salmo"></div></div></div>
+    <div class="p" id="w-bloqueo">
+      <img src="assets/cuadros/estrellas.jpg" alt="" /><div class="s"></div>
+      <div id="fecha">lunes, 12 de enero</div><div id="hora">9:41</div>
+      <div id="aviso"><img src="assets/marca/icono.png" alt="" /><b>1 Pedro 5:7</b><span data-layout-ignore>ahora</span><p>«Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.»</p></div>
+    </div>
+    <img class="p" id="dia" src="assets/pantallas/dia.jpg" alt="" />
+  </div>
+
+  <div id="hilo2" class="hilo"></div>
+  <div id="r-historia">Léela como una historia</div>
+  <div id="dedos" class="lleno"></div>
+
+  <div id="cierre" class="lleno">
+    <div id="c-logo"><img id="c-logo-img" data-var-src="logo" src="assets/marca/logo.svg" alt="" /><div id="c-nombre" data-var-text="nombre">Christigo</div></div>
+    <div id="c-lema" data-var-text="lema">Tu Biblia como amigo.</div>
+    <div id="c-hilo" class="hilo"></div>
+    <div id="c-boton"></div>
+    <div id="c-boton-texto">Descárgala</div>
+    <div id="c-letra"><p>Leer la Biblia es gratis.</p><p>La IA y el camino son de Premium.</p></div>
+  </div>
+
+  <audio id="musica" src="assets/audio/musica.wav" data-start="0" data-duration="40" data-track-index="10" data-volume="1"></audio>
+  <audio id="efectos" src="assets/audio/efectos.wav" data-start="0" data-duration="40" data-track-index="11" data-volume="1"></audio>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const { nombre, logo } = window.__hyperframes.getVariables();
+$("#c-logo-img").style.display = logo ? "" : "none";
+$("#c-nombre").style.display = logo ? "none" : "";
+// Un nombre más largo se encoge hasta caber.
+const encoge = (el, ancho) => { const n = String(nombre || "").length; if (n > 9) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * Math.min(1, 9.5 / n) + "px"; };
+encoge($("#p-nombre")); encoge($("#c-nombre"));
+
+// Teclado
+const letras = ["qwertyuiop", "asdfghjklñ", "zxcvbnm"];
+$("#teclado").innerHTML = letras.map((f, i) => `<div class="fila">${i === 2 ? '<i class="g">⇧</i>' : ""}${[...f].map((l) => `<i>${l}</i>`).join("")}${i === 2 ? '<i class="g">⌫</i>' : ""}</div>`).join("");
+
+const tl = gsap.timeline({ paused: true });
+const LLENO = { x: 0, y: 0, scale: 1080 / 390, height: 693.34, borderRadius: 0 };
+const FIJO = { x: 236, y: 500, scale: 2, height: 710, borderRadius: 34 };
+const ANCHO = { x: 0, y: 500, scale: 1080 / 390, height: 513, borderRadius: 24 };
+const forma = (a, t, d = 0.55) => tl.to("#tel", { ...a, duration: d, ease: "expo.inOut" }, t);
+const ver = (id, t, d = 0.2) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t);
+const quitar = (id, t, d = 0.2) => tl.to(id, { opacity: 0, duration: d, ease: "none" }, t);
+
+// El dedo llega, aprieta y se va. Coordenadas del vídeo.
+function toque(x, y, t, desde = [120, 170]) {
+  const e = document.createElement("div"), o = document.createElement("div"), d = document.createElement("div");
+  e.className = "toque capa"; o.className = "o"; d.className = "d"; e.append(o, d); $("#dedos").append(e);
+  const X = x - 52, Y = y - 52;
+  gsap.set(e, { x: X + desde[0], y: Y + desde[1], opacity: 0 });
+  gsap.set(o, { opacity: 0 });
+  tl.to(e, { opacity: 1, duration: 0.12, ease: "none" }, t - 0.5);
+  tl.to(e, { x: X, y: Y, duration: 0.42, ease: "power3.out" }, t - 0.5);
+  tl.fromTo(d, { scale: 1 }, { scale: 0.74, duration: 0.08, ease: "power2.in", immediateRender: false }, t - 0.08);
+  tl.to(d, { scale: 1, duration: 0.2, ease: "power2.out" }, t);
+  tl.fromTo(o, { opacity: 0.95, scale: 0.8 }, { opacity: 0, scale: 2.1, duration: 0.42, ease: "power2.out", immediateRender: false }, t);
+  tl.to(e, { opacity: 0, duration: 0.12, ease: "none" }, t + 0.14);
+}
+
+// Estado inicial
+const PASO = 1720;
+document.querySelectorAll(".nodo").forEach((n, i) => { n.style.top = 262 + i * PASO + "px"; });
+gsap.set("#tel", { ...LLENO, y: 1920 });
+gsap.set("#q03a,#q03b,#q09a,#q09b,#q11a,#q11b,#w-adapta,#w-camino,#w-historia,#w-escribir,#w-respuesta,#w-bloqueo,#dia,#cierre,#r-historia,#paradas,#hilo2", { opacity: 0 });
+
+// 1. Gancho, de 0 a 2,4
+tl.fromTo("#levitico", { y: -300 }, { y: -6900, duration: 1.75, ease: "power3.out" }, 0);
+tl.fromTo("#carril", { scaleY: 0.16 }, { scaleY: 0.5, duration: 1.75, ease: "power3.out" }, 0);
+tl.fromTo("#velo", { opacity: 0.3 }, { opacity: 0.8, duration: 0.7, ease: "power1.inOut" }, 0.8);
+tl.fromTo("#t2", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.8);
+tl.fromTo("#parada", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 1.35);
+
+// 2. Portada, de 2,4 a 5,7
+tl.to("#carril", { scaleY: 1, duration: 0.4, ease: "power2.in" }, 2.05);
+tl.to("#gancho,#parada", { y: -1920, duration: 0.62, ease: "expo.inOut" }, 2.1);
+tl.to("#tel", { y: 0, duration: 0.62, ease: "expo.inOut" }, 2.1);
+tl.fromTo("#p-portada", { scale: 1.06 }, { scale: 1, duration: 2.6, ease: "power2.out", transformOrigin: "50% 60%" }, 2.3);
+toque(700, 1446, 5.03);
+
+// 3. Cuestionario, de 5,7 a 11,6
+tl.set("#gancho,#parada", { opacity: 0 }, 2.9);
+tl.set("#paradas", { opacity: 1 }, 5);
+forma(FIJO, 5.15, 0.62); ver("#q03a", 5.32, 0.06); tl.set("#p-portada", { opacity: 0 }, 5.6);
+toque(470, 1232, 6.78); tl.set("#q03b", { opacity: 1 }, 6.8);
+tl.set("#q09a", { opacity: 1 }, 7.12); toque(860, 1376, 8.0); tl.set("#q09b", { opacity: 1 }, 8.02);
+tl.set("#q11a", { opacity: 1 }, 8.28); toque(780, 1530, 9.0); tl.set("#q11b", { opacity: 1 }, 9.02);
+const parada = (n, t, d = 0.7) => tl.to("#paradas", { y: -PASO * n, duration: d, ease: "power3.inOut" }, t);
+tl.set("#w-adapta", { opacity: 1 }, 9.33); parada(1, 9.2);
+
+// 4. Camino, de 11,6 a 15
+tl.set("#w-camino", { opacity: 1 }, 11.62); parada(2, 11.3);
+toque(700, 1162, 14.78);
+
+// 5. Historia, de 15 a 20,4
+ver("#w-historia", 14.95, 0.06); forma(LLENO, 14.9, 0.6);
+tl.fromTo("#r-historia", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 15.45);
+tl.to("#r-historia", { opacity: 0, duration: 0.25, ease: "none" }, 18.45);
+[45, 80, 112].forEach((f) => toque(935, 760, 14.95 + f / 30));
+
+// 6. Preguntar, de 20,4 a 23,5
+tl.set("#paradas", { y: -PASO * 3 }, 17);
+tl.set("#w-camino,#w-adapta,#p-portada,#q03a,#q03b,#q09a,#q09b,#q11a,#q11b", { opacity: 0 }, 17);
+forma(FIJO, 20.1, 0.6); ver("#w-escribir", 20.2, 0.01); quitar("#w-historia", 20.32, 0.06);
+const texto = "Me agobia pensar en mañana";
+[...texto.toLowerCase()].forEach((l, i) => { const k = [...document.querySelectorAll("#teclado i")].find((e) => e.textContent === l); if (k) { const t = 21 + i * 1.9 / 26; tl.set(k, { backgroundColor: "#8f96a3" }, t); tl.set(k, { backgroundColor: "#ffffff" }, t + 0.066); } });
+toque(930, 1448, 23.25);
+
+// 7. Respuesta, de 23,5 a 29,9: el hilo sale del rótulo y une los versículos
+tl.set("#w-respuesta", { opacity: 1 }, 23.34); forma(ANCHO, 23.3, 0.6); parada(4, 23.35);
+tl.to("#rueda", { y: -285, duration: 0.75, ease: "power3.inOut" }, 25.5);
+tl.set("#hilo2", { opacity: 1 }, 26.0);
+tl.set("#w-escribir", { opacity: 0 }, 24.5);
+tl.fromTo("#hilo2", { scaleY: 0.6 }, { scaleY: 1, duration: 0.22, ease: "power2.inOut", immediateRender: false }, 26.0);
+tl.to("#tapa-hilo", { scaleY: 0, duration: 0.45, ease: "power2.inOut" }, 27.47);
+tl.to("#tapa-salmo", { opacity: 0, duration: 0.18, ease: "none" }, 27.88);
+
+// 8. Aviso, de 29,9 a 33
+tl.set("#hilo2", { opacity: 0 }, 29.6);
+forma(FIJO, 29.5, 0.6); ver("#w-bloqueo", 29.68, 0.06); parada(5, 29.5);
+tl.fromTo("#aviso", { y: -46, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.3)" }, 30.2);
+toque(760, 1130, 31.9);
+ver("#dia", 31.94, 0.06); forma(LLENO, 31.9, 0.55);
+
+// 9. Cierre, de 33 a 40
+tl.set("#cierre", { opacity: 1 }, 33.02);
+tl.set("#tel,#paradas", { opacity: 0 }, 33.05);
+tl.fromTo("#c-logo", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 33.06);
+tl.fromTo("#c-lema", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 33.58);
+tl.fromTo("#c-hilo", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power2.in" }, 34.32);
+tl.fromTo("#c-boton", { width: 9, x: 335.5, height: 148 }, { width: 680, x: 0, duration: 0.5, ease: "expo.out" }, 34.62);
+tl.fromTo("#c-boton", { opacity: 0 }, { opacity: 1, duration: 0.03, ease: "none" }, 34.6);
+tl.fromTo("#c-boton-texto", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 34.85);
+tl.fromTo("#c-letra", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, 35.2);
+toque(800, 1240, 37.08);
+tl.to("#c-boton,#c-boton-texto", { scale: 0.965, duration: 0.09, ease: "power2.in" }, 37.0);
+tl.to("#c-boton,#c-boton-texto", { scale: 1, duration: 0.35, ease: "power2.out" }, 37.1);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
