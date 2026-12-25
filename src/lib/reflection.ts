@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Passage, Topic } from "@/content/topics";
 import { aiModel } from "./ai-plans";
 import { formatRef, getPassage } from "./bible";
-import { complete } from "./openrouter";
+import { complete, type Usage } from "./openrouter";
 
 export type Reflection = {
   ref: string;
@@ -32,7 +32,7 @@ export function guideReflection(topic: Topic, passage: Passage, seed: number): R
 }
 
 /** La IA elige entre pasajes ya seleccionados. El texto bíblico nunca lo escribe el modelo. */
-export async function aiReflection(topic: Topic, candidates: Passage[]): Promise<Reflection | null> {
+export async function aiReflection(topic: Topic, candidates: Passage[], onUsage?: (usage: Usage) => Promise<void>): Promise<Reflection | null> {
   try {
     const list = candidates
       .map((p, i) => `${i + 1}. ${formatRef(p.ref)}\nTexto: ${getPassage(p.ref).map((v) => v.text).join(" ")}\nContexto: ${p.note}`)
@@ -40,6 +40,7 @@ export async function aiReflection(topic: Topic, candidates: Passage[]): Promise
     const text = await complete({
       ...aiModel(),
       maxTokens: 2000,
+      onUsage,
       signal: AbortSignal.timeout(20_000),
       messages: [
         { role: "system", content: SYSTEM },

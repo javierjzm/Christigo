@@ -6,6 +6,7 @@ const ChatEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("start"), conversationId: z.string() }),
   z.object({ type: z.literal("delta"), text: z.string() }),
   z.object({ type: z.literal("done"), conversationId: z.string(), messageId: z.string(), left: z.number() }),
+  z.object({ type: z.literal("memory"), text: z.string() }),
   z.object({ type: z.literal("error"), code: z.string() }),
 ]);
 type Input = { text: string; conversationId?: string; ref?: string; answers?: Answers };

@@ -96,10 +96,12 @@ export function Plans({ onBought, onSkip }: Props) {
           <View style={styles.block}>
             <Txt variant="title">Con Premium</Txt>
             <Point title="La explicación de cada lectura">Qué significa lo que has leído, en lenguaje de hoy.</Point>
+            <Point title="Escuchar en vez de leer">Cada lectura, su explicación y la Biblia entera, en voz alta.</Point>
             <Point title="Una IA que te contesta a tu manera">
-              {source !== "none" && mine.length ? mine.join(" ") : "Pregunta lo que quieras. Verás de qué versículos sale cada respuesta."}
+              {`${source !== "none" && mine.length ? mine.join(" ") : "Verás de qué versículos sale cada respuesta."} ${MESSAGES_PER_DAY} preguntas al día.`}
             </Point>
-            <Point title={`${MESSAGES_PER_DAY} preguntas al día`}>Sobre lo que lees o sobre cualquier otra parte de la Biblia.</Point>
+            <Point title="Lecturas elegidas para ti">Cuentas qué te pasa y te prepara de 3 a 7 días.</Point>
+            <Point title="Recuerda lo que le cuentas">Solo si quieres. Lo ves, lo corriges y lo borras.</Point>
             <Point title="Un viaje a tu medida">Empieza por la parte que más te interesa, según tus respuestas.</Point>
           </View>
           <View style={styles.block}>

@@ -9,7 +9,7 @@ import { addExtra, getDaily, getExtras } from "@/lib/readings";
 import { subscription } from "@/db/schema";
 
 const p = {
-  userId: "ana", answers: {}, route: [], topics: ["calma"], topicsConsentAt: new Date(), aiConsentAt: null, chatConsentAt: null, timeZone: "Europe/Madrid",
+  userId: "ana", answers: {}, route: [], topics: ["calma"], topicsConsentAt: new Date(), aiConsentAt: null, chatConsentAt: null, memoryConsentAt: null, timeZone: "Europe/Madrid",
   reminderHour: null, lastReminderDate: null, createdAt: new Date(),
 };
 

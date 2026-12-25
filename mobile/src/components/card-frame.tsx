@@ -5,17 +5,17 @@ import { useScale } from "@/lib/access";
 import { formatRef } from "@/lib/bible";
 import type { Shot } from "@/lib/shots";
 import { pictureHeight, stripHeight, type Page } from "@/lib/story";
-import { useVoice } from "@/lib/use-voice";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
 import { Bar } from "./bar";
 import { Button } from "./button";
 import { IconButton } from "./icon-button";
+import { Listen } from "./listen";
 import { Framed } from "./picture";
 import { Txt } from "./text";
 
 type HeadProps = { place: string; value: number; onClose: () => void; action?: ReactNode };
 
-/** Arriba siempre: salir, por dónde se va y, si hay texto, escucharlo. */
+/** Arriba siempre, y sin moverse: salir, escuchar y por dónde se va. */
 export function CardHead({ place, value, onClose, action }: HeadProps) {
   return (
     <View style={styles.head}>
@@ -54,20 +54,21 @@ type Props = Omit<HeadProps, "action"> & {
   strip?: boolean;
   /** Lo que se puede escuchar. */
   speech?: string;
+  /** Al acabar de oírla, para pasar de página. */
+  onHeard?: () => void;
   foot: ReactNode; children: ReactNode;
 };
 
 /** Una tarjeta: el cuadro arriba, el texto debajo sobre fondo liso y los botones al final. Nada avanza solo. */
-export function CardFrame({ id, place, value, onClose, shot, strip, speech = "", foot, children }: Props) {
+export function CardFrame({ id, place, value, onClose, shot, strip, speech = "", onHeard, foot, children }: Props) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const picture = (strip ? stripHeight : pictureHeight)(height, useScale());
-  const voice = useVoice(speech);
   return (
     <View style={[styles.fill, { backgroundColor: theme.page, paddingTop: insets.top }]}>
       <CardHead place={place} value={value} onClose={onClose}
-        action={speech !== "" && <IconButton icon={voice.talking ? "stop" : "voice"} word={voice.talking ? "Parar" : "Escuchar"} onPress={voice.toggle} />} />
+        action={speech !== "" && <Listen text={speech} onEnd={onHeard} />} />
       <ScrollView key={id} style={styles.fill} contentContainerStyle={styles.column}>
         {shot && picture > 0 && <Framed shot={shot} style={{ height: picture }} />}
         <View style={styles.body}>{children}</View>
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   grow: { flex: 1 },
   head: { width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center", paddingBottom: 12 },
-  tools: { flexDirection: "row", alignItems: "center", paddingHorizontal: 7, minHeight: 52 },
+  tools: { flexDirection: "row", alignItems: "center", paddingLeft: 7, paddingRight: GUTTER, paddingTop: 6, paddingBottom: 4, minHeight: 62 },
   where: { paddingHorizontal: GUTTER, gap: 7 },
   column: { width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   body: { paddingHorizontal: GUTTER, paddingTop: 20, paddingBottom: 28, gap: 14 },

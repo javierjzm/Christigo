@@ -29,6 +29,13 @@
       "when": 1798126936453,
       "tag": "0003_camino",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798211645719,
+      "tag": "0004_memoria",
+      "breakpoints": true
     }
   ]
 }

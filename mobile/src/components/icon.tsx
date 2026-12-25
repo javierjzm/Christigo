@@ -28,6 +28,7 @@ const icons = {
   text: { ios: "text.alignleft", android: "notes", web: "notes" },
   compose: { ios: "square.and.pencil", android: "edit_square", web: "edit_square" },
   person: { ios: "person", android: "person", web: "person" },
+  phone: { ios: "phone", android: "call", web: "call" },
   search: { ios: "magnifyingglass", android: "search", web: "search" },
 } satisfies Record<string, Name>;
 

@@ -12,7 +12,7 @@ import { focusOn } from "@/lib/access";
 import { formatRef, parseRef } from "@/lib/bible";
 import { saveLastChapter } from "@/lib/last-chapter";
 import { markPart } from "@/lib/local";
-import { usePremium } from "@/lib/queries";
+import { useFinishTailored, usePremium, useTailored } from "@/lib/queries";
 import { sharePassage } from "@/lib/share";
 import type { Story, StoryParams } from "@/lib/story";
 import { useTalk } from "@/lib/talk";
@@ -27,12 +27,16 @@ const close = () => { if (router.canGoBack()) router.back(); else router.replace
 /** Un capítulo o un pasaje suelto, página a página. */
 export default function StoryScreen() {
   const theme = useTheme();
-  const params = useLocalSearchParams<StoryParams>();
-  const story = usePages(params);
+  const { lecturas, numero, ...params } = useLocalSearchParams<StoryParams & { lecturas?: string; numero?: string }>();
+  const found = usePages(params);
+  const day = Number(numero);
+  const chosen = useTailored().data?.find((s) => s.id === lecturas)?.days[day - 1];
+  // Un día de las lecturas a medida lleva su título y, al terminar, vuelve a la lista.
+  const story = found && chosen ? { ...found, title: chosen.title } : found;
   return (
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
       <StatusBar style={theme.scheme === "dark" ? "light" : "dark"} />
-      {story ? <Reader key={JSON.stringify(params)} story={story} /> : (
+      {story ? <Reader key={JSON.stringify(params)} story={story} tailored={chosen && lecturas ? { id: lecturas, day } : undefined} /> : (
         <View style={styles.missing}>
           <Txt variant="heading" center>Este pasaje no está en la Biblia de Christigo.</Txt>
           <Button onPress={close}>Volver</Button>
@@ -43,13 +47,14 @@ export default function StoryScreen() {
   );
 }
 
-function Reader({ story }: { story: Story }) {
+function Reader({ story, tailored }: { story: Story; tailored?: { id: string; day: number } }) {
   const { pages, chapter, done } = story;
   const [at, setAt] = useState(pages[story.start].ref);
   const [ended, setEnded] = useState(false);
   const daily = useDaily();
   const finishStep = useFinishStep();
   const finishReading = useFinishReading();
+  const { mutate: finishTailored } = useFinishTailored();
   const index = Math.max(0, pageAt(pages, at));
   const page = pages[index];
   // Solo al leer un capítulo entero se recuerda para seguir por él.
@@ -58,17 +63,18 @@ function Reader({ story }: { story: Story }) {
 
   const finish = () => {
     setEnded(true);
+    if (tailored) finishTailored(tailored);
     if (done.kind === "part") { markPart(done.key); finishReading(); }
     else if (done.kind === "step") {
       if (done.key === daily.step.key) daily.finish();
       finishStep(done.key, false);
     }
   };
-  if (ended) return <Ended story={story} again={() => { setAt(pages[0].ref); setEnded(false); }} />;
+  if (ended) return <Ended story={story} name={tailored ? `«${story.title}»` : story.title} again={() => { setAt(pages[0].ref); setEnded(false); }} />;
   return (
     <CardFrame
       id={String(index)} place={pages.length > 1 ? `${story.title}, página ${index + 1} de ${pages.length}` : story.title} value={(index + 1) / pages.length} onClose={close}
-      strip={pages.length > 1} shot={page.shot} speech={page.verses.map((v) => v.text).join(" ")}
+      strip={pages.length > 1} shot={page.shot} speech={page.verses.map((v) => v.text).join(" ")} onHeard={() => { if (pages[index + 1]) setAt(pages[index + 1].ref); }}
       foot={<CardFoot next={index === pages.length - 1 ? "Terminar" : "Siguiente"} onNext={() => { if (pages[index + 1]) setAt(pages[index + 1].ref); else finish(); }} onBack={index > 0 ? () => setAt(pages[index - 1].ref) : undefined} />}
     >
       <Passage page={page} index={index} count={1} />
@@ -94,14 +100,14 @@ function Actions({ passage, chapter }: { passage: string; chapter: Story["chapte
   );
 }
 
-function Ended({ story, again }: { story: Story; again: () => void }) {
+function Ended({ story, name, again }: { story: Story; name: string; again: () => void }) {
   const insets = useSafeAreaInsets();
   const title = useRef<TextInstance>(null);
   useEffect(() => focusOn(title), []);
   return (
     <View style={[styles.fill, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={styles.ended}>
-        <Txt ref={title} variant="display">{`Has leído ${story.title}`}</Txt>
+        <Txt ref={title} variant="display">{`Has leído ${name}`}</Txt>
         {story.note && <Txt variant="reading">{story.note}</Txt>}
         {story.question && <Txt variant="reading">{story.question}</Txt>}
       </ScrollView>

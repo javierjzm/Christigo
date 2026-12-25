@@ -36,6 +36,7 @@ export default function YouScreen() {
       <Row title="Letra y voz" value={SIZES.find((s) => s.value === size)?.label} onPress={() => router.push("/lectura")} />
       <Row title="Versículo diario" value={reminder ?? "No"} onPress={() => router.push("/recordatorio")} />
       {!premium && source !== "none" && <Row title="Tus respuestas" onPress={() => router.push("/respuestas")} />}
+      {((premium && me?.ai) || me?.profile?.memoryConsent) && <Row title="Lo que recuerdo de ti" value={me?.profile?.memoryConsent ? "Activado" : "Apagado"} onPress={() => router.push("/recuerdos")} />}
       {((premium && me?.ai) || me?.profile?.chatConsent) && <Row title="Permisos de IA" onPress={() => router.push("/permisos")} />}
       <Txt variant="heading" style={styles.group}>Cuenta</Txt>
       {!signedIn && (
@@ -60,7 +61,7 @@ function Free() {
     <View style={[styles.known, { backgroundColor: theme.panel }]}>
       <Txt variant="heading">Christigo gratis</Txt>
       <Txt>Tienes la lectura y el versículo de cada día, y la Biblia entera.</Txt>
-      <Txt>Premium añade la explicación de cada lectura y una IA a la que preguntar.</Txt>
+      <Txt>Premium añade escucharlo todo, la explicación de cada lectura y una IA a la que preguntar.</Txt>
       <Button kind="soft" style={{ backgroundColor: theme.page }} onPress={() => router.push("/premium")}>Ver Premium</Button>
     </View>
   );

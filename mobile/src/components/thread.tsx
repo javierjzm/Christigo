@@ -5,8 +5,9 @@ import { questionById } from "@/data/questions";
 import type { Answers } from "@/data/quiz";
 import { artOf } from "@/lib/art";
 import { formatRef, passageText } from "@/lib/bible";
-import { parseThread, type Link } from "@/lib/thread";
+import { parseThread, spokenAnswer, spokenLinks, type Link } from "@/lib/thread";
 import { GUTTER, useTheme } from "@/theme";
+import { Listen } from "./listen";
 import { Medal } from "./picture";
 import { Report } from "./report";
 import { Txt } from "./text";
@@ -54,6 +55,7 @@ const Dispute = ({ text }: { text: string }) => {
 export const Answer = memo(function Answer({ content, writing }: { content: string; writing: boolean }) {
   return (
     <View style={styles.answer}>
+      {!writing && <Listen text={spokenAnswer(content)} what="la respuesta" style={styles.listen} />}
       {parseThread(content, writing).map((block, i) => block.type === "thread" ? <Thread key={i} links={block.links} />
         : block.type === "dispute" ? <Dispute key={i} text={block.text} />
           : <Txt key={i} variant="reading" selectable>{block.text}</Txt>)}
@@ -68,6 +70,7 @@ export const Prepared = memo(function Prepared({ id, answers }: { id: string; an
   if (!q) return null;
   return (
     <View style={styles.answer}>
+      <Listen text={[q.summary, spokenLinks(q.links), q.dispute].join("\n")} what="la respuesta" style={styles.listen} />
       <Txt variant="reading">{q.summary}</Txt>
       <Thread links={q.links} />
       {(answers.dispute || answers.style !== "directo") && <Dispute text={q.dispute} />}
@@ -79,6 +82,7 @@ export const Prepared = memo(function Prepared({ id, answers }: { id: string; an
 
 const styles = StyleSheet.create({
   answer: { gap: 18, paddingHorizontal: GUTTER },
+  listen: { alignSelf: "flex-start" },
   link: { flexDirection: "row", gap: 14 },
   pressed: { opacity: 0.6 },
   rail: { width: 68, alignItems: "center" },

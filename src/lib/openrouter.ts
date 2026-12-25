@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
+export type Usage = { input: number; output: number; cost: number };
 type Options = {
   model: string;
   effort: string;
@@ -9,6 +10,8 @@ type Options = {
   maxTokens: number;
   signal?: AbortSignal;
   schema?: { name: string; schema: object };
+  /** Recibe lo que ha gastado la petición. Si se corta a mitad, OpenRouter no lo dice. */
+  onUsage?: (usage: Usage) => Promise<void>;
 };
 
 export const aiAvailable = () => Boolean(process.env.OPENROUTER_API_KEY);
@@ -35,16 +38,26 @@ async function request(o: Options, stream: boolean) {
   return response;
 }
 
+const UsageData = z.object({
+  prompt_tokens: z.number().default(0), completion_tokens: z.number().default(0), cost: z.number().nullish(),
+});
+const report = async (o: Options, usage: z.infer<typeof UsageData> | null | undefined) => {
+  if (usage) await o.onUsage?.({ input: usage.prompt_tokens, output: usage.completion_tokens, cost: usage.cost ?? 0 });
+};
+
 const Completion = z.object({
+  usage: UsageData.nullish(),
   choices: z.array(z.object({ message: z.object({ content: z.string().nullable() }) })).min(1),
 });
 
 export async function complete(options: Options) {
   const body = Completion.parse(await (await request(options, false)).json());
+  await report(options, body.usage);
   return body.choices[0].message.content ?? "";
 }
 
 const Chunk = z.object({
+  usage: UsageData.nullish(),
   error: z.object({ message: z.string() }).optional(),
   choices: z.array(z.object({
     delta: z.object({ content: z.string().nullish() }).optional(),
@@ -69,6 +82,7 @@ export async function* streamText(options: Options): AsyncGenerator<string> {
       if (data === "[DONE]") return;
       const chunk = Chunk.parse(JSON.parse(data));
       const choice = chunk.choices[0];
+      await report(options, chunk.usage);
       if (chunk.error || choice?.finish_reason === "error") throw new Error(chunk.error?.message ?? "Respuesta interrumpida");
       if (choice?.delta?.content) yield choice.delta.content;
     }

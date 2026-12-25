@@ -7,6 +7,7 @@ import { Chat, Message, useStepIdeas } from "@/components/chat";
 import { IconButton } from "@/components/icon-button";
 import { Row } from "@/components/row";
 import { TabHead } from "@/components/screen";
+import { TailoredRows } from "@/components/tailored-rows";
 import { Txt } from "@/components/text";
 import { Prepared } from "@/components/thread";
 import { MESSAGES_PER_DAY } from "@/data/plans";
@@ -15,7 +16,7 @@ import { formatRef } from "@/lib/bible";
 import { relativeDay } from "@/lib/dates";
 import { PRICE } from "@/lib/offer";
 import { stepByKey } from "@/lib/steps";
-import { useConversations, useMe, usePremium } from "@/lib/queries";
+import { useConversations, useMe, useMemories, usePremium } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
 import { useTalk } from "@/lib/talk";
 import { useRoute } from "@/lib/use-route";
@@ -53,17 +54,22 @@ function Asking() {
   );
 }
 
-/** Las últimas conversaciones, para volver a ellas. */
+/** Lo que ya hay de otros días: lecturas a medida, conversaciones y recuerdos. */
 function Past() {
-  const consent = useMe().data?.profile?.chatConsent ?? false;
+  const profile = useMe().data?.profile;
+  const consent = profile?.chatConsent ?? false;
+  const remembered = useMemories().data?.length;
   const list = useConversations(consent).data ?? [];
   const talk = useTalk();
-  if (!list.length) return <View />;
   return (
     <View style={styles.past}>
-      <Txt variant="heading" style={styles.pastTitle}>Tus conversaciones</Txt>
+      <TailoredRows ask />
+      {list.length > 0 && <Txt variant="heading" style={[styles.pastTitle, styles.apart]}>Tus conversaciones</Txt>}
       {list.slice(0, 3).map((c) => <Row key={c.id} title={c.title} detail={[c.ref && formatRef(c.ref), relativeDay(c.updatedAt)].filter(Boolean).join(", ")} onPress={() => talk.open(c.id)} />)}
-      <Row title="Ver todas o borrar" onPress={() => router.push("/conversaciones")} />
+      {list.length > 0 && <Row title="Ver todas o borrar" onPress={() => router.push("/conversaciones")} />}
+      <Txt variant="heading" style={[styles.pastTitle, styles.apart]}>Lo que recuerdo de ti</Txt>
+      <Row title={!profile?.memoryConsent ? "Ahora no recuerdo nada" : remembered ? "Ver, corregir o borrar" : "Todavía nada"} detail={profile?.memoryConsent ? undefined : "Puedes permitirme recordar lo que me cuentas."}
+        value={remembered ? (remembered === 1 ? "1 frase" : `${remembered} frases`) : undefined} onPress={() => router.push("/recuerdos")} />
     </View>
   );
 }
@@ -79,10 +85,11 @@ function Sample() {
       <TabHead title="Preguntar" />
       <ScrollView contentContainerStyle={styles.sample}>
         <View style={styles.pad}>
-          <Txt>Con Premium preguntas lo que quieras de la Biblia y ves de qué versículos sale cada respuesta. Este es un ejemplo.</Txt>
+          <Txt>Con Premium preguntas lo que quieras de la Biblia y ves de qué versículos sale cada respuesta. También te preparo lecturas según lo que me cuentes. Este es un ejemplo.</Txt>
         </View>
         <Message item={{ key: "ejemplo", kind: "me", text: example.text }} answers={answers} writing={false} />
         <Prepared id={example.id} answers={answers} />
+        {saved && <TailoredRows />}
         {saved && <Row title="Tus conversaciones" detail="Puedes releerlas o borrarlas" onPress={() => router.push("/conversaciones")} />}
       </ScrollView>
       <View style={[styles.offer, { borderColor: theme.line }]}>
@@ -98,6 +105,7 @@ const styles = StyleSheet.create({
   again: { paddingHorizontal: 7, alignItems: "flex-start" },
   // Las filas llegan de borde a borde.
   past: { marginHorizontal: -GUTTER, paddingTop: 8 },
+  apart: { paddingTop: 26 },
   pastTitle: { paddingHorizontal: GUTTER, paddingBottom: 4 },
   sample: { gap: 20, paddingBottom: 24, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   pad: { paddingHorizontal: GUTTER },

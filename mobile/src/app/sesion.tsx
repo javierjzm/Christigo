@@ -141,7 +141,7 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
   if (card === "invite") return <CardFrame {...frame}><Invite about={step.why!} /></CardFrame>;
   if (card === "close") {
     return (
-      <CardFrame {...frame} shot={shotOf(step.art)}>
+      <CardFrame {...frame} shot={shotOf(step.art)} speech={step.question}>
         <Txt variant="title">Para llevarte</Txt>
         <Txt variant="reading">{step.question}</Txt>
         <Txt>Piénsalo hoy cuando tengas un momento. No hay que contestar.</Txt>
@@ -150,7 +150,7 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
     );
   }
   return (
-    <CardFrame {...frame} strip shot={pages[page].shot} speech={pages[page].verses.map((v) => v.text).join(" ")}>
+    <CardFrame {...frame} strip shot={pages[page].shot} speech={pages[page].verses.map((v) => v.text).join(" ")} onHeard={() => { if (pages[page + 1]) go(1); }}>
       {page === 0 && <Txt variant="title">{step.title}</Txt>}
       <Passage page={pages[page]} index={page} count={pages.length} />
     </CardFrame>
@@ -180,7 +180,7 @@ function Invite({ about }: { about: string }) {
           <Txt variant="strong" style={styles.grow}>Con Premium</Txt>
         </View>
         <Txt variant="heading">{about}</Txt>
-        <Txt>Cada día tienes la explicación de lo que has leído y puedes preguntar lo que no entiendas.</Txt>
+        <Txt>Cada día tienes la explicación de lo que has leído, puedes escucharlo todo y preguntar lo que no entiendas.</Txt>
         <Txt variant="strong">{`${PRICE.month} o ${PRICE.year}`}</Txt>
         <Button kind="soft" style={{ backgroundColor: theme.page }} onPress={() => router.push("/premium")}>Ver Premium</Button>
       </View>

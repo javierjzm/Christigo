@@ -4,6 +4,7 @@ import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/button";
 import { IconButton } from "@/components/icon-button";
+import { Listen } from "@/components/listen";
 import { Txt } from "@/components/text";
 import { BOOKS } from "@/data/books";
 import { formatRef, getChapter, neighbour, psalmTitle, type Verse } from "@/lib/bible";
@@ -58,6 +59,7 @@ export default function ChapterScreen() {
         title: `${BOOKS[book]} ${chapter}`,
         headerRight: () => <IconButton icon="book" word="Por páginas" onPress={() => router.replace({ pathname: "/historia", params: { libro: book, capitulo: String(chapter) } })} />,
       }} />
+      <View style={styles.listen}><Listen key={`${book}${chapter}`} text={verses.map((v) => v.text).join(" ")} what={`${BOOKS[book]} ${chapter}`} /></View>
       <FlatList
         key={`${book}${chapter}`} ref={list} data={verses} keyExtractor={(v) => String(v.number)} renderItem={renderItem}
         contentInsetAdjustmentBehavior="automatic"
@@ -104,6 +106,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   missing: { flex: 1, alignItems: "center", justifyContent: "center" },
   column: { width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
+  listen: { paddingHorizontal: GUTTER, paddingVertical: 8, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   head: { paddingHorizontal: GUTTER, paddingBottom: 10 },
   verse: { flexDirection: "row", minHeight: 44, paddingLeft: 12, paddingRight: GUTTER, paddingVertical: 6 },
   number: { width: 38, textAlign: "right", paddingRight: 9, lineHeight: 32, fontSize: 17 },

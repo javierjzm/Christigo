@@ -136,6 +136,9 @@ function Navigator() {
       <Stack.Protected guard={!needsQuiz && signedIn}>
         <Stack.Screen name="conversaciones" options={{ title: "Conversaciones" }} />
         <Stack.Screen name="conversacion" options={{ title: "Conversación" }} />
+        <Stack.Screen name="recuerdos" options={{ title: "Lo que recuerdo de ti" }} />
+        <Stack.Screen name="preparar" options={{ title: "Lecturas para ti" }} />
+        <Stack.Screen name="lecturas/[id]" />
         <Stack.Screen name="fin" options={{ headerShown: false, animation: "fade" }} />
         <Stack.Screen name="guardados" options={{ title: "Guardado" }} />
         <Stack.Screen name="permisos" options={{ title: "Permisos de IA" }} />

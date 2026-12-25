@@ -5,8 +5,11 @@ import { billingMode, setCancelAtPeriodEnd, startDemoSubscription } from "@/lib/
 import * as chat from "@/lib/chat";
 import { localDate } from "@/lib/dates";
 import { exportData } from "@/lib/export";
+import { MEMORY_LENGTH } from "@/content/plans";
 import * as member from "@/lib/member";
+import * as memory from "@/lib/memory";
 import { aiAvailable } from "@/lib/openrouter";
+import * as prepare from "@/lib/prepare";
 import { addExtra, extrasLimit, followTopics, getDaily, getExtras, getReadDates, type Reading } from "@/lib/readings";
 import { computeStreak } from "@/lib/streak";
 
@@ -43,6 +46,7 @@ const routes: Record<string, Handler> = {
         route: profile.route,
         aiConsent: profile.aiConsentAt !== null,
         chatConsent: profile.chatConsentAt !== null,
+        memoryConsent: profile.memoryConsentAt !== null,
       },
       premium,
       subscription: subscription && {
@@ -54,6 +58,7 @@ const routes: Record<string, Handler> = {
       ai: aiAvailable(),
       demoBilling: billingMode() === "demo",
       messagesLeft: profile && premium ? await chat.messagesLeft(profile) : 0,
+      preparationsLeft: profile && premium ? await prepare.preparationsLeft(profile) : 0,
     };
   },
   "PUT preferences": async (request) => {
@@ -117,6 +122,43 @@ const routes: Record<string, Handler> = {
     const { user } = await apiMember(request);
     await chat.setChatConsent(user.id, z.object({ consent: z.boolean() }).parse(await request.json()).consent);
   },
+
+  "GET memories": async (request) => memory.listMemories((await apiMember(request)).user.id),
+  "PUT memories/:id": async (request, id) => {
+    const { user } = await apiMember(request);
+    const { text } = z.object({ text: z.string().trim().min(3).max(MEMORY_LENGTH) }).parse(await request.json());
+    const result = await memory.editMemory(user.id, Uuid.parse(id), text);
+    if (result === "private") throw new ApiError(400, "private");
+    if (result === "not_found") throw new ApiError(404, "not_found");
+  },
+  "DELETE memories/:id": async (request, id) => memory.deleteMemory((await apiMember(request)).user.id, Uuid.parse(id)),
+  "PUT memory-consent": async (request) => {
+    const { user } = await apiMember(request);
+    const { consent } = z.object({ consent: z.boolean() }).parse(await request.json());
+    if (!(await memory.setMemoryConsent(user.id, consent))) throw new ApiError(403, "consent");
+  },
+
+  "GET prepared": async (request) => prepare.listPrepared((await apiMember(request)).user.id),
+  "POST prepared": async (request) => {
+    const { profile, premium } = await apiMember(request);
+    if (!premium) throw new ApiError(403, "premium");
+    if (!profile.chatConsentAt) throw new ApiError(403, "consent");
+    if (!aiAvailable()) throw new ApiError(503, "unavailable");
+    const { text, days } = z.object({
+      text: z.string().trim().min(10).max(1000),
+      days: z.number().int().min(prepare.MIN_DAYS).max(prepare.MAX_DAYS),
+    }).parse(await request.json());
+    const result = await prepare.prepare(profile, text, days);
+    if (result.type === "error") throw new ApiError({ limit: 409, unavailable: 503, consent: 403 }[result.code], result.code);
+    return result;
+  },
+  "PUT prepared/:id": async (request, id) => {
+    const { user } = await apiMember(request);
+    const { day } = z.object({ day: z.number().int() }).parse(await request.json());
+    if (!(await prepare.setPreparedDay(user.id, Uuid.parse(id), day))) throw new ApiError(404, "not_found");
+  },
+  "DELETE prepared/:id": async (request, id) => prepare.deletePrepared((await apiMember(request)).user.id, Uuid.parse(id)),
+
   "POST reports": async (request) => {
     const { user } = await apiMember(request);
     const { content, reason } = z.object({ content: z.string().min(1).max(8000), reason: z.string().min(1).max(200) }).parse(await request.json());

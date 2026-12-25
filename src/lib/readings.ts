@@ -8,6 +8,7 @@ import { addDays, localDate } from "./dates";
 import { findProfile } from "./member";
 import { aiAvailable } from "./openrouter";
 import { aiReflection, guideReflection } from "./reflection";
+import { track } from "./spend";
 
 type Profile = typeof profile.$inferSelect;
 export type Reading = typeof reading.$inferSelect;
@@ -23,7 +24,7 @@ async function compose(p: Profile, premium: boolean, topic: Topic, today: string
   // Si ya han salido todos, vuelve el que hace más tiempo que no aparece.
   const oldest = [...topic.passages].sort((a, b) => seen.indexOf(b.ref) - seen.indexOf(a.ref)).slice(0, 1);
   const candidates = fresh.length ? fresh : oldest;
-  const ai = premium && p.aiConsentAt && aiAvailable() ? await aiReflection(topic, candidates) : null;
+  const ai = premium && p.aiConsentAt && aiAvailable() ? await aiReflection(topic, candidates, track(p, "note")) : null;
   return ai ?? guideReflection(topic, pick(candidates), randomInt(1000));
 }
 

@@ -27,8 +27,8 @@ clave se puede usar el simulador que explica el README de la raíz.
 ## Qué es gratis y qué es de pago
 
 - **Al acabar el cuestionario** sale la pantalla de los planes ([oferta.tsx](src/app/oferta.tsx)), una sola vez. Abajo, en pequeño, «Seguir sin IA, solo para leer».
-- **Gratis:** la sesión del día con su lectura, el viaje entero, la Biblia, el versículo diario con aviso, la voz, compartir, y guardar (con cuenta).
-- **Premium:** la explicación escrita de cada día, hablar con la IA y que el cuestionario decida por dónde se empieza. Toda la IA es de pago y lo comprueba el servidor.
+- **Gratis:** la sesión del día con su lectura, el viaje entero, la Biblia, el versículo diario con aviso, compartir, y guardar (con cuenta).
+- **Premium:** escuchar cualquier texto, la explicación escrita de cada día, hablar con la IA, que recuerde lo que se le cuenta, las lecturas a medida y que el cuestionario decida por dónde se empieza. Toda la IA es de pago y lo comprueba el servidor.
 - **Invitaciones.** Sin Premium, la sesión enseña una sola invitación, con precio y con «Seguir leyendo» igual de visible. Nada de cuentas atrás, culpa ni precios escondidos.
 - **Extensión de las respuestas.** En el cuestionario, «Lo justo» y «Con calma» se ven con su plan y su precio, pero solo se pueden elegir con Premium.
 - **Al terminar Premium** se explica una vez qué se conserva ([fin.tsx](src/app/fin.tsx)). Lo leído queda guardado y las conversaciones se pueden releer, pero no seguir.
@@ -39,7 +39,7 @@ clave se puede usar el simulador que explica el README de la raíz.
 Pensado para mayores de 40 años. Reglas que cumplen todas las pantallas:
 
 - Un solo botón rojo, abajo y con un verbo. Los iconos llevan siempre su palabra.
-- Nada avanza solo ni depende de deslizar, mantener pulsado o acertar en una zona invisible.
+- Nada avanza solo, salvo las páginas mientras se escuchan, ni depende de deslizar, mantener pulsado o acertar en una zona invisible.
 - Letra de 17, 19 y 22, con tamaño Normal, Grande y Muy grande dentro de la app ([size-picker.tsx](src/components/size-picker.tsx)), que se suma al del teléfono.
 - El texto va sobre fondo liso, nunca encima del cuadro.
 
@@ -47,8 +47,8 @@ Cuatro pestañas para todo el mundo, y «Tú» arriba a la derecha:
 
 - **Hoy.** Una tarjeta y un botón: «Empezar». Abre la sesión ([sesion.tsx](src/app/sesion.tsx)): versículo, para situarte, lectura, qué significa, hablarlo y para llevarte. Las tarjetas las decide [cards.ts](src/lib/cards.ts) y se retoma donde se dejó.
 - **Viaje.** Cuánto se lleva y todas las partes, con sus etapas en Hecho, Ahora o Pendiente ([route.ts](src/lib/route.ts)). Cualquier etapa se puede empezar cuando se quiera. Sin rachas ni premios. Son 90 días: tres según el cuestionario y 87 iguales para todos, escritos en `src/content/journey.ts` (en la raíz), cada uno con su situación, su explicación y su pregunta. Las claves, como `jonas/1`, no se cambian: con ellas se guarda lo leído.
-- **Preguntar.** Escribir una pregunta y volver a las conversaciones anteriores. Cada respuesta enseña de qué versículos sale y dónde no hay acuerdo. Las preguntas propuestas llevan respuesta escrita (`src/content/talks.ts` en la raíz) y no gastan IA.
-- **Biblia.** Los libros y el buscador. Los capítulos se leen página a página, con voz opcional.
+- **Preguntar.** Escribir una pregunta, pedir lecturas a medida y volver a las conversaciones anteriores. Cada respuesta enseña de qué versículos sale y dónde no hay acuerdo. Las preguntas propuestas llevan respuesta escrita (`src/content/talks.ts` en la raíz) y no gastan IA.
+- **Biblia.** Los libros y el buscador. Los capítulos se leen página a página.
 
 **Los cuadros ponen el color.** Son pintura clásica en dominio público (`src/lib/art.ts`), con el encuadre de cada día en `src/lib/shots.ts`. La interfaz es blanca o negra, con un solo rojo (`src/theme/colors.ts`); los errores van en granate para no confundirse con el botón principal. Manual en `marca/`.
 
@@ -57,6 +57,9 @@ Cuatro pestañas para todo el mundo, y «Tú» arriba a la derecha:
 - La IA escribe solo referencias, como `[[PSA 23:1-4]]`. El texto sale de la Biblia incluida en la app.
 - La sesión se guarda en el llavero del sistema. Si caduca, se pide volver a entrar y lo leído sigue en el teléfono; solo se borra al cerrar sesión, al borrar la cuenta o al entrar con otra. Las conversaciones no se copian al teléfono.
 - Los avisos son locales y llevan el versículo del día ([daily.ts](src/lib/daily.ts)). Si no se lee, al día siguiente vuelve el mismo con su contexto y al tercero con una pregunta; después pasa a otro. No suenan si ya se ha leído y paran tras dos semanas sin abrir la app. Se puede ocultar el versículo en la pantalla bloqueada.
+- **Escuchar** es el mismo botón en todas las pantallas ([listen.tsx](src/components/listen.tsx)), con candado sin Premium. Usa la mejor voz en español que tenga el teléfono ([voices.ts](src/lib/voices.ts)); está previsto cambiarla por grabaciones que se descarguen del servidor.
+- **Lo que la IA recuerda** ([recuerdos.tsx](src/app/recuerdos.tsx)) está apagado al principio, se avisa cada vez que anota algo y se corrige o borra frase a frase.
+- **Las lecturas a medida** ([preparar.tsx](src/app/preparar.tsx)) no cuentan en los 90 días. Si alguien habla de peligro, salen los teléfonos de ayuda en lugar de lecturas.
 - Leer funciona sin cuenta. Hace falta para guardar y para contratar Premium.
 - Las respuestas del cuestionario solo se guardan en la cuenta con permiso explícito; también se pueden usar solo hoy, y entonces se borran al abrir la app otro día.
 - La compra es simulada y solo aparece en desarrollo.

@@ -82,4 +82,11 @@ export const PLANS: Plan[] = [
 /** Preguntas que contesta la IA cada día. Toda la IA es de Premium. */
 export const MESSAGES_PER_DAY = 50;
 
+/** Veces al día que se pueden pedir lecturas a medida. */
+export const PREPARED_PER_DAY = 1;
+
+/** Frases que la IA puede recordar, y letras de cada una. */
+export const MEMORY_LIMIT = 8;
+export const MEMORY_LENGTH = 140;
+
 export const planById = (id: string) => PLANS.find((p) => p.id === id);

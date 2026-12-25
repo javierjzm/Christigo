@@ -6,8 +6,8 @@ import { Txt } from "./text";
 type Props = Omit<PressableProps, "style" | "children"> & {
   children: string;
   icon?: IconName;
-  /** "main" para la acción principal; "soft" para las demás; "white" sobre un cuadro. */
-  kind?: "main" | "soft" | "white" | "text" | "danger";
+  /** "main" para la acción principal; "strong" para escuchar; "soft" para las demás; "white" sobre un cuadro. */
+  kind?: "main" | "strong" | "soft" | "white" | "text" | "danger";
   small?: boolean;
   busy?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -17,6 +17,7 @@ export function Button({ children, icon, kind = "main", small, busy = false, dis
   const theme = useTheme();
   const look = {
     main: { background: theme.red, text: theme.onRed },
+    strong: { background: theme.ink, text: theme.page },
     soft: { background: theme.panel, text: theme.ink },
     white: { background: OVER.label, text: OVER.onLabel },
     text: { background: "transparent", text: theme.ink },

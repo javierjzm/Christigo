@@ -24,6 +24,7 @@ Para empezar de cero, para la app y borra esa carpeta.
 - Racha con dos pausas automáticas por semana, y logros
 - Cinco planes de siete días
 - Biblia Reina-Valera 1909 completa, con la ortografía actualizada (`scripts/ortografia.mjs`)
+- Con Premium y permiso aparte: la IA recuerda hasta ocho frases y prepara lecturas a medida
 - Suscripción mensual o anual que se cancela con un clic
 - Recordatorio diario mediante avisos del navegador
 - Descarga de datos y borrado de cuenta
@@ -76,6 +77,9 @@ Con Chrome: `PW_CHANNEL=chrome npm run test:e2e`.
 
 - **El texto bíblico nunca lo escribe la IA.** La IA solo da referencias, como `[[PSA 23:1-4]]`, y el texto sale de `data/rv1909.json`.
 - **Toda la IA es de Premium.** Lo comprueba el servidor. El modelo está en `src/lib/ai-plans.ts` y las preguntas al día, en `src/content/plans.ts`. Solo se usan proveedores sin retención de datos.
+- **La IA elige, el servidor comprueba.** En las lecturas a medida (`src/lib/prepare.ts`) se descartan los pasajes que no existen, los largos y una lista de capítulos duros. Lo que la persona cuenta no se guarda.
+- **Lo delicado no se recuerda.** `src/lib/safety.ts` descarta crisis, violencia, salud, vida sexual y nombres propios, además de lo que ya se le pide al modelo.
+- **El gasto de IA se anota por día** en `ai_spend`: peticiones, tokens y coste, sin texto.
 - **Los temas pueden revelar creencias religiosas**, un dato de categoría especial en el RGPD (art. 9). La selección solo se guarda con permiso explícito.
 - **La racha no castiga.** Las pausas son gratuitas, no se venden, y el total de lecturas nunca baja.
 - **Sin patrones oscuros.** No hay urgencia falsa, testimonios inventados ni pasos para retener a quien cancela.

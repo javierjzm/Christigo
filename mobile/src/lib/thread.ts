@@ -1,4 +1,4 @@
-import { getPassage } from "./bible";
+import { getPassage, passageText, spokenRef } from "./bible";
 
 export type Link = { ref: string; note: string };
 export type Block = { type: "text"; text: string } | { type: "thread"; links: Link[] } | { type: "dispute"; text: string };
@@ -41,3 +41,9 @@ export function parseThread(content: string, writing = false): Block[] {
   });
   return blocks;
 }
+
+export const spokenLinks = (links: Link[]) => links.map((l) => `${spokenRef(l.ref)}. ${passageText(l.ref)} ${l.note}`).join("\n");
+
+/** Una respuesta de la IA, como se lee en voz alta: con sus versículos enteros. */
+export const spokenAnswer = (content: string) => parseThread(content)
+  .map((b) => (b.type === "thread" ? spokenLinks(b.links) : b.type === "dispute" ? `Dónde no hay acuerdo. ${b.text}` : b.text)).join("\n");

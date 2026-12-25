@@ -15,13 +15,15 @@ export const queryClient = new QueryClient({
   },
 });
 
+const INTIMATE = ["conversations", "memories", "prepared"];
+
 export const persistOptions = {
   persister: createAsyncStoragePersister({ storage: AsyncStorage, key: "verso.cache" }),
   maxAge: 7 * 24 * 60 * 60 * 1000,
-  buster: "4",
+  buster: "5",
   dehydrateOptions: {
-    // Las conversaciones son lo más íntimo y no se copian al teléfono.
-    shouldDehydrateQuery: (query: Query) => query.state.status === "success" && query.queryKey[0] !== "conversations",
+    // Las conversaciones y lo que sale de ellas son lo más íntimo: no se copian al teléfono.
+    shouldDehydrateQuery: (query: Query) => query.state.status === "success" && !INTIMATE.includes(String(query.queryKey[0])),
   },
 };
 

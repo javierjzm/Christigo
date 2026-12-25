@@ -1,8 +1,10 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { Icon } from "@/components/icon";
+import { Listen } from "@/components/listen";
 import { Block, StackScreen } from "@/components/screen";
 import { SizePicker } from "@/components/size-picker";
 import { Txt } from "@/components/text";
+import { passageText } from "@/lib/bible";
 import { RATES, setReadingPrefs, useReadingPrefs } from "@/lib/reading-prefs";
 import { GUTTER, useTheme } from "@/theme";
 
@@ -17,7 +19,7 @@ export default function ReadingScreen() {
       </Block>
       <Block gap={4}>
         <Txt variant="heading">Velocidad de la voz</Txt>
-        <Txt variant="small">La que oyes al tocar «Escuchar».</Txt>
+        <Txt variant="small">La que oyes al tocar «Escuchar», que forma parte de Premium.</Txt>
       </Block>
       <View accessibilityRole="radiogroup">
         {RATES.map((r) => (
@@ -28,6 +30,10 @@ export default function ReadingScreen() {
           </Pressable>
         ))}
       </View>
+      <Block>
+        <Listen text={passageText("PSA 23:1-2")} what="una muestra" />
+        {Platform.OS === "ios" && <Txt variant="small">Uso la mejor voz en español que tenga tu iPhone. Para una más natural, abre Ajustes, Accesibilidad, busca «Voces» y descarga una de España.</Txt>}
+      </Block>
       <Block><Txt variant="small">El contraste y el modo oscuro siguen los ajustes de tu teléfono. Si allí también has ampliado la letra, se suman.</Txt></Block>
     </StackScreen>
   );

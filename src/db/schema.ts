@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
-  boolean, index, integer, jsonb, pgTable, primaryKey, serial, text, timestamp, uniqueIndex, uuid,
+  boolean, doublePrecision, index, integer, jsonb, pgTable, primaryKey, serial, text, timestamp, uniqueIndex, uuid,
 } from "drizzle-orm/pg-core";
 import type { Answers } from "@/content/quiz";
 
@@ -68,6 +68,7 @@ export const profile = pgTable("profile", {
   topicsConsentAt: timestamp("topics_consent_at", { withTimezone: true }),
   aiConsentAt: timestamp("ai_consent_at", { withTimezone: true }),
   chatConsentAt: timestamp("chat_consent_at", { withTimezone: true }),
+  memoryConsentAt: timestamp("memory_consent_at", { withTimezone: true }),
   timeZone: text("time_zone").notNull().default("Europe/Madrid"),
   reminderHour: integer("reminder_hour"),
   lastReminderDate: text("last_reminder_date"),
@@ -151,7 +152,45 @@ export const chatUsage = pgTable("chat_usage", {
   userId: owner(),
   date: text("date").notNull(),
   messages: integer("messages").notNull().default(0),
+  /** Veces que se han preparado lecturas a medida. */
+  prepared: integer("prepared").notNull().default(0),
 }, (t) => [primaryKey({ columns: [t.userId, t.date] })]);
+
+/** Frases cortas que la IA recuerda entre conversaciones. Solo existen si memoryConsentAt tiene fecha. */
+export const memory = pgTable("memory", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: owner(),
+  text: text("text").notNull(),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [index("memory_user_idx").on(t.userId, t.createdAt)]);
+
+export type PreparedDay = { ref: string; title: string; reason: string };
+
+/** Lecturas a medida. Lo que la persona contó para pedirlas no se guarda. */
+export const prepared = pgTable("prepared", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: owner(),
+  title: text("title").notNull(),
+  days: jsonb("days").$type<PreparedDay[]>().notNull(),
+  /** Días leídos, contando desde 1. */
+  done: jsonb("done").$type<number[]>().notNull().default([]),
+  createdAt: createdAt(),
+}, (t) => [index("prepared_user_idx").on(t.userId, t.createdAt)]);
+
+export type SpendKind = "chat" | "memory" | "prepare" | "note";
+
+/** Gasto de IA por día, sin ningún texto: para comprobar que la suscripción lo cubre. */
+export const aiSpend = pgTable("ai_spend", {
+  userId: owner(),
+  date: text("date").notNull(),
+  kind: text("kind").$type<SpendKind>().notNull(),
+  requests: integer("requests").notNull().default(0),
+  inputTokens: integer("input_tokens").notNull().default(0),
+  outputTokens: integer("output_tokens").notNull().default(0),
+  /** Créditos de OpenRouter, que equivalen a dólares. */
+  cost: doublePrecision("cost").notNull().default(0),
+}, (t) => [primaryKey({ columns: [t.userId, t.date, t.kind] })]);
 
 export const aiReport = pgTable("ai_report", {
   id: uuid("id").primaryKey().defaultRandom(),

@@ -13,7 +13,7 @@ export const SERVER = serverUrl();
 
 export type ErrorCode =
   | "offline" | "unauthorized" | "no_profile" | "consent" | "limit" | "premium" | "invalid"
-  | "not_found" | "unavailable" | "expired" | "server" | "too_many";
+  | "not_found" | "unavailable" | "expired" | "server" | "too_many" | "private";
 
 export class ServerError extends Error {
   constructor(public code: ErrorCode | (string & {})) { super(code); }
@@ -61,7 +61,8 @@ const messages: Record<string, string> = {
   offline: "No hay conexión con Christigo. Comprueba tu red y vuelve a intentarlo.",
   limit: "Has llegado al límite de hoy.",
   premium: "Este plan forma parte de Premium.",
-  consent: "Hace falta tu permiso para guardar tus respuestas.",
+  consent: "Hace falta tu permiso para eso. Está en Tú, Permisos de IA.",
+  private: "Eso no lo guardo: ni salud, ni violencia, ni vida sexual, ni nombres propios. Escríbelo de otra forma.",
   not_found: "Ya no existe.",
   unavailable: "Este servicio no está disponible ahora.",
   INVALID_EMAIL_OR_PASSWORD: "El correo o la contraseña no coinciden.",

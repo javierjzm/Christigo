@@ -17,7 +17,10 @@ export default function Privacy() {
         <h2>Inteligencia artificial</h2>
         <p>Es opcional y necesita tu permiso. Las peticiones pasan por OpenRouter, que las entrega a un proveedor con dos condiciones: no conservarlas y no usarlas para entrenar modelos.</p>
         <p>Si activas las notas con IA, enviamos el tema de la lectura y varios pasajes posibles. Si usas las conversaciones, enviamos lo que escribes, los mensajes anteriores de esa conversación, el pasaje sobre el que preguntas y, para adaptar la respuesta, tus temas y tus respuestas del principio, incluida tu relación con la fe si la has contado. Nunca añadimos tu nombre, tu correo ni tu historial de lecturas.</p>
-        <p>Las conversaciones se guardan en tu cuenta para que puedas volver a ellas. Puedes borrarlas una a una, o todas a la vez si retiras el permiso. Si nos avisas de una respuesta inadecuada, guardamos ese texto para revisarlo.</p>
+        <p>Las conversaciones se guardan en tu cuenta para que puedas volver a ellas. Puedes borrarlas una a una, o todas a la vez si retiras el permiso, que borra también los recuerdos y las lecturas a medida. Si nos avisas de una respuesta inadecuada, guardamos ese texto para revisarlo.</p>
+        <p>Con otro permiso, apagado al principio, Christigo recuerda hasta ocho frases cortas de lo que cuentas en las conversaciones, como que lees por la noche. Para eso enviamos cada mensaje a la misma IA, y las frases acompañan a tus siguientes preguntas. Las ves, las corriges y las borras una a una. Un filtro descarta lo que trate de crisis, violencia, salud, vida sexual o nombres propios. Puede fallar: si ves algo que no quieres, bórralo. Al retirar el permiso se borra todo.</p>
+        <p>Si pides lecturas a medida, enviamos solo lo que escribes en ese momento. Guardamos las lecturas y su título, no lo que contaste.</p>
+        <p>Anotamos cuánto usas la IA cada día y lo que cuesta, sin ningún texto.</p>
         <h2>Pagos y avisos</h2>
         <p>Stripe gestiona los pagos y Christigo no ve tu tarjeta. Los recordatorios pasan por el servicio de avisos de tu navegador.</p>
         <h2>Lo que puedes hacer</h2>

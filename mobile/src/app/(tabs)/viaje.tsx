@@ -4,6 +4,7 @@ import { Bar } from "@/components/bar";
 import { Icon } from "@/components/icon";
 import { Medal } from "@/components/picture";
 import { TabScreen } from "@/components/screen";
+import { TailoredRows } from "@/components/tailored-rows";
 import { Txt } from "@/components/text";
 import { placeOf, type Part, type Stage } from "@/lib/route";
 import { useRoute } from "@/lib/use-route";
@@ -26,6 +27,7 @@ export default function JourneyScreen() {
         <Bar value={count / total} />
         <Txt>Toca una etapa para ver sus lecturas o empezar por ella.</Txt>
       </View>
+      <TailoredRows space />
       {parts.map((part, i) => <PartBlock key={part.id} part={part} number={i} done={done} current={now?.stage.id} />)}
     </TabScreen>
   );

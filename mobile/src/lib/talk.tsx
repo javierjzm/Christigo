@@ -15,6 +15,8 @@ export type Item = { key: string } & (
   | { kind: "prepared"; id: string }
   /** Pregunta de un paso, con respuesta escrita: su clave y cuál de ellas. */
   | { kind: "step"; step: string; n: number }
+  /** Lo que ha anotado para otros días tras una respuesta. */
+  | { kind: "noted"; text: string }
 );
 /** Por qué la última pregunta sigue sin respuesta. */
 export type Blocked = { text: string; quote?: string; reason: "premium" | "consent" | "off" | "limit" | "error"; error?: unknown };
@@ -107,12 +109,29 @@ export function TalkProvider({ children }: { children: ReactNode }) {
     let answer = "";
     let finished = false;
     let started = conversation.current;
+    const refresh = () => {
+      void queries.invalidateQueries({ queryKey: ["me"] });
+      void queries.invalidateQueries({ queryKey: ["conversations"] });
+    };
+    /** Con la respuesta entera ya se puede seguir preguntando, aunque el servidor aún decida si recuerda algo. */
+    const settle = () => {
+      if (finished) conversation.current = started;
+      if (running.current !== controller) return;
+      running.current = null;
+      setStatus("idle");
+      refresh();
+    };
     try {
       for await (const event of chatStream({ text, conversationId: conversation.current, ref: about, answers }, controller.signal)) {
         if (!alive()) return;
         if (event.type === "error") throw new ServerError(event.code);
         if (event.type === "start") started = event.conversationId;
-        else if (event.type === "done") finished = true;
+        else if (event.type === "done") { finished = true; settle(); }
+        else if (event.type === "memory") {
+          const noted: Item = { key: newKey(), kind: "noted", text: event.text };
+          setItems((list) => list.flatMap((i) => (i.key === key ? [i, noted] : i)));
+          void queries.invalidateQueries({ queryKey: ["memories"] });
+        }
         else {
           if (!answer) setStatus("writing");
           answer += event.text;
@@ -124,7 +143,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
       }
       if (!finished) throw new ServerError("unavailable");
     } catch (error) {
-      if (!alive()) return;
+      if (!alive() || finished) return;
       if (answer && !(error instanceof ServerError)) {
         // Detenida o sin red a mitad: el servidor guarda la parte recibida. Se le da un momento.
         await new Promise((done) => setTimeout(done, 500));
@@ -137,11 +156,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
         setBlocked({ text, quote: about, reason: code ?? "error", error: controller.signal.aborted ? undefined : error });
       }
     }
-    if (finished) conversation.current = started;
-    running.current = null;
-    setStatus("idle");
-    void queries.invalidateQueries({ queryKey: ["me"] });
-    void queries.invalidateQueries({ queryKey: ["conversations"] });
+    settle();
   }, [answers, me, queries]);
 
   /** Una pregunta sin responder se retira al hacer otra. */
@@ -163,7 +178,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
     const text = raw.trim();
     if (!text || busy) return;
     // Lo escrito por Christigo no pasa por la IA: mientras no haya contestado ella, se le dice de qué pasaje se habla.
-    const last = items.at(-1);
+    const last = items.findLast((i) => i.kind !== "noted");
     const shown = about ?? quote ?? undefined;
     const context = shown ?? (last?.kind === "prepared" ? questionById(last.id)?.links[0].ref : last?.kind !== "answer" && topic ? stepByKey(topic)?.ref : undefined);
     setQuote(null);

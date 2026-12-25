@@ -2,7 +2,7 @@ import type { AddressInfo } from "node:net";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { connect, getDb } from "@/db";
-import { chatUsage, conversation, message, profile, session, subscription, user } from "@/db/schema";
+import { aiSpend, chatUsage, conversation, memory, message, prepared, profile, session, subscription, user } from "@/db/schema";
 import { ANSWER, fakeOpenRouter } from "../scripts/fake-openrouter.mjs";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ set() {} }) }));
@@ -266,4 +266,185 @@ test("la nota con IA solo se pide con permiso", async () => {
   await api("POST", "today/extra", { topic: "calma" });
   expect((await api("GET", "today")).body.extras[0]).toMatchObject({ source: "ai", question: "¿Qué te llama la atención?" });
   expect((await getDb().select().from(user).where(eq(user.email, "ana@example.com")))).toHaveLength(1);
+});
+
+/** Conversar con memoria: los dos permisos. */
+async function allowMemory() {
+  await allowAi();
+  await api("PUT", "memory-consent", { consent: true });
+}
+const memories = async () => (await api("GET", "memories")).body as unknown as { id: string; text: string }[];
+
+test("la memoria no se crea sin permiso, y pedirlo exige poder conversar", async () => {
+  expect(await api("PUT", "memory-consent", { consent: true })).toEqual({ status: 403, body: { error: "consent" } });
+  await allowAi();
+  expect((await api("GET", "me")).body.profile.memoryConsent).toBe(false);
+  await say({ text: "RECUERDA(Lees por la noche, cuando los niños duermen.)" });
+  expect(sent).toHaveLength(1);
+  expect(await memories()).toEqual([]);
+});
+
+test("lo recordado se avisa, acompaña a la siguiente pregunta, se corrige y se borra", async () => {
+  await allowMemory();
+  const first = await say({ text: "RECUERDA(Lees por la noche, cuando los niños duermen.)" });
+  expect(first.events.slice(-2)).toMatchObject([{ type: "done" }, { type: "memory", text: "Lees por la noche, cuando los niños duermen." }]);
+  expect(sent).toHaveLength(2);
+  expect(sent[0].messages[0].content).not.toContain("cuando los niños duermen");
+  // A la petición de memoria no va la respuesta de la IA, solo lo que ha escrito la persona.
+  expect(sent[1].messages).toHaveLength(2);
+  await say({ text: "Hola" });
+  expect(sent[2].messages[0].content).toContain("- Lees por la noche, cuando los niños duermen.");
+  // Un saludo no cuenta nada: no se paga otra petición.
+  expect(sent).toHaveLength(3);
+
+  const [{ id }] = await memories();
+  expect(await api("PUT", `memories/${id}`, { text: "Lees por la mañana." })).toMatchObject({ status: 200 });
+  expect(await api("PUT", `memories/${id}`, { text: "Tu hija Marta te acompaña." })).toEqual({ status: 400, body: { error: "private" } });
+  expect(await memories()).toEqual([{ id, text: "Lees por la mañana." }]);
+  await say({ text: "SUSTITUYE(1) RECUERDA(Ahora lees al mediodía.)" });
+  expect(await memories()).toEqual([{ id, text: "Ahora lees al mediodía." }]);
+  await api("DELETE", `memories/${id}`);
+  expect(await memories()).toEqual([]);
+});
+
+test("nunca se recuerda lo delicado, y de un mensaje de alguien en peligro no se anota nada", async () => {
+  await allowMemory();
+  for (const phrase of ["Tienes depresión desde hace un año.", "Tu marido Juan trabaja lejos.", "Te gusta otra persona de tu mismo sexo.", "Viviste violencia en casa.", "Vas a la parroquia de Sabadell."]) {
+    await say({ text: `RECUERDA(${phrase})` });
+  }
+  expect(await memories()).toEqual([]);
+  sent.length = 0;
+  await say({ text: "A veces pienso en quitarme la vida. RECUERDA(Buscas calma.)" });
+  expect(sent).toHaveLength(1);
+  expect(await memories()).toEqual([]);
+});
+
+test("se recuerdan ocho frases como mucho, también a la vez", async () => {
+  await allowMemory();
+  await Promise.all(Array.from({ length: 10 }, (_, i) => say({ text: `RECUERDA(Lees el capítulo ${i} cada semana.)` })));
+  expect(await memories()).toHaveLength(8);
+});
+
+test("retirar el permiso de memoria la borra; retirar el de conversar borra todo lo que salió de ahí", async () => {
+  await allowMemory();
+  await say({ text: "RECUERDA(Lees por la noche, cuando todos duermen.)" });
+  await api("PUT", "memory-consent", { consent: false });
+  expect(await getDb().select().from(memory)).toEqual([]);
+  expect((await api("GET", "conversations")).body).toHaveLength(1);
+
+  await api("PUT", "memory-consent", { consent: true });
+  await say({ text: "RECUERDA(Lees por la noche, cuando todos duermen.)" });
+  await api("POST", "prepared", { text: "Empiezo de cero en otra ciudad", days: 3 });
+  expect(await getDb().select().from(prepared)).toHaveLength(1);
+  await api("PUT", "chat-consent", { consent: false });
+  for (const table of [memory, prepared, conversation]) expect(await getDb().select().from(table)).toEqual([]);
+  expect((await api("GET", "me")).body.profile).toMatchObject({ chatConsent: false, memoryConsent: false });
+});
+
+test("retirar el permiso de memoria mientras se decide no deja nada anotado", async () => {
+  await allowMemory();
+  const { chat } = await import("@/lib/chat");
+  const [p] = await getDb().select().from(profile);
+  const events: Json[] = [];
+  for await (const event of chat(p, { text: "RECUERDA(Lees por la noche, cuando todos duermen.)" }, new AbortController().signal)) {
+    events.push(event);
+    if (event.type === "done") await api("PUT", "memory-consent", { consent: false });
+  }
+  expect(events.at(-1)!.type).toBe("done");
+  expect(await getDb().select().from(memory)).toEqual([]);
+});
+
+test("las lecturas a medida solo llevan pasajes que existen, cortos y sin repetir capítulo", async () => {
+  await allowAi();
+  const { status, body } = await api("POST", "prepared", { text: "Empiezo de cero en otra ciudad", days: 5 });
+  expect(status).toBe(200);
+  expect(body.set.days.map((d: Json) => d.ref)).toEqual(["RUT 1:14-18", "PSA 23:1-6", "1KI 19:4-8", "LUK 24:13-32", "ECC 3:1-8"]);
+  // Una frase con comillas podría citar de memoria: se quita.
+  expect(body.set.days[1].reason).toBe("");
+  // Lo que ha contado no queda en ninguna parte.
+  const { exportData } = await import("@/lib/export");
+  const [ana] = await getDb().select().from(user);
+  expect(JSON.stringify(await exportData(ana))).not.toContain("otra ciudad");
+  expect(JSON.stringify(sent[0])).not.toContain("ana@example.com");
+
+  const id = body.set.id as string;
+  await api("PUT", `prepared/${id}`, { day: 2 });
+  await api("PUT", `prepared/${id}`, { day: 2 });
+  expect((await api("PUT", `prepared/${id}`, { day: 6 })).status).toBe(404);
+  expect((await api("GET", "prepared")).body).toMatchObject([{ id, title: "Volver a empezar", done: [2] }]);
+  // Van aparte: el viaje no cambia.
+  expect(Object.values((await api("GET", "plans")).body).flat()).toEqual([]);
+});
+
+test("una preparación al día, aunque se pidan a la vez o se borre la anterior", async () => {
+  await allowAi();
+  const ask = () => api("POST", "prepared", { text: "Empiezo de cero en otra ciudad", days: 3 });
+  const results = await Promise.all([ask(), ask(), ask()]);
+  expect(results.map((r) => r.status).sort()).toEqual([200, 409, 409]);
+  await api("DELETE", `prepared/${results.find((r) => r.status === 200)!.body.set.id}`);
+  expect((await ask()).status).toBe(409);
+  expect((await api("GET", "me")).body).toMatchObject({ preparationsLeft: 0, messagesLeft: 50 });
+});
+
+test("si alguien habla de peligro se enseña ayuda, no lecturas, y no gasta la del día", async () => {
+  await allowAi();
+  expect((await api("POST", "prepared", { text: "No quiero vivir más, no puedo con esto", days: 3 })).body).toEqual({ type: "help" });
+  expect(sent).toHaveLength(0);
+  expect((await api("POST", "prepared", { text: "PELIGRO que solo nota la IA", days: 3 })).body).toEqual({ type: "help" });
+  expect(await getDb().select().from(prepared)).toEqual([]);
+  expect((await api("GET", "me")).body.preparationsLeft).toBe(1);
+});
+
+test("si todas las lecturas son inventadas no se guarda nada, y no se puede insistir sin fin", async () => {
+  await allowAi();
+  const ask = () => api("POST", "prepared", { text: "INVENTA algo que no existe", days: 3 });
+  for (let i = 0; i < 6; i++) expect(await ask()).toEqual({ status: 503, body: { error: "unavailable" } });
+  expect((await ask()).status).toBe(409);
+  expect(sent).toHaveLength(6);
+  expect(await getDb().select().from(prepared)).toEqual([]);
+});
+
+test("sin Premium o sin permiso no se preparan lecturas ni se recuerda; lo ya hecho sigue siendo suyo", async () => {
+  const input = { text: "Empiezo de cero en otra ciudad", days: 3 };
+  await api("PUT", "chat-consent", { consent: true });
+  expect(await api("POST", "prepared", input)).toEqual({ status: 403, body: { error: "premium" } });
+  await api("PUT", "chat-consent", { consent: false });
+  await api("POST", "subscription/demo", { interval: "month" });
+  expect(await api("POST", "prepared", input)).toEqual({ status: 403, body: { error: "consent" } });
+  expect(sent).toHaveLength(0);
+  await api("PUT", "chat-consent", { consent: true });
+  const { id } = (await api("POST", "prepared", input)).body.set;
+  await getDb().update(subscription).set({ cancelAtPeriodEnd: true, currentPeriodEnd: new Date(Date.now() - 1000) });
+  expect((await api("PUT", `prepared/${id}`, { day: 1 })).status).toBe(200);
+  expect((await api("GET", "prepared")).body).toHaveLength(1);
+});
+
+test("nadie ve ni toca recuerdos o lecturas de otra persona", async () => {
+  await allowMemory();
+  await say({ text: "RECUERDA(Lees por la noche, cuando todos duermen.)" });
+  const [{ id }] = await memories();
+  const set = (await api("POST", "prepared", { text: "Empiezo de cero en otra ciudad", days: 3 })).body.set;
+  const other = await signUp("eva@example.com");
+  await api("PUT", "preferences", { topics: [], topicsConsent: false, aiConsent: false }, other);
+  expect((await api("GET", "memories", undefined, other)).body).toEqual([]);
+  expect((await api("GET", "prepared", undefined, other)).body).toEqual([]);
+  expect((await api("PUT", `memories/${id}`, { text: "Lees por la tarde." }, other)).status).toBe(404);
+  expect((await api("PUT", `prepared/${set.id}`, { day: 1 }, other)).status).toBe(404);
+  await api("DELETE", `memories/${id}`, undefined, other);
+  await api("DELETE", `prepared/${set.id}`, undefined, other);
+  expect(await memories()).toEqual([{ id, text: "Lees por la noche, cuando todos duermen." }]);
+  expect(await getDb().select().from(prepared)).toMatchObject([{ id: set.id, done: [] }]);
+});
+
+test("el gasto de cada día se suma por tipo y sin texto", async () => {
+  await allowMemory();
+  await say({ text: "RECUERDA(Lees por la noche, cuando todos duermen.)" });
+  await say({ text: "Hola" });
+  await api("POST", "prepared", { text: "Empiezo de cero en otra ciudad", days: 3 });
+  const rows = await getDb().select().from(aiSpend);
+  expect(Object.fromEntries(rows.map((r) => [r.kind, [r.requests, r.inputTokens, r.outputTokens]]))).toEqual({
+    chat: [2, 2000, 200], memory: [1, 1000, 100], prepare: [1, 1000, 100],
+  });
+  expect(rows.find((r) => r.kind === "chat")!.cost).toBeCloseTo(0.0004);
+  expect(Object.keys(rows[0]).sort()).toEqual(["cost", "date", "inputTokens", "kind", "outputTokens", "requests", "userId"]);
 });

@@ -24,6 +24,12 @@ export function getPassage(ref: string): Verse[] {
   return verses.length === r.to - r.from + 1 ? verses : [];
 }
 
+/** La referencia como se dice en voz alta: "Salmos 23, versículos 1 a 4". */
+export function spokenRef(ref: string) {
+  const r = parseRef(ref);
+  return r ? `${BOOKS[r.book]} ${r.chapter}, ${r.to > r.from ? `versículos ${r.from} a ${r.to}` : `versículo ${r.from}`}` : ref;
+}
+
 export const passageText = (ref: string) => getPassage(ref).map((v) => v.text).join(" ");
 
 export function formatRef(ref: string) {

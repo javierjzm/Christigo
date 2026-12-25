@@ -1,14 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { aiReport, chatUsage, conversation, message, profile } from "@/db/schema";
+import { aiReport, chatUsage, conversation, memory, message, prepared, profile } from "@/db/schema";
 import { BOOKS } from "@/content/books";
 import { MESSAGES_PER_DAY } from "@/content/plans";
 import type { Answers } from "@/content/quiz";
 import { aiModel } from "./ai-plans";
 import { formatRef, getPassage } from "./bible";
 import { localDate } from "./dates";
+import { recalled, remember } from "./memory";
 import { streamText } from "./openrouter";
+import { track } from "./spend";
 import { voice } from "./voice";
 
 type Profile = typeof profile.$inferSelect;
@@ -71,11 +73,15 @@ export async function deleteConversation(userId: string, id: string) {
   await getDb().delete(conversation).where(and(eq(conversation.id, id), eq(conversation.userId, userId)));
 }
 
-/** Retirar el permiso borra también lo hablado. */
+/** Retirar el permiso borra lo hablado y lo que salió de ello: recuerdos y lecturas a medida. */
 export async function setChatConsent(userId: string, consent: boolean) {
   await getDb().transaction(async (tx) => {
-    await tx.update(profile).set({ chatConsentAt: consent ? new Date() : null }).where(eq(profile.userId, userId));
-    if (!consent) await tx.delete(conversation).where(eq(conversation.userId, userId));
+    await tx.update(profile).set(consent ? { chatConsentAt: new Date() } : { chatConsentAt: null, memoryConsentAt: null })
+      .where(eq(profile.userId, userId));
+    if (consent) return;
+    await tx.delete(conversation).where(eq(conversation.userId, userId));
+    await tx.delete(memory).where(eq(memory.userId, userId));
+    await tx.delete(prepared).where(eq(prepared.userId, userId));
   });
 }
 
@@ -109,6 +115,8 @@ export type ChatEvent =
   | { type: "start"; conversationId: string }
   | { type: "delta"; text: string }
   | { type: "done"; conversationId: string; messageId: string; left: number }
+  /** Después de "done", si ha anotado algo para otros días. */
+  | { type: "memory"; text: string }
   | { type: "error"; code: "limit" | "not_found" | "unavailable" | "consent" };
 
 const title = (text: string) => {
@@ -133,13 +141,15 @@ export async function* chat(
   yield { type: "start", conversationId: id };
   let answer = "";
   try {
+    const memories = await recalled(p);
     const stream = streamText({
       ...aiModel(),
       // Incluye lo que el modelo razona antes de escribir: con menos, la respuesta podría llegar vacía.
       maxTokens: 4000,
+      onUsage: track(p, "chat"),
       signal: AbortSignal.any([signal, AbortSignal.timeout(60_000)]),
       messages: [
-        { role: "system", content: SYSTEM + voice(input.answers ?? p.answers, p.topics) },
+        { role: "system", content: SYSTEM + voice(input.answers ?? p.answers, p.topics) + memories },
         ...(existing?.messages ?? []).slice(-HISTORY).map((m) => ({ role: m.role, content: withPassage(m.content, m.ref) })),
         { role: "user", content: withPassage(input.text, ref) },
       ],
@@ -177,4 +187,6 @@ export async function* chat(
   });
   if (typeof saved === "string") return yield { type: "error", code: saved };
   yield { type: "done", ...saved, left };
+  const noted = signal.aborted ? null : await remember(p, input.text);
+  if (noted) yield { type: "memory", text: noted };
 }

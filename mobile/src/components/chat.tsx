@@ -8,6 +8,7 @@ import { Button } from "./button";
 import { ChatConsent } from "./chat-consent";
 import { Icon } from "./icon";
 import { IconButton } from "./icon-button";
+import { Listen } from "./listen";
 import { Medal } from "./picture";
 import { Failure, Loading } from "./state";
 import { Txt } from "./text";
@@ -116,7 +117,7 @@ export function Chat({ head, intro, starts, startsTitle, inStep = false, below: 
   const busy = status !== "idle";
   const turns = groupTurns(items);
   const started = items.length > 0;
-  const last = items.at(-1);
+  const last = items.findLast((i) => i.kind !== "noted");
 
   // La respuesta llega poco a poco: con lector de pantalla se avisa una vez, cuando ya está entera.
   const was = useRef(status);
@@ -229,8 +230,18 @@ export function Message({ item, answers, writing }: { item: Item; answers: Answe
   if (item.kind === "step") {
     return (
       <Animated.View entering={FadeInDown.duration(260)} style={styles.answer}>
+        <Listen text={TALKS[item.step]?.[item.n]?.a ?? ""} what="la respuesta" style={styles.listen} />
         <Txt variant="reading">{TALKS[item.step]?.[item.n]?.a}</Txt>
         <Txt variant="small">Respuesta escrita por Christigo, sin IA.</Txt>
+      </Animated.View>
+    );
+  }
+  if (item.kind === "noted") {
+    return (
+      <Animated.View entering={FadeInDown.duration(260)} style={[styles.noted, { borderColor: theme.line }]} accessibilityLiveRegion="polite">
+        <Txt variant="strong">Lo recordaré otros días</Txt>
+        <Txt>{item.text}</Txt>
+        <Button kind="text" style={styles.see} onPress={() => router.push("/recuerdos")}>Ver o cambiar lo que recuerdo</Button>
       </Animated.View>
     );
   }
@@ -298,6 +309,9 @@ const styles = StyleSheet.create({
   left: { paddingBottom: 8 },
   under: { paddingHorizontal: GUTTER, paddingBottom: 10 },
   answer: { gap: 12, paddingHorizontal: GUTTER },
+  listen: { alignSelf: "flex-start" },
+  noted: { marginHorizontal: GUTTER, borderTopWidth: 1.5, paddingTop: 12, gap: 2 },
+  see: { alignSelf: "flex-start", paddingHorizontal: 0 },
   gateBox: { paddingHorizontal: GUTTER },
   gate: { marginHorizontal: GUTTER, borderRadius: 22, padding: 18, gap: 12 },
 });
