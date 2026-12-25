@@ -1,10 +1,13 @@
 import { z } from "zod";
 import { achievements } from "@/lib/achievements";
 import { ApiError, apiFailure, apiMember, apiUser, requireToken } from "@/lib/api";
-import { billingMode, setCancelAtPeriodEnd, startDemoSubscription } from "@/lib/billing";
+import * as apple from "@/lib/apple";
+import { getAuth } from "@/lib/auth";
+import { appBillingMode, isPremium, setCancelAtPeriodEnd, startDemoSubscription } from "@/lib/billing";
 import * as chat from "@/lib/chat";
 import { localDate } from "@/lib/dates";
 import { exportData } from "@/lib/export";
+import * as guest from "@/lib/guest";
 import { MEMORY_LENGTH } from "@/content/plans";
 import * as member from "@/lib/member";
 import * as memory from "@/lib/memory";
@@ -31,15 +34,32 @@ async function today(request: Request) {
 }
 
 const Uuid = z.uuid();
+const Plan = z.object({ interval: z.enum(["month", "year"]) });
+
+/** Rutas que se pueden usar sin cuenta: saber cómo se paga, y comprar. */
+const OPEN = ["GET store", "POST subscription/apple", "POST subscription/demo"];
+/** La persona, si manda su token. Sin él no se miran las cookies: quien compra sin cuenta no es quien entró en la web. */
+const maybeUser = (request: Request) => (request.headers.get("authorization") ? apiUser(request) : null);
+
+async function guestOnly(request: Request) {
+  const { user } = await apiUser(request);
+  if (!guest.isGuest(user)) throw new ApiError(409, "not_guest");
+  return user;
+}
 
 const routes: Record<string, Handler> = {
   "GET me": async (request) => {
-    const { user, profile, premium, subscription } = await apiUser(request);
+    const { user, profile, ...found } = await apiUser(request);
+    const subscription = await apple.renewIfDue(found.subscription);
+    const premium = isPremium(subscription);
+    const unnamed = guest.isGuest(user);
     return {
       name: user.name,
-      email: user.email,
+      email: unnamed ? "" : user.email,
+      /** Compró sin crear cuenta: no tiene correo ni contraseña. */
+      guest: unnamed,
       /** Falta confirmar la dirección y hay correo configurado para hacerlo. */
-      confirmEmail: Boolean(process.env.SMTP_URL) && !user.emailVerified,
+      confirmEmail: Boolean(process.env.SMTP_URL) && !user.emailVerified && !unnamed,
       profile: profile && {
         topics: profile.topics,
         answers: profile.answers,
@@ -54,9 +74,9 @@ const routes: Record<string, Handler> = {
         interval: subscription.interval,
         endsAt: subscription.currentPeriodEnd,
         cancelled: subscription.cancelAtPeriodEnd,
+        next: subscription.nextInterval,
       },
       ai: aiAvailable(),
-      demoBilling: billingMode() === "demo",
       messagesLeft: profile && premium ? await chat.messagesLeft(profile) : 0,
       preparationsLeft: profile && premium ? await prepare.preparationsLeft(profile) : 0,
     };
@@ -165,26 +185,69 @@ const routes: Record<string, Handler> = {
     await chat.reportAnswer(user.id, content, reason);
   },
 
-  "POST subscription/demo": async (request) => {
-    const { user, premium } = await apiMember(request);
-    const { interval } = z.object({ interval: z.enum(["month", "year"]) }).parse(await request.json());
-    if (billingMode() !== "demo") throw new ApiError(403, "unavailable");
-    if (!premium) await startDemoSubscription(user.id, interval);
+  "GET store": async () => ({ mode: appBillingMode() }),
+  /** Compra hecha en la App Store. Sin cuenta se crea una sin correo, y se devuelve su token. */
+  "POST subscription/apple": async (request) => {
+    if (appBillingMode() !== "apple") throw new ApiError(503, "unavailable");
+    const { purchase: signed, asked } = z.object({ purchase: z.string().max(20_000), asked: z.boolean() }).parse(await request.json());
+    const [who, purchase] = await Promise.all([maybeUser(request), apple.readPurchase(signed)]);
+    if (!purchase) throw new ApiError(400, "invalid");
+    let token: string | undefined;
+    const result = await apple.claimPurchase(purchase, who?.user.id ?? null, asked, async () => {
+      const created = await guest.createGuest();
+      token = created.token;
+      return created.id;
+    });
+    return { result, token };
   },
-  "POST subscription/cancel": async (request) => setCancelAtPeriodEnd((await apiMember(request)).user.id, true),
+  /** Al volver de los ajustes de Apple: puede haber cancelado o cambiado de plan. */
+  "POST subscription/refresh": async (request) => {
+    const { subscription } = await apiUser(request);
+    if (subscription) await apple.refreshSubscription(subscription);
+  },
+  "POST subscription/demo": async (request) => {
+    const { interval } = Plan.parse(await request.json());
+    if (appBillingMode() !== "demo") throw new ApiError(403, "unavailable");
+    const who = await maybeUser(request);
+    const created = who ? null : await guest.createGuest();
+    if (!who?.premium || who.subscription?.interval !== interval) await startDemoSubscription(who?.user.id ?? created!.id, interval);
+    return { result: "ready", token: created?.token };
+  },
+  "POST subscription/cancel": async (request) => {
+    const { user, subscription } = await apiMember(request);
+    if (subscription?.provider === "apple") throw new ApiError(409, "apple");
+    await setCancelAtPeriodEnd(user.id, true);
+  },
   "POST subscription/resume": async (request) => {
-    const { user, premium } = await apiMember(request);
+    const { user, premium, subscription } = await apiMember(request);
+    if (subscription?.provider === "apple") throw new ApiError(409, "apple");
     if (!premium) throw new ApiError(409, "expired");
     await setCancelAtPeriodEnd(user.id, false);
+  },
+  "PUT guest": async (request) => {
+    const user = await guestOnly(request);
+    const input = z.object({ name: z.string().trim().min(1).max(60), email: z.email().max(254), password: z.string().min(8).max(128) }).parse(await request.json());
+    if (guest.isGuest(input)) throw new ApiError(400, "invalid");
+    if (!(await guest.nameGuest(user.id, input))) throw new ApiError(409, "USER_ALREADY_EXISTS");
+  },
+  "DELETE guest": async (request) => { await guest.deleteGuest((await guestOnly(request)).id); },
+  /** Quien compró sin cuenta entra en la suya: se lleva a ella lo que hizo. "token" es el de antes de entrar. */
+  "POST guest/join": async (request) => {
+    const { user } = await apiUser(request);
+    const { token } = z.object({ token: z.string() }).parse(await request.json());
+    const before = await getAuth().api.getSession({ headers: new Headers({ Authorization: `Bearer ${token}` }) });
+    if (!before || !guest.isGuest(before.user)) throw new ApiError(409, "not_guest");
+    if (before.user.id !== user.id) await guest.joinGuest(user.id, before.user.id);
   },
   "GET export": async (request) => exportData((await apiUser(request)).user),
 };
 
 async function handle(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   try {
-    requireToken(request);
     const { path } = await params;
-    const exact = routes[`${request.method} ${path.join("/")}`];
+    const name = `${request.method} ${path.join("/")}`;
+    if (!OPEN.includes(name)) requireToken(request);
+    const exact = routes[name];
     const withId = path.length === 2 ? routes[`${request.method} ${path[0]}/:id`] : undefined;
     const handler = exact ?? withId;
     if (!handler) throw new ApiError(404, "not_found");

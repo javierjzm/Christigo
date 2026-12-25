@@ -17,10 +17,22 @@ export const YEARLY_SAVING_CENTS = PRICES.month.cents * 12 - PRICES.year.cents;
 export const FREE_EXTRAS_PER_DAY = 1;
 export const PREMIUM_EXTRAS_PER_DAY = 10;
 
-/** Sin Stripe, el pago se simula en desarrollo. En producción la venta queda cerrada. */
+const simulated = () => process.env.NODE_ENV !== "production" || process.env.VERSO_DEMO_BILLING === "1";
+
+/** Cómo se paga en la web. Sin Stripe, el pago se simula en desarrollo. En producción la venta queda cerrada. */
 export function billingMode(): "stripe" | "demo" | "off" {
   if (process.env.STRIPE_SECRET_KEY) return "stripe";
-  return process.env.NODE_ENV !== "production" || process.env.VERSO_DEMO_BILLING === "1" ? "demo" : "off";
+  return simulated() ? "demo" : "off";
+}
+/** Cómo se paga en la app móvil. */
+export function appBillingMode(): "apple" | "demo" | "off" {
+  if (appleConfig()) return "apple";
+  return simulated() ? "demo" : "off";
+}
+/** Claves de App Store Connect. Sin las cuatro no se puede comprobar ninguna compra. */
+export function appleConfig() {
+  const { APPLE_KEY_ID: keyId, APPLE_ISSUER_ID: issuerId, APPLE_PRIVATE_KEY: key, APPLE_APP_ID: appId } = process.env;
+  return keyId && issuerId && key && appId ? { keyId, issuerId, key: key.replaceAll("\\n", "\n"), appId: Number(appId) } : null;
 }
 
 let client: Stripe | undefined;
@@ -28,11 +40,11 @@ export const stripe = () => (client ??= new Stripe(process.env.STRIPE_SECRET_KEY
 
 const GRACE_MS = 3 * 24 * 60 * 60 * 1000;
 
-export function isPremium(sub: Subscription | null, now = new Date()) {
+export function isPremium(sub: Pick<Subscription, "provider" | "status" | "currentPeriodEnd" | "cancelAtPeriodEnd"> | null, now = new Date()) {
   if (!sub || !["active", "trialing"].includes(sub.status)) return false;
   // La simulación se renueva sola mientras no se cancele.
   if (sub.provider === "demo" && !sub.cancelAtPeriodEnd) return true;
-  // Margen para que llegue el aviso de renovación de Stripe.
+  // Margen para que llegue el aviso de renovación de Stripe o de Apple.
   const grace = sub.cancelAtPeriodEnd ? 0 : GRACE_MS;
   return sub.currentPeriodEnd.getTime() + grace > now.getTime();
 }
@@ -48,10 +60,13 @@ export function addInterval(from: Date, interval: Interval) {
   return end;
 }
 
-async function save(values: typeof subscription.$inferInsert) {
+export async function saveSubscription(values: typeof subscription.$inferInsert) {
   const row = { ...values, updatedAt: new Date() };
   await getDb().insert(subscription).values(row).onConflictDoUpdate({ target: subscription.userId, set: row });
 }
+
+/** Una fila que antes era de Apple no debe seguir recibiendo sus avisos. */
+const NOT_APPLE = { appleOriginalId: null, appleEnvironment: null, nextInterval: null };
 
 export async function createStripeCheckout(user: { id: string; email: string }, interval: Interval) {
   const session = await stripe().checkout.sessions.create({
@@ -87,8 +102,9 @@ export async function syncStripeSubscription(id: string) {
   if (current?.stripeSubscriptionId && current.stripeSubscriptionId !== sub.id && isPremium(current)
     && !["active", "trialing"].includes(sub.status)) return;
 
-  await save({
+  await saveSubscription({
     userId,
+    ...NOT_APPLE,
     provider: "stripe",
     interval: item.price.recurring?.interval === "year" ? "year" : "month",
     status: sub.status,
@@ -100,8 +116,8 @@ export async function syncStripeSubscription(id: string) {
 }
 
 export async function startDemoSubscription(userId: string, interval: Interval) {
-  await save({
-    userId, provider: "demo", interval, status: "active",
+  await saveSubscription({
+    userId, ...NOT_APPLE, provider: "demo", interval, status: "active",
     stripeCustomerId: null, stripeSubscriptionId: null,
     currentPeriodEnd: addInterval(new Date(), interval), cancelAtPeriodEnd: false,
   });
@@ -111,7 +127,8 @@ export async function startDemoSubscription(userId: string, interval: Interval) 
 export async function setCancelAtPeriodEnd(userId: string, cancel: boolean) {
   const db = getDb();
   const [sub] = await db.select().from(subscription).where(eq(subscription.userId, userId));
-  if (!sub) return;
+  // Lo que se paga en Apple solo se cancela en Apple.
+  if (!sub || sub.provider === "apple") return;
   if (sub.provider === "stripe" && sub.stripeSubscriptionId) {
     await stripe().subscriptions.update(sub.stripeSubscriptionId, { cancel_at_period_end: cancel });
   }

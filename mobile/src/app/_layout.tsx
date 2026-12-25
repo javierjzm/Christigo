@@ -21,6 +21,7 @@ import { setUpReminders } from "@/lib/reminders";
 import { SessionProvider, useSession } from "@/lib/session";
 import { TalkProvider } from "@/lib/talk";
 import { useDailyNotices } from "@/lib/use-daily";
+import { useStoreSync } from "@/lib/use-purchase";
 import { useKeepStart, useUploadSteps } from "@/lib/use-route";
 import { fonts, useTheme } from "@/theme";
 
@@ -46,6 +47,7 @@ function Screens() {
   const theme = useTheme();
   const { ready, signedIn } = useSession();
   const [loaded, fontError] = useFonts({ Gabarito_500Medium, Gabarito_700Bold, Gabarito_900Black });
+  useStoreSync();
   const visible = ready && (loaded || fontError !== null);
 
   useEffect(() => { if (visible) void SplashScreen.hideAsync(); }, [visible]);
@@ -98,6 +100,7 @@ function Upload() {
 function Navigator() {
   const theme = useTheme();
   const { signedIn } = useSession();
+  const guest = useMe().data?.guest ?? false;
   const needsQuiz = useNeedsQuiz();
   return (
     <Stack
@@ -144,7 +147,7 @@ function Navigator() {
         <Stack.Screen name="permisos" options={{ title: "Permisos de IA" }} />
         <Stack.Screen name="cuenta" options={{ title: "Tu cuenta" }} />
       </Stack.Protected>
-      <Stack.Protected guard={!signedIn}>
+      <Stack.Protected guard={!signedIn || guest}>
         <Stack.Screen name="entrar" options={{ presentation: "modal" }} />
       </Stack.Protected>
     </Stack>

@@ -1,13 +1,15 @@
 import { router } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MESSAGES_PER_DAY } from "@/data/plans";
 import { effects } from "@/data/quiz";
 import { useBigText } from "@/lib/access";
-import { PRICE, setPlan, usePlan, type Interval } from "@/lib/offer";
-import { useDemoSubscription, useEnded, useMe } from "@/lib/queries";
+import { setOffer, setPlan, usePlan, usePrices, type Interval } from "@/lib/offer";
+import { useEnded } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
+import { SERVER } from "@/lib/server";
 import { useSession } from "@/lib/session";
+import { useBuy, useRestore, useStoreMode } from "@/lib/use-purchase";
 import { useRoute } from "@/lib/use-route";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
 import { Button } from "./button";
@@ -16,11 +18,10 @@ import { Icon } from "./icon";
 import { Medal } from "./picture";
 import { ErrorNote } from "./state";
 import { Txt } from "./text";
+import { say } from "./toast";
 
-const OPTIONS: { id: Interval; name: string; price: string; detail: string }[] = [
-  { id: "year", name: "Anual", price: PRICE.year, detail: "Un pago al año. Sale a 5 € al mes, la mitad." },
-  { id: "month", name: "Mensual", price: PRICE.month, detail: "Se paga y se renueva cada mes." },
-];
+/** Las que publica Apple para las apps que no traen otras. */
+const TERMS = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
 type Props = {
   onBought: () => void;
@@ -35,31 +36,53 @@ export function Plans({ onBought, onSkip }: Props) {
   const { height } = useWindowDimensions();
   const big = useBigText();
   const { signedIn } = useSession();
-  const me = useMe().data;
   const { answers, topics, source } = useReader();
   const ended = useEnded() !== null;
-  const buy = useDemoSubscription();
+  const { mode, error: storeError, retry } = useStoreMode();
+  const buy = useBuy();
+  const restore = useRestore();
+  const prices = usePrices();
   const interval = usePlan();
   const { parts, total } = useRoute();
   const [first] = parts[0].stages;
-  const price = OPTIONS.find((o) => o.id === interval)!.price;
+  const options: { id: Interval; name: string; price: string; detail: string }[] = [
+    { id: "year", name: "Anual", price: prices.year, detail: prices.yearly },
+    { id: "month", name: "Mensual", price: prices.month, detail: "Se paga y se renueva cada mes." },
+  ];
+  const busy = buy.isPending || restore.isPending;
+  const done = () => {
+    if (signedIn) return onBought();
+    // Al comprar sin cuenta, la app vuelve a empezar por la entrada, ya con Premium.
+    setOffer(false);
+    say("Ya tienes Premium");
+  };
+  const pay = async () => {
+    restore.reset();
+    const result = await buy.mutateAsync(interval).catch(() => null);
+    if (result === "ready") done();
+    if (result === "pending") say("Falta que lo apruebe quien gestiona tu cuenta de Apple. Premium se activará solo");
+  };
+  const recover = async () => {
+    buy.reset();
+    const found = await restore.mutateAsync().catch(() => null);
+    if (found) done();
+    if (found === false) say("En tu cuenta de Apple no hay ninguna suscripción activa de Christigo");
+  };
   const mine = effects(answers).slice(0, 3);
   // Sin sitio, los botones van al final de la página y no tapan lo que se está leyendo.
   const loose = big || height < 480;
   /** En un teléfono bajo, la nota del botón va con las opciones. */
   const tight = !loose && height < 620;
-  const note = !signedIn ? "Primero creas tu cuenta. No pagas nada hasta confirmarlo." : me?.demoBilling ? "Compra simulada, solo en desarrollo: no se cobra nada." : "";
+  const note = mode === "apple" ? "Lo confirmas con Apple. No hace falta crear una cuenta." : mode === "demo" ? "Compra simulada, solo en desarrollo: no se cobra nada." : "";
 
   const foot = (
     <View style={[styles.foot, { paddingBottom: insets.bottom + 8 }, !loose && { borderTopWidth: 1.5, borderColor: theme.line }]}>
-      <ErrorNote error={buy.error} />
-      {!signedIn ? (
-        <Button onPress={() => router.push({ pathname: "/entrar", params: { modo: "crear", motivo: "plan" } })}>{`Contratar por ${price}`}</Button>
-      ) : me?.demoBilling ? (
-        <Button busy={buy.isPending} onPress={() => buy.mutate(interval, { onSuccess: onBought })}>{`Pagar ${price}`}</Button>
-      ) : <Txt variant="strong" center>Todavía no se puede contratar desde la app.</Txt>}
+      <ErrorNote error={buy.error ?? restore.error ?? storeError} />
+      {storeError ? <Button onPress={retry}>Reintentar</Button>
+        : mode === "off" ? <Txt variant="strong" center>Todavía no se puede contratar desde la app.</Txt>
+          : <Button busy={buy.isPending || !mode} disabled={busy} onPress={() => void pay()}>{`Contratar por ${prices[interval]}`}</Button>}
       {note !== "" && !tight && <Txt variant="small" center>{note}</Txt>}
-      {onSkip && <Button small kind="text" style={styles.skip} disabled={buy.isPending} onPress={onSkip}>Seguir sin IA, solo para leer</Button>}
+      {onSkip && <Button small kind="text" style={styles.skip} disabled={busy} onPress={onSkip}>Seguir sin IA, solo para leer</Button>}
     </View>
   );
   return (
@@ -68,7 +91,7 @@ export function Plans({ onBought, onSkip }: Props) {
         <Hero low art={first.art} title={ended ? "Tu viaje sigue guardado" : "Tu viaje está listo"} text={ended ? "Puedes seguir leyendo gratis. Con Premium recuperas la explicación, la voz y las preguntas." : `${total} días por la Biblia. ${topics.length ? first.why : "Empieza por tres pasajes cortos."}`} />
         <View style={styles.column}>
           <View accessibilityRole="radiogroup" accessibilityLabel="Forma de pago" style={[styles.options, big && styles.stack]}>
-            {OPTIONS.map((o) => {
+            {options.map((o) => {
               const on = interval === o.id;
               return (
                 <Pressable key={o.id} accessibilityRole="radio" aria-checked={on} accessibilityLabel={`${o.name}, ${o.price}. ${o.detail}`} onPress={() => setPlan(o.id)}
@@ -105,9 +128,15 @@ export function Plans({ onBought, onSkip }: Props) {
             <Point title="Un viaje a tu medida">Empieza por la parte que más te interesa, según tus respuestas.</Point>
           </View>
           <View style={styles.block}>
+            {mode === "apple" && <Txt>Se cobra en tu cuenta de Apple. Para que no se renueve, cancélalo al menos 24 horas antes de que acabe el periodo.</Txt>}
             <Txt>Se renueva solo hasta que lo canceles. Para cancelarlo, entra en «Tú», toca «Premium» y después «Cancelar suscripción». Lo conservas hasta el final de lo pagado.</Txt>
             <Txt>Sin plan lees gratis la lectura y el versículo de cada día, y los 66 libros de la Biblia Reina-Valera. No trae los siete libros que añade la Biblia católica.</Txt>
-            {!signedIn && <Button kind="text" style={styles.left} onPress={() => router.push({ pathname: "/entrar", params: { motivo: "plan" } })}>Ya tengo cuenta</Button>}
+            <View>
+              {mode === "apple" && <Button kind="text" style={styles.left} busy={restore.isPending} disabled={busy} onPress={() => void recover()}>Restaurar compras</Button>}
+              {!signedIn && <Button kind="text" style={styles.left} disabled={busy} onPress={() => router.push({ pathname: "/entrar", params: { motivo: "plan" } })}>Ya tengo cuenta</Button>}
+              <Button kind="text" style={styles.left} onPress={() => void Linking.openURL(TERMS)}>Condiciones de uso</Button>
+              <Button kind="text" style={styles.left} onPress={() => void Linking.openURL(`${SERVER}/privacidad`)}>Privacidad</Button>
+            </View>
           </View>
         </View>
         {loose && foot}

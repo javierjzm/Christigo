@@ -8,10 +8,15 @@ import { Txt } from "@/components/text";
 import { exportData } from "@/lib/export-data";
 import { useConfirmEmail, useMe } from "@/lib/queries";
 import { useSession } from "@/lib/session";
+import { useManage } from "@/lib/use-purchase";
 
 export default function AccountScreen() {
   const me = useMe().data;
-  const { signOut, deleteAccount } = useSession();
+  const { signOut, deleteAccount, deleteGuest } = useSession();
+  const manage = useManage();
+  const guest = me?.guest ?? false;
+  /** Borrar la cuenta no para los cobros de Apple. */
+  const charging = me?.subscription?.provider === "apple" && me.premium && !me.subscription.cancelled;
   const confirm = useConfirmEmail();
   const [deleting, setDeleting] = useState(false);
   const [password, setPassword] = useState("");
@@ -25,12 +30,12 @@ export default function AccountScreen() {
   };
   return (
     <StackScreen>
-      <Block>
+      {!guest && <Block>
         <Txt variant="heading">{me?.name}</Txt>
         <Txt>{me?.email}</Txt>
         <Txt variant="small">Al cerrar sesión se apaga el aviso diario y se borran de este teléfono las marcas de los capítulos leídos. Tu viaje y tus versículos guardados siguen en tu cuenta.</Txt>
         <Button kind="soft" busy={busy === "leave"} onPress={() => void run("leave", signOut)}>Cerrar sesión</Button>
-      </Block>
+      </Block>}
       {me?.confirmEmail && (
         <Block>
           <Txt variant="heading">Confirma tu correo</Txt>
@@ -46,16 +51,23 @@ export default function AccountScreen() {
         <Button kind="soft" busy={busy === "export"} onPress={() => void run("export", exportData)}>Descargar mis datos</Button>
       </Block>
       <Block>
-        <Txt variant="heading">Borrar la cuenta</Txt>
+        <Txt variant="heading">{guest ? "Borrar mis datos" : "Borrar la cuenta"}</Txt>
         <Txt>Se borran tus lecturas, guardados y conversaciones. Si tienes Premium, termina en ese momento y no se devuelve lo que quede por usar. No se puede deshacer.</Txt>
+        {charging && (
+          <>
+            <Txt variant="strong">Apple seguirá cobrando tu suscripción aunque borres esto. Cancélala antes.</Txt>
+            <ErrorNote error={manage.error} />
+            <Button kind="soft" busy={manage.isPending} onPress={() => manage.mutate()}>Cancelar suscripción</Button>
+          </>
+        )}
         {deleting ? (
           <View style={{ gap: 14 }}>
-            <Field label="Contraseña" hint="Para confirmar que eres tú" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" textContentType="password" />
+            {!guest && <Field label="Contraseña" hint="Para confirmar que eres tú" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" textContentType="password" />}
             {error?.from === "delete" && <ErrorNote error={error.cause} />}
-            <Button kind="danger" busy={busy === "delete"} disabled={!password} onPress={() => void run("delete", () => deleteAccount(password))}>Borrar mi cuenta</Button>
+            <Button kind="danger" busy={busy === "delete"} disabled={!guest && !password} onPress={() => void run("delete", () => (guest ? deleteGuest() : deleteAccount(password)))}>{guest ? "Borrar para siempre" : "Borrar mi cuenta"}</Button>
             <Button kind="text" onPress={() => { setDeleting(false); setPassword(""); setError(null); }}>Cancelar</Button>
           </View>
-        ) : <Button kind="danger" onPress={() => setDeleting(true)}>Borrar la cuenta</Button>}
+        ) : <Button kind="danger" onPress={() => setDeleting(true)}>{guest ? "Borrar mis datos" : "Borrar la cuenta"}</Button>}
       </Block>
     </StackScreen>
   );

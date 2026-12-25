@@ -2,7 +2,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { clearStores, createStore, loadStores, useStore } from "./local";
 import { cancelReminders } from "./reminders";
-import { request, ServerError, setToken, whenUnauthorized } from "./server";
+import { whenPurchased } from "./purchases";
+import { getToken, request, ServerError, setToken, whenUnauthorized } from "./server";
 import { readToken, writeToken } from "./storage";
 
 /** Última cuenta usada en este teléfono. "out" es que su sesión ha caducado y falta decidir si se vuelve a entrar. */
@@ -18,6 +19,12 @@ type Session = {
   stayOut: () => void;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
+  /** Entra con la cuenta sin correo que se crea al comprar. */
+  adopt: (token: string) => Promise<void>;
+  /** Pone nombre, correo y contraseña a esa cuenta. */
+  nameGuest: (name: string, email: string, password: string) => Promise<void>;
+  /** Borra esa cuenta, que no tiene contraseña que pedir. */
+  deleteGuest: () => Promise<void>;
   signOut: () => Promise<void>;
   deleteAccount: (password: string) => Promise<void>;
 };
@@ -34,7 +41,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   /** La sesión ha caducado: hay que volver a entrar, pero lo que hay en el teléfono no se toca. */
   const expire = useCallback(async () => {
     const email = account.get()?.email ?? queries.getQueryData<{ email: string }>(["me"])?.email ?? "";
-    account.set({ email: plain(email), out: true });
+    // Una cuenta sin correo no se puede volver a abrir escribiéndolo: se sigue sin cuenta, y la compra se restaura.
+    account.set(email ? { email: plain(email), out: true } : null);
     setToken(null);
     setSignedIn(false);
     queries.clear();
@@ -49,6 +57,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     await Promise.allSettled([writeToken(null), cancelReminders(), clearStores()]);
   }, [queries]);
 
+  const adopt = useCallback(async (token: string) => {
+    account.set(null);
+    await writeToken(token);
+    setToken(token);
+    setSignedIn(true);
+  }, []);
+
+  useEffect(() => whenPurchased(async (token) => {
+    if (token) await adopt(token);
+    else await queries.invalidateQueries({ queryKey: ["me"] });
+  }), [adopt, queries]);
+
   useEffect(() => {
     whenUnauthorized(() => void expire());
     Promise.all([readToken(), loadStores()])
@@ -59,6 +79,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const session = useMemo<Session>(() => {
     const enter = async (path: string, body: { email: string; password: string; name?: string }) => {
+      const guest = queries.getQueryData<{ guest?: boolean }>(["me"])?.guest ? getToken() : null;
       const response = await request(path, { method: "POST", body });
       const token = response.headers.get("set-auth-token");
       if (!token) throw new ServerError("server");
@@ -66,10 +87,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const before = account.get()?.email;
       const email = plain(body.email);
       if (before && before !== email) await clearStores();
+      setToken(token);
+      if (guest) {
+        // Lo que hizo sin correo pasa a su cuenta. Si falla, sigue como estaba y puede repetirlo.
+        try { await request("/api/v1/guest/join", { method: "POST", body: { token: guest } }); }
+        catch (error) { setToken(guest); throw error; }
+      }
       account.set({ email, out: false });
       await writeToken(token);
-      setToken(token);
       setSignedIn(true);
+      if (guest) await queries.resetQueries();
     };
     return {
       ready,
@@ -78,6 +105,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       stayOut: () => { const known = account.get(); if (known) account.set({ ...known, out: false }); },
       signIn: (email, password) => enter("/api/auth/sign-in/email", { email, password }),
       signUp: (name, email, password) => enter("/api/auth/sign-up/email", { name, email, password }),
+      adopt,
+      nameGuest: async (name, email, password) => {
+        await request("/api/v1/guest", { method: "PUT", body: { name, email, password } });
+        account.set({ email: plain(email), out: false });
+        void queries.invalidateQueries({ queryKey: ["me"] });
+      },
+      deleteGuest: async () => {
+        await request("/api/v1/guest", { method: "DELETE" });
+        await forget();
+      },
       signOut: async () => {
         await request("/api/auth/sign-out", { method: "POST", body: {} }).catch(() => {});
         await forget();
@@ -87,7 +124,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         await forget();
       },
     };
-  }, [ready, signedIn, expired, forget]);
+  }, [ready, signedIn, expired, forget, adopt, queries]);
 
   return <Context value={session}>{children}</Context>;
 }

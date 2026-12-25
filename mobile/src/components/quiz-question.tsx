@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View, type TextInstance } from "react-native";
 import { TOPIC_ART } from "@/lib/art";
 import { useBigText } from "@/lib/access";
 import { stepOptions, type Step } from "@/lib/quiz-steps";
-import { PRICE } from "@/lib/offer";
+import { usePrices } from "@/lib/offer";
 import { usePremium } from "@/lib/queries";
 import { OVER, useTheme } from "@/theme";
 import { Badge } from "./badge";
@@ -13,13 +13,13 @@ import { Txt } from "./text";
 
 type Props = { step: Step; chosen: string[]; onChange: (ids: string[]) => void; titleRef: Ref<TextInstance> };
 
-const PLAN = { month: `Con Premium, ${PRICE.month}`, year: `Con Premium. Al año, ${PRICE.year}` };
-
 /** Una pregunta con sus opciones. Lo elegido lleva una marca, además del color. */
 export function QuizQuestion({ step, chosen, onChange, titleRef }: Props) {
   const theme = useTheme();
   const big = useBigText();
   const premium = usePremium();
+  const price = usePrices();
+  const plan = { month: `Con Premium, ${price.month}`, year: `Con Premium. Al año, ${price.year}` };
   const many = Boolean(step.max);
   const full = many && chosen.length >= step.max!;
   const press = (id: string) => {
@@ -61,7 +61,7 @@ export function QuizQuestion({ step, chosen, onChange, titleRef }: Props) {
             const on = chosen.includes(o.id);
             const ink = on ? theme.onMine : theme.ink;
             // Sin Premium se ve, con su precio, pero no se puede elegir.
-            const locked = o.plan && !premium ? PLAN[o.plan] : undefined;
+            const locked = o.plan && !premium ? plan[o.plan] : undefined;
             return (
               <Pressable key={o.id} accessibilityRole={role} aria-checked={on} aria-disabled={Boolean(locked)} disabled={Boolean(locked)} accessibilityLabel={[o.label, o.sample ?? o.hint, locked].filter(Boolean).join(". ")} onPress={() => press(o.id)}
                 style={({ pressed }) => [styles.option, { backgroundColor: on ? theme.mine : theme.panel }, pressed && styles.pressed]}>

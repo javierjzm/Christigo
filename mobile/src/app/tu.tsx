@@ -47,7 +47,14 @@ export default function YouScreen() {
           <Button kind="text" onPress={() => router.push("/entrar")}>Ya tengo cuenta</Button>
         </View>
       )}
-      {signedIn && <Row title="Tu cuenta" value={me?.name || undefined} onPress={() => router.push("/cuenta")} />}
+      {me?.guest && (
+        <View style={styles.join}>
+          <Txt>Todavía no tienes correo ni contraseña. Con ellos recuperas tus conversaciones y tu viaje si cambias de teléfono.</Txt>
+          <Button kind="soft" onPress={() => router.push({ pathname: "/entrar", params: { modo: "crear" } })}>Poner correo y contraseña</Button>
+          <Button kind="text" onPress={() => router.push("/entrar")}>Ya tengo cuenta</Button>
+        </View>
+      )}
+      {signedIn && <Row title={me?.guest ? "Tus datos" : "Tu cuenta"} value={me?.name || undefined} onPress={() => router.push("/cuenta")} />}
       {premium && <Row title="Premium" value="Activo" onPress={() => router.push("/premium")} />}
       <Row title="Privacidad" external onPress={() => void Linking.openURL(`${SERVER}/privacidad`)} />
       <Row title="Escribirnos" detail={CONTACT} external onPress={() => void Linking.openURL(`mailto:${CONTACT}`).catch(() => {})} />

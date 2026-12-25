@@ -14,7 +14,7 @@ import { MESSAGES_PER_DAY } from "@/data/plans";
 import { QUESTIONS } from "@/data/questions";
 import { formatRef } from "@/lib/bible";
 import { relativeDay } from "@/lib/dates";
-import { PRICE } from "@/lib/offer";
+import { usePrices } from "@/lib/offer";
 import { stepByKey } from "@/lib/steps";
 import { useConversations, useMe, useMemories, usePremium } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
@@ -80,6 +80,7 @@ function Sample() {
   const { answers } = useReader();
   const saved = useMe().data?.profile?.chatConsent ?? false;
   const example = QUESTIONS[0];
+  const price = usePrices();
   return (
     <View style={[styles.fill, { paddingTop: insets.top }]}>
       <TabHead title="Preguntar" />
@@ -93,7 +94,7 @@ function Sample() {
         {saved && <Row title="Tus conversaciones" detail="Puedes releerlas o borrarlas" onPress={() => router.push("/conversaciones")} />}
       </ScrollView>
       <View style={[styles.offer, { borderColor: theme.line }]}>
-        <Txt variant="small" center>{`${MESSAGES_PER_DAY} preguntas al día. ${PRICE.month} o ${PRICE.year}.`}</Txt>
+        <Txt variant="small" center>{`${MESSAGES_PER_DAY} preguntas al día. ${price.month} o ${price.year}.`}</Txt>
         <Button onPress={() => router.push("/premium")}>Ver Premium</Button>
       </View>
     </View>

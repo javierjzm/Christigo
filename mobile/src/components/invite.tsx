@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { StyleSheet, View } from "react-native";
-import { momentOf, opening, PRICE } from "@/lib/offer";
+import { momentOf, opening, usePrices } from "@/lib/offer";
 import { placeOf } from "@/lib/route";
 import type { Step } from "@/lib/steps";
 import { useRoute } from "@/lib/use-route";
@@ -12,6 +12,7 @@ import { Txt } from "./text";
 /** Una por sesión: cómo empieza la explicación de hoy, qué añade Premium y su precio. Se pasa con el botón de abajo, como las demás. */
 export function Invite({ step }: { step: Step }) {
   const theme = useTheme();
+  const price = usePrices();
   const { parts, done, count } = useRoute();
   const stage = placeOf(parts, step.key)?.stage;
   const again = done(step.key);
@@ -28,7 +29,7 @@ export function Invite({ step }: { step: Step }) {
           <Txt variant="heading" style={styles.grow}>El resto, con Premium</Txt>
         </View>
         <Txt>{text}</Txt>
-        <Txt variant="strong">{`${PRICE.month} o ${PRICE.year}`}</Txt>
+        <Txt variant="strong">{`${price.month} o ${price.year}`}</Txt>
         <Button kind="strong" onPress={() => router.push("/premium")}>Ver Premium</Button>
       </View>
     </>

@@ -36,6 +36,13 @@
       "when": 1798211645719,
       "tag": "0004_memoria",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798227440920,
+      "tag": "0005_compras",
+      "breakpoints": true
     }
   ]
 }

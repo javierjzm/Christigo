@@ -1,6 +1,7 @@
 import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { aiReport, aiSpend, conversation, favorite, memory, message, planProgress, prepared, profile, reading, subscription } from "@/db/schema";
+import { isGuest } from "./guest-email";
 
 /** Todos los datos de una persona, para que pueda llevárselos. */
 export async function exportData(user: { id: string; name: string; email: string; createdAt: Date }) {
@@ -21,7 +22,7 @@ export async function exportData(user: { id: string; name: string; email: string
     db.select().from(aiSpend).where(eq(aiSpend.userId, user.id)),
   ]);
   return {
-    cuenta: { nombre: user.name, correo: user.email, creada: user.createdAt },
+    cuenta: { nombre: user.name, correo: isGuest(user) ? null : user.email, creada: user.createdAt },
     preferencias, lecturas, guardados, planes, suscripcion,
     conversaciones: conversaciones.map((c) => ({ ...c, mensajes: mensajes.filter((m) => m.conversationId === c.id) })),
     avisos, recuerdos, lecturasPreparadas, usoDeIa,

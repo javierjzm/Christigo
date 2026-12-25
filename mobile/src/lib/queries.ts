@@ -11,14 +11,17 @@ const Answered = z.unknown().transform((value) => readAnswers(value).answers);
 const Me = z.object({
   name: z.string(),
   email: z.string(),
+  /** Compró sin crear cuenta: no tiene correo ni contraseña. */
+  guest: z.boolean().default(false),
   confirmEmail: z.boolean().default(false),
   profile: z.object({ topics: z.array(z.string()), answers: Answered, route: z.array(z.string()), aiConsent: z.boolean(), chatConsent: z.boolean(), memoryConsent: z.boolean() }).nullable(),
   premium: z.boolean(),
   subscription: z.object({
     provider: z.string(), interval: z.enum(["month", "year"]), endsAt: z.string(), cancelled: z.boolean(),
+    /** Plan al que pasa en la próxima renovación. */
+    next: z.enum(["month", "year"]).nullable().default(null),
   }).nullable(),
   ai: z.boolean(),
-  demoBilling: z.boolean(),
   messagesLeft: z.number(),
   preparationsLeft: z.number(),
 });
@@ -167,7 +170,6 @@ export const useConfirmEmail = () =>
 export const useReport = () =>
   useSend((input: { content: string; reason: string }) => api(Done, "POST", "reports", input), null, []);
 
-export const useDemoSubscription = () =>
-  useSend((interval: "month" | "year") => api(Done, "POST", "subscription/demo", { interval }), null, ["me"]);
+/** Solo para el pago simulado: lo que se paga en Apple se cancela en Apple. */
 export const useCancelSubscription = () =>
   useSend((cancel: boolean) => api(Done, "POST", `subscription/${cancel ? "cancel" : "resume"}`), null, ["me"]);

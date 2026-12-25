@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 import { endSubscriptionNow } from "./billing";
 import { appUrl, authSecret } from "./env";
+import { isGuest } from "./guest-email";
 import { sendMail } from "./mail";
 
 function create() {
@@ -33,6 +34,7 @@ function create() {
     emailVerification: {
       sendOnSignUp: Boolean(process.env.SMTP_URL),
       sendVerificationEmail: async ({ user, url }) => {
+        if (isGuest(user)) return;
         void sendMail(
           user.email,
           "Confirma tu correo en Christigo",

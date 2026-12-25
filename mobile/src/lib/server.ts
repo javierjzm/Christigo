@@ -13,7 +13,7 @@ export const SERVER = serverUrl();
 
 export type ErrorCode =
   | "offline" | "unauthorized" | "no_profile" | "consent" | "limit" | "premium" | "invalid"
-  | "not_found" | "unavailable" | "expired" | "server" | "too_many" | "private";
+  | "not_found" | "unavailable" | "expired" | "server" | "too_many" | "private" | "store" | "paid" | "apple";
 
 export class ServerError extends Error {
   constructor(public code: ErrorCode | (string & {})) { super(code); }
@@ -22,6 +22,7 @@ export class ServerError extends Error {
 let token: string | null = null;
 let onUnauthorized = () => {};
 export function setToken(value: string | null) { token = value; }
+export const getToken = () => token;
 export function whenUnauthorized(callback: () => void) { onUnauthorized = callback; }
 
 type Options = { method?: string; body?: unknown; signal?: AbortSignal };
@@ -47,7 +48,8 @@ export async function request(path: string, { method = "GET", body, signal }: Op
   if (response.ok) return response;
   const detail = (await response.json().catch(() => ({}))) as { error?: string; code?: string };
   // Solo se cierra la sesión que ha fallado, no otra abierta mientras tanto.
-  if (response.status === 401 && sent && sent === token) onUnauthorized();
+  // Escribir mal la contraseña al entrar también da 401, y no dice nada de la sesión que ya hay.
+  if (response.status === 401 && sent && sent === token && path.startsWith("/api/v1/")) onUnauthorized();
   if (response.status === 429) throw new ServerError("too_many");
   throw new ServerError(detail.error ?? detail.code ?? "server");
 }
@@ -65,6 +67,9 @@ const messages: Record<string, string> = {
   private: "Eso no lo guardo: ni salud, ni violencia, ni vida sexual, ni nombres propios. Escríbelo de otra forma.",
   not_found: "Eso ya no está: puede que lo hayas borrado. Vuelve atrás.",
   unavailable: "Ahora mismo no puedo contestar. No es cosa tuya: prueba otra vez dentro de unos minutos.",
+  store: "La App Store no ha terminado la operación. No se ha activado nada: vuelve a intentarlo en un momento.",
+  paid: "Apple ha aceptado tu compra, pero no he podido activarla. No pagues otra vez: se activa sola al abrir la app con internet, o tocando «Restaurar compras».",
+  apple: "Esa suscripción se lleva en Apple. En tu iPhone: Ajustes, tu nombre, Suscripciones.",
   INVALID_EMAIL_OR_PASSWORD: "El correo o la contraseña no coinciden.",
   USER_ALREADY_EXISTS: "Ya hay una cuenta con ese correo. Entra con tu contraseña.",
   USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "Ya hay una cuenta con ese correo. Entra con tu contraseña.",

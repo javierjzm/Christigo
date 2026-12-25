@@ -37,12 +37,33 @@ Copia `.env.example` como `.env.local` y reinicia la app.
 |---|---|---|
 | OpenRouter | Notas escritas a mano, sin conversaciones | Conversaciones y notas con IA, con Premium y si la persona lo permite |
 | Stripe | Pago simulado, sin tarjeta | Pago con Stripe Checkout |
+| App Store | Pago simulado en la app móvil | Compra dentro de la app de iPhone |
 | SMTP | El enlace de contraseña sale en la terminal | Se envía por correo |
 | Postgres | PGlite, en `.data/db` | El servidor de `DATABASE_URL` |
 
 Con una clave de prueba de Stripe puedes pagar con la tarjeta `4242 4242 4242 4242`. Para recibir
 renovaciones y cancelaciones, apunta un webhook a `/api/stripe/webhook` con los eventos
 `customer.subscription.created`, `customer.subscription.updated` y `customer.subscription.deleted`.
+
+## Cobrar en iPhone
+
+La app compra con StoreKit (`expo-iap`) y manda al servidor la compra firmada por Apple. El servidor comprueba la
+firma, pregunta a Apple el estado real y activa Premium (`src/lib/apple.ts`). No hace falta crear cuenta para comprar.
+
+En [App Store Connect](https://appstoreconnect.apple.com):
+
+1. Firma el contrato de apps de pago y rellena los datos bancarios y fiscales. Sin eso, los productos no aparecen.
+2. Crea la app con el identificador `app.christigo.lectura`.
+3. Crea un grupo de suscripciones con dos productos: `app.christigo.premium.anual` (un año, 59,99 €, nivel 1) y
+   `app.christigo.premium.mensual` (un mes, 9,99 €, nivel 2). Con ese orden, pasar al anual es inmediato y Apple
+   devuelve lo que quede del mes. No actives «Compartir en familia».
+4. En «Usuarios y acceso», «Integraciones», «Compra dentro de la app», crea una clave y rellena las cuatro variables
+   `APPLE_` de `.env.example`.
+5. En la app, «Avisos del servidor de App Store», versión 2: `https://TU-DOMINIO/api/apple/notifications`, para
+   producción y para pruebas. Apple exige HTTPS.
+
+Expo Go no puede comprar: hace falta una compilación propia. Con una cuenta de pruebas (Sandbox) no se cobra nada y un
+mes dura cinco minutos.
 
 ## Probar la IA sin gastar
 

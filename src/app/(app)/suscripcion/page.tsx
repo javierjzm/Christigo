@@ -17,7 +17,14 @@ export default async function SubscriptionPage() {
       <>
         <PageTitle title="Tu suscripción" />
         <section className="sheet max-w-2xl">
-          {sub.cancelAtPeriodEnd ? (
+          {sub.provider === "apple" ? (
+            <>
+              <h2>Premium, contratado en la App Store</h2>
+              <p className="mt-3 text-lg">
+                {sub.cancelAtPeriodEnd ? "Cancelado. Lo mantienes" : "Se renueva solo. Está pagado"} hasta el {shortDate(sub.currentPeriodEnd)}. Se cambia o se cancela en tu iPhone, en Ajustes, tu nombre, Suscripciones.
+              </p>
+            </>
+          ) : sub.cancelAtPeriodEnd ? (
             <>
               <h2>Suscripción cancelada</h2>
               <p className="mt-3 mb-6 text-lg">No habrá más cobros. Mantienes Premium hasta el {shortDate(sub.currentPeriodEnd)}.</p>

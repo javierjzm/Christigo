@@ -107,15 +107,21 @@ export const planProgress = pgTable("plan_progress", {
 
 export const subscription = pgTable("subscription", {
   userId: owner().primaryKey(),
-  provider: text("provider").$type<"stripe" | "demo">().notNull(),
+  provider: text("provider").$type<"stripe" | "demo" | "apple">().notNull(),
   interval: text("interval").$type<"month" | "year">().notNull(),
   status: text("status").notNull(),
   stripeCustomerId: text("stripe_customer_id"),
   stripeSubscriptionId: text("stripe_subscription_id").unique(),
   currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }).notNull(),
   cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
+  /** Plan al que pasa en la próxima renovación, si lo ha cambiado. */
+  nextInterval: text("next_interval").$type<"month" | "year">(),
+  /** Identifica la suscripción de Apple. Se repite: quien la paga puede usarla en varias cuentas. */
+  appleOriginalId: text("apple_original_id"),
+  appleEnvironment: text("apple_environment").$type<"Production" | "Sandbox">(),
+  linkedAt: timestamp("linked_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: updatedAt(),
-});
+}, (t) => [index("subscription_apple_idx").on(t.appleOriginalId)]);
 
 export const pushSubscription = pgTable("push_subscription", {
   endpoint: text("endpoint").primaryKey(),

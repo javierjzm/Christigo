@@ -4,7 +4,7 @@ import { JOURNEY } from "@/data/journey";
 import { passageText } from "@/lib/bible";
 import { dailyOrder, planVerses } from "@/lib/daily";
 import { addDays, daysBetween } from "@/lib/dates";
-import { momentOf, offerText, opening, planOffers, PRICE } from "@/lib/offer";
+import { momentOf, offerText, opening, planOffers, priceTexts } from "@/lib/offer";
 
 test("sin aceptarlas no hay ofertas, y nunca más de una por semana", () => {
   expect(planOffers("2026-12-25", 14, null, [])).toEqual([]);
@@ -20,10 +20,18 @@ test("la oferta se presenta como tal, con sus dos precios, y no cuenta lo que se
   for (const show of [true, false]) {
     const { title, body } = offerText("Qué hace Job con una pérdida así", show);
     expect(title).toContain("Oferta");
-    expect(body).toContain(PRICE.month);
-    expect(body).toContain(PRICE.year);
+    expect(body).toContain(priceTexts().month);
+    expect(body).toContain(priceTexts().year);
     expect(body.includes("Job")).toBe(show);
   }
+});
+
+test("el precio anual se explica con la moneda de cada país, y solo dice «la mitad» si lo es", () => {
+  const plain = (text: string) => text.replaceAll("\u00a0", " ");
+  expect(plain(priceTexts().yearly)).toBe("Un pago al año. Sale a 5 € al mes, la mitad.");
+  const pesos = priceTexts({ currency: "MXN", month: { text: "$199.00", amount: 199 }, year: { text: "$1,499.00", amount: 1499 } });
+  expect(plain(pesos.year)).toBe("$1,499.00 al año");
+  expect(plain(pesos.yearly)).toBe("Un pago al año. Sale a 124,92 MXN al mes.");
 });
 
 test("la invitación cambia al séptimo día y al terminar una etapa", () => {

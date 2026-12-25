@@ -80,6 +80,9 @@ export const PLANS: Plan[] = [
   },
 ];
 
+/** Las dos suscripciones, con el identificador que tienen en App Store Connect. */
+export const PRODUCTS = { month: "app.christigo.premium.mensual", year: "app.christigo.premium.anual" };
+
 /** Preguntas que contesta la IA cada día. Toda la IA es de Premium. */
 export const MESSAGES_PER_DAY = 50;
 
