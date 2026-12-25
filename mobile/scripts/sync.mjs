@@ -11,7 +11,7 @@ const check = process.argv.includes("--check");
 const NOTICE = "// Generado por scripts/sync.mjs. Edita el original en la carpeta del servidor.\n";
 
 const files = new Map();
-for (const name of ["books", "topics", "plans", "quiz", "questions", "talks"]) {
+for (const name of ["books", "topics", "journey", "plans", "quiz", "questions", "talks"]) {
   files.set(`${name}.ts`, NOTICE + readFileSync(path.join(root, `src/content/${name}.ts`), "utf8").replaceAll("\r\n", "\n"));
 }
 

@@ -61,7 +61,7 @@ export default function TodayScreen() {
           </>
         )}
       </View>
-      {(rest || !next) && <Row title="Versículo de hoy" detail={formatRef(daily.step.ref)} onPress={() => router.push({ pathname: "/historia", params: daily.step.story })} />}
+      {(rest || !next) && <Row title="Versículo de hoy" detail={formatRef(daily.step.ref)} onPress={() => router.push({ pathname: "/historia", params: { dia: daily.step.key } })} />}
     </TabScreen>
   );
 }

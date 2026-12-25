@@ -3,7 +3,8 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useScale } from "@/lib/access";
 import { formatRef } from "@/lib/bible";
-import { pictureHeight, type Page, type Shot } from "@/lib/story";
+import type { Shot } from "@/lib/shots";
+import { pictureHeight, stripHeight, type Page } from "@/lib/story";
 import { useVoice } from "@/lib/use-voice";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
 import { Bar } from "./bar";
@@ -49,17 +50,19 @@ type Props = Omit<HeadProps, "action"> & {
   /** Cambia con cada tarjeta, para empezar arriba. */
   id: string;
   shot?: Shot;
+  /** El cuadro como franja, para dejar sitio a la lectura. */
+  strip?: boolean;
   /** Lo que se puede escuchar. */
   speech?: string;
   foot: ReactNode; children: ReactNode;
 };
 
 /** Una tarjeta: el cuadro arriba, el texto debajo sobre fondo liso y los botones al final. Nada avanza solo. */
-export function CardFrame({ id, place, value, onClose, shot, speech = "", foot, children }: Props) {
+export function CardFrame({ id, place, value, onClose, shot, strip, speech = "", foot, children }: Props) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
-  const picture = pictureHeight(height, useScale());
+  const picture = (strip ? stripHeight : pictureHeight)(height, useScale());
   const voice = useVoice(speech);
   return (
     <View style={[styles.fill, { backgroundColor: theme.page, paddingTop: insets.top }]}>

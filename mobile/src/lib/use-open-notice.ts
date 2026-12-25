@@ -1,7 +1,7 @@
 import * as Notifications from "expo-notifications";
 import { router } from "expo-router";
 import { useEffect, useEffectEvent } from "react";
-import { stepByKey } from "./profiles";
+import { stepByKey } from "./steps";
 import { useDaily } from "./use-daily";
 import { useRoute } from "./use-route";
 
@@ -14,7 +14,7 @@ export function useOpenNotice() {
     if (next && !today && !daily.read) return router.push({ pathname: "/sesion", params: { verso: "1" } });
     // Con el día hecho o el viaje terminado queda releer el versículo.
     const step = stepByKey(key);
-    if (step) router.push({ pathname: "/historia", params: step.story });
+    if (step) router.push({ pathname: "/historia", params: { dia: step.key } });
   });
   useEffect(() => {
     const key = response?.notification.request.content.data?.versiculo;

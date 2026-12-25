@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent } from "react";
 import { dailyOn, dailyOrder, planNotices, type Daily } from "./daily";
 import { daysBetween } from "./dates";
 import { createStore, useStore } from "./local";
-import { stepByKey } from "./profiles";
+import { stepByKey } from "./steps";
 import { useDay, useNeedsQuiz, useReader } from "./reader";
 import { syncReminders } from "./reminders";
 import { useIsDone } from "./use-plan-days";

@@ -20,7 +20,7 @@ clave se puede usar el simulador que explica el README de la raíz.
 |---|---|
 | `npx expo start` | Arranca la app en desarrollo |
 | `npm run typecheck` y `npm run lint` | Comprobaciones |
-| `npm run sync` | Copia temas, planes, quiz, preguntas y Biblia desde el servidor. Úsalo si cambias `src/content` en la raíz |
+| `npm run sync` | Copia el viaje, temas, planes, quiz, preguntas y Biblia desde el servidor. Úsalo si cambias `src/content` en la raíz |
 | `npm run test:mobile` (en la raíz) | Pruebas de la lógica de la app |
 | `node mobile/scripts/icons.mjs` (en la raíz) | Copia los iconos desde `marca/logos/iconos` |
 
@@ -46,11 +46,11 @@ Pensado para mayores de 40 años. Reglas que cumplen todas las pantallas:
 Cuatro pestañas para todo el mundo, y «Tú» arriba a la derecha:
 
 - **Hoy.** Una tarjeta y un botón: «Empezar». Abre la sesión ([sesion.tsx](src/app/sesion.tsx)): versículo, para situarte, lectura, qué significa, hablarlo y para llevarte. Las tarjetas las decide [cards.ts](src/lib/cards.ts) y se retoma donde se dejó.
-- **Viaje.** Cuánto se lleva y todas las partes, con sus etapas en Hecho, Ahora o Pendiente ([route.ts](src/lib/route.ts)). Cualquier etapa se puede empezar cuando se quiera. Sin rachas ni premios.
+- **Viaje.** Cuánto se lleva y todas las partes, con sus etapas en Hecho, Ahora o Pendiente ([route.ts](src/lib/route.ts)). Cualquier etapa se puede empezar cuando se quiera. Sin rachas ni premios. Son 90 días: tres según el cuestionario y 87 iguales para todos, escritos en `src/content/journey.ts` (en la raíz), cada uno con su situación, su explicación y su pregunta. Las claves, como `jonas/1`, no se cambian: con ellas se guarda lo leído.
 - **Preguntar.** Escribir una pregunta y volver a las conversaciones anteriores. Cada respuesta enseña de qué versículos sale y dónde no hay acuerdo. Las preguntas propuestas llevan respuesta escrita (`src/content/talks.ts` en la raíz) y no gastan IA.
 - **Biblia.** Los libros y el buscador. Los capítulos se leen página a página, con voz opcional.
 
-**Los cuadros ponen el color.** Son pintura clásica en dominio público (`src/lib/art.ts`). La interfaz es blanca o negra, con un solo rojo (`src/theme/colors.ts`); los errores van en granate para no confundirse con el botón principal. Manual en `marca/`.
+**Los cuadros ponen el color.** Son pintura clásica en dominio público (`src/lib/art.ts`), con el encuadre de cada día en `src/lib/shots.ts`. La interfaz es blanca o negra, con un solo rojo (`src/theme/colors.ts`); los errores van en granate para no confundirse con el botón principal. Manual en `marca/`.
 
 ## Decisiones
 

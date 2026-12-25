@@ -68,7 +68,7 @@ function Reader({ story }: { story: Story }) {
   return (
     <CardFrame
       id={String(index)} place={pages.length > 1 ? `${story.title}, página ${index + 1} de ${pages.length}` : story.title} value={(index + 1) / pages.length} onClose={close}
-      shot={page.shot} speech={page.verses.map((v) => v.text).join(" ")}
+      strip={pages.length > 1} shot={page.shot} speech={page.verses.map((v) => v.text).join(" ")}
       foot={<CardFoot next={index === pages.length - 1 ? "Terminar" : "Siguiente"} onNext={() => { if (pages[index + 1]) setAt(pages[index + 1].ref); else finish(); }} onBack={index > 0 ? () => setAt(pages[index - 1].ref) : undefined} />}
     >
       <Passage page={page} index={index} count={1} />

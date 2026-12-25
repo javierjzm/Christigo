@@ -79,12 +79,6 @@ export const PLANS: Plan[] = [
   },
 ];
 
-/** Historias de la app móvil y sus partes. Aquí solo se necesita para anotar el avance. */
-export const STORY_PARTS: Record<string, number> = { jonas: 4, "historia-rut": 4, hijo: 1, babel: 1, salmo8: 1, lirios: 1, daniel: 1, jose: 5, pedro: 5, jeremias: 5 };
-
-/** Etapas que se pueden añadir al camino: los planes y las historias. */
-export const STAGE_IDS = [...Object.keys(STORY_PARTS), ...PLANS.map((p) => p.id)];
-
 /** Preguntas que contesta la IA cada día. Toda la IA es de Premium. */
 export const MESSAGES_PER_DAY = 50;
 

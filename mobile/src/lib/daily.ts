@@ -1,7 +1,7 @@
 import { TOPICS, type Topic } from "@/data/topics";
 import { formatRef } from "./bible";
 import { addDays, daysBetween } from "./dates";
-import { stepByKey } from "./profiles";
+import { stepByKey } from "./steps";
 import { excerpt } from "./story";
 
 /** El versículo que toca: su clave, como "calma/4", desde qué día y cuándo se leyó. */

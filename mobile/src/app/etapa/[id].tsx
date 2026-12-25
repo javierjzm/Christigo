@@ -5,7 +5,7 @@ import { Button } from "@/components/button";
 import { Hero } from "@/components/hero";
 import { Icon } from "@/components/icon";
 import { Txt } from "@/components/text";
-import { stepDetail } from "@/lib/profiles";
+import { stepDetail } from "@/lib/steps";
 import { placeOf, type Stage } from "@/lib/route";
 import { useChosen, useRoute } from "@/lib/use-route";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";

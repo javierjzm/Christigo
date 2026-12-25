@@ -1,6 +1,7 @@
 import { and, count, desc, eq, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
-import { PLANS, planById, STAGE_IDS, STORY_PARTS } from "@/content/plans";
+import { STAGE_IDS, STORY_PARTS } from "@/content/journey";
+import { PLANS, planById } from "@/content/plans";
 import { hasAnswers, readAnswers } from "@/content/quiz";
 import { TOPIC_IDS, topicById } from "@/content/topics";
 import { getDb } from "@/db";

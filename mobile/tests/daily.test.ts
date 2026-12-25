@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { TOPICS } from "@/data/topics";
 import { dailyOn, dailyOrder, noticeText, planNotices, type Daily } from "@/lib/daily";
-import { stepByKey } from "@/lib/profiles";
+import { stepByKey } from "@/lib/steps";
 
 const none = () => false;
 const order = dailyOrder(["calma", "perdon"], ["calma/1", "perdon/1", "calma/2"]);

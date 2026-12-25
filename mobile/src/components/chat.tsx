@@ -20,7 +20,7 @@ import { TALKS } from "@/data/talks";
 import { announce, useBigText } from "@/lib/access";
 import { artOf } from "@/lib/art";
 import { formatRef } from "@/lib/bible";
-import { stepByKey } from "@/lib/profiles";
+import { stepByKey } from "@/lib/steps";
 import { useMe, usePremium } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
 import { useTextSize } from "@/lib/reading-prefs";
@@ -58,15 +58,15 @@ type Props = {
   bottom?: number;
 };
 
-/** Hasta tres preguntas sobre una lectura que aún no se han hecho, sin las primeras "skip", ya contestadas. Las escritas van delante. */
-export function useStepIdeas(step: string | null | undefined, skip = 0): Idea[] {
+/** Preguntas sobre una lectura que aún no se han hecho, "most" como mucho. Las escritas van delante. */
+export function useStepIdeas(step: string | null | undefined, most = 3): Idea[] {
   const talk = useTalk();
   if (!step) return [];
   const used = talk.items.flatMap((i) => (i.kind === "step" && i.step === step ? i.n : []));
-  const written = (TALKS[step] ?? []).flatMap((line, n) => (n < skip || used.includes(n) ? [] : { text: line.q, go: () => talk.askStep(step, n) }));
+  const written = (TALKS[step] ?? []).flatMap((line, n) => (used.includes(n) ? [] : { text: line.q, go: () => talk.askStep(step, n) }));
   // Estas las contesta la IA.
   const open = OPENERS.filter((text) => !talk.items.some((i) => i.kind === "me" && i.text === text)).map((text) => ({ text, go: () => { talk.begin(step); talk.ask(text, stepByKey(step)?.ref); } }));
-  return [...written, ...open].slice(0, 3 - skip);
+  return [...written, ...open].slice(0, most);
 }
 
 /** Preguntas con respuesta escrita que aún no se han hecho, primero las de sus temas. */
@@ -145,7 +145,7 @@ export function Chat({ head, intro, starts, startsTitle, inStep = false, below: 
     talk.ask(draft);
     setDraft("");
   };
-  const ofStep = useStepIdeas(talk.topic, inStep ? 1 : 0);
+  const ofStep = useStepIdeas(talk.topic, inStep ? 2 : 3);
   const fontSize = 19 * useTextSize();
   const big = useBigText();
   /** Antes de preguntar nada, el campo es lo primero de la pantalla. */

@@ -1,20 +1,13 @@
-import { planById, STORY_PARTS } from "@/data/plans";
+import { JOURNEY, STORY_PARTS } from "@/data/journey";
+import { planById } from "@/data/plans";
 import type { Answers } from "@/data/quiz";
 import { topicById } from "@/data/topics";
-import { TOPIC_ART, type ArtId } from "./art";
-import { profileById, stepByKey, stepsOf, topicStep, type Step } from "./profiles";
+import { STAGE_ART, TOPIC_ART, type ArtId } from "./art";
+import { stepByKey, type Step } from "./steps";
 
 export type Stage = { id: string; name: string; why: string; art: ArtId; steps: Step[] };
 /** Parte del viaje, con sus etapas en el orden de la Biblia. */
 export type Part = { id: string; name: string; about: string; stages: Stage[] };
-
-const PARTS: { id: string; name: string; about: string; stages: string[] }[] = [
-  { id: "comienzos", name: "Los comienzos", about: "La torre de Babel y la historia de José, vendido por sus hermanos.", stages: ["babel", "jose"] },
-  { id: "reyes", name: "Reyes y profetas", about: "Rut, Jeremías, Daniel y Jonás: gente corriente en tiempos difíciles.", stages: ["historia-rut", "jeremias", "daniel", "jonas"] },
-  { id: "poemas", name: "Poemas y consejos", about: "Los salmos más leídos y consejos sobre cómo hablarnos.", stages: ["salmos", "palabras"] },
-  { id: "jesus", name: "Jesús", about: "El Sermón del monte y las historias que contaba.", stages: ["monte", "parabolas"] },
-  { id: "primeros", name: "Los primeros", about: "Pedro, de pescador a uno de los primeros cristianos.", stages: ["pedro"] },
-];
 
 /** Por qué parte se empieza según lo que más apetece leer. */
 const FIRST: Record<NonNullable<Answers["interest"]>, string> = {
@@ -27,7 +20,7 @@ const SAME: Record<string, string[]> = {
   "historia-rut/1": ["rut/1", "rut/2"], "historia-rut/2": ["rut/3", "rut/4"], "historia-rut/3": ["rut/5"], "historia-rut/4": ["rut/6", "rut/7"],
 };
 /** Etapas que ya no están en el viaje y la que ocupa su lugar. */
-const MOVED: Record<string, string> = { rut: "historia-rut", salmo8: "salmos", lirios: "monte", hijo: "parabolas" };
+const MOVED: Record<string, string> = { rut: "historia-rut", salmo8: "salmos", lirios: "monte", hijo: "parabolas", palabras: "proverbios" };
 
 type Done = (key: string) => boolean;
 /** Cuenta también lo leído en etapas que repetían lo mismo. */
@@ -43,7 +36,7 @@ function start(answers: Answers, topics: string[], begun: string[]): Stage {
   const wanted = topics.filter((t) => topicById(t));
   const ids = wanted.length ? wanted : [topicFor(answers)];
   const kept = begun.flatMap((key) => stepByKey(key) ?? []);
-  const steps = kept.length === 3 ? kept : [0, 1, 2].flatMap((i) => topicStep(ids[i % ids.length], Math.floor(i / ids.length)) ?? []);
+  const steps = kept.length === 3 ? kept : [0, 1, 2].flatMap((i) => stepByKey(`${ids[i % ids.length]}/${Math.floor(i / ids.length) + 1}`) ?? []);
   const from = [...new Set(steps.map((s) => s.key.split("/")[0]))];
   return {
     id: "inicio", name: "Primeros pasos", art: TOPIC_ART[from[0]],
@@ -52,17 +45,18 @@ function start(answers: Answers, topics: string[], begun: string[]): Stage {
   };
 }
 
-const stageOf = (id: string): Stage => {
-  const p = profileById(id)!;
-  return { id, name: p.name, why: p.about, art: p.art, steps: stepsOf(id) };
-};
+/** Las partes de la Biblia son iguales para todo el mundo: se preparan una vez. */
+const PARTS: Part[] = JOURNEY.map((part) => ({
+  ...part,
+  stages: part.stages.map((s) => ({ id: s.id, name: s.name, why: s.about, art: STAGE_ART[s.id], steps: s.days.map((d) => stepByKey(d.key)!) })),
+}));
 
 /** El viaje entero, en el orden en que se enseña. */
 export function buildJourney(answers: Answers, topics: string[], begun: string[] = []): Part[] {
   const first = start(answers, topics, begun);
   return [
     { id: "inicio", name: "Para empezar", about: first.why, stages: [first] },
-    ...PARTS.map((part) => ({ ...part, stages: part.stages.map(stageOf) })),
+    ...PARTS,
   ];
 }
 

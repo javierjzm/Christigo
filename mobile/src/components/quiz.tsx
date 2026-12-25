@@ -9,7 +9,7 @@ import { topicById, TOPICS } from "@/data/topics";
 import { focusOn, useScreenReader } from "@/lib/access";
 import { TOPIC_ART, type ArtId } from "@/lib/art";
 import { formatRef } from "@/lib/bible";
-import { stepDetail } from "@/lib/profiles";
+import { stepDetail } from "@/lib/steps";
 import { buildJourney, inOrder, placeOf } from "@/lib/route";
 import { excerpt } from "@/lib/story";
 import { preview } from "@/lib/quiz-preview";

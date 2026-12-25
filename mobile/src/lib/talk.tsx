@@ -3,7 +3,7 @@ import { createContext, use, useCallback, useEffect, useRef, useState, type Reac
 import { questionById } from "@/data/questions";
 import { TALKS } from "@/data/talks";
 import { chatStream } from "./chat-stream";
-import { stepByKey } from "./profiles";
+import { stepByKey } from "./steps";
 import { fetchConversation, useMe, type Conversation, type Me } from "./queries";
 import { useReader } from "./reader";
 import { ServerError } from "./server";

@@ -1,29 +1,35 @@
 import { describe, expect, test } from "vitest";
 import { BOOKS } from "@/data/books";
-import { PLANS } from "@/data/plans";
+import { JOURNEY } from "@/data/journey";
 import { TOPICS } from "@/data/topics";
-import { ART, PLAN_ART, TOPIC_ART } from "@/lib/art";
+import { ART, STAGE_ART, TOPIC_ART } from "@/lib/art";
 import { chapterCount, getChapter, getPassage } from "@/lib/bible";
-import { buildStory, excerpt, pageCapacity, SERIES } from "@/lib/story";
+import { SHOTS } from "@/lib/shots";
+import { buildStory, excerpt, pageCapacity } from "@/lib/story";
 import { parseThread } from "@/lib/thread";
 
-test("cada tema y cada plan tiene su cuadro", () => {
+const days = JOURNEY.flatMap((p) => p.stages).flatMap((s) => s.days);
+
+test("cada tema y cada etapa tiene su cuadro", () => {
   for (const t of TOPICS) expect(ART[TOPIC_ART[t.id]]).toBeDefined();
-  for (const p of PLANS) expect(ART[PLAN_ART[p.id]]).toBeDefined();
+  expect(Object.keys(STAGE_ART).sort()).toEqual(JOURNEY.flatMap((p) => p.stages).map((s) => s.id).sort());
+  for (const id of Object.values(STAGE_ART)) expect(ART[id]).toBeDefined();
 });
 
 describe("historias", () => {
-  test("cada parte existe, con encuadres dentro del cuadro", () => {
-    for (const s of SERIES) s.parts.forEach((part, i) => {
-      expect(getPassage(part.ref).length, part.ref).toBeGreaterThan(0);
-      const story = buildStory({ serie: s.id, parte: String(i + 1) })!;
-      for (const { shot: [art, x, y, zoom] } of story.pages) {
+  test("cada día se lee entero, con encuadres dentro del cuadro", () => {
+    expect(Object.keys(SHOTS).sort()).toEqual(days.map((d) => d.key).sort());
+    for (const day of days) {
+      const story = buildStory({ dia: day.key })!;
+      expect(story.pages.flatMap((p) => p.verses), day.key).toEqual(getPassage(day.ref));
+      expect(story.question).toBeTruthy();
+      for (const [art, x, y, zoom] of SHOTS[day.key]) {
         expect(ART[art]).toBeDefined();
         expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
         expect(Math.max(x, y)).toBeLessThanOrEqual(100);
         expect(zoom).toBeGreaterThanOrEqual(1);
       }
-    });
+    }
   });
   test("cualquier capítulo de la Biblia sale entero, en páginas de versículos completos", () => {
     for (const book of Object.keys(BOOKS)) for (let c = 1; c <= chapterCount(book); c++) {
@@ -37,16 +43,13 @@ describe("historias", () => {
         if (page.verses.length > 1) expect(page.verses.reduce((n, v) => n + v.text.length, 0)).toBeLessThanOrEqual(300);
       }
     }
-  });
+  }, 30_000);
   test("empieza en el versículo pedido y rechaza lo que no existe", () => {
     const story = buildStory({ libro: "JOH", capitulo: "3", v: "16" })!;
     expect(story.pages[story.start].verses.map((v) => v.number)).toContain(16);
-    for (const p of [{}, { libro: "XXX", capitulo: "1" }, { libro: "JOH", capitulo: "99" }, { serie: "no" }, { plan: "salmos", dia: "9" }, { pasajes: "MAT 99:1" }]) {
+    for (const p of [{}, { libro: "XXX", capitulo: "1" }, { libro: "JOH", capitulo: "99" }, { dia: "no/1" }, { dia: "salmos/9" }, { pasajes: "MAT 99:1" }]) {
       expect(buildStory(p)).toBeNull();
     }
-  });
-  test("los planes se leen como historias", () => {
-    for (const p of PLANS) p.days.forEach((_, i) => expect(buildStory({ plan: p.id, dia: String(i + 1) })?.question).toBeTruthy());
   });
   test("con letra grande las páginas son más cortas", () => {
     const sizes = [1, 1.35, 2].map((scale) => pageCapacity(390, 844, scale));

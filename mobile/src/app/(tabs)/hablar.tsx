@@ -14,7 +14,7 @@ import { QUESTIONS } from "@/data/questions";
 import { formatRef } from "@/lib/bible";
 import { relativeDay } from "@/lib/dates";
 import { PRICE } from "@/lib/offer";
-import { stepByKey } from "@/lib/profiles";
+import { stepByKey } from "@/lib/steps";
 import { useConversations, useMe, usePremium } from "@/lib/queries";
 import { useReader } from "@/lib/reader";
 import { useTalk } from "@/lib/talk";

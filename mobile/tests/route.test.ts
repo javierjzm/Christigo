@@ -1,12 +1,14 @@
 import { describe, expect, test } from "vitest";
-import { PLANS, STAGE_IDS, STORY_PARTS } from "@/data/plans";
+import { JOURNEY, STAGE_IDS, STORY_PARTS } from "@/data/journey";
+import { PLANS } from "@/data/plans";
 import { options, type Answers } from "@/data/quiz";
 import { TALKS } from "@/data/talks";
 import { TOPICS } from "@/data/topics";
-import { cardsOf } from "@/lib/cards";
-import { PROFILES, stepByKey, stepsOf } from "@/lib/profiles";
+import { getPassage } from "@/lib/bible";
+import { cardsOf, dayMinutes, paragraphs } from "@/lib/cards";
+import { minutesOf, stepByKey, type Step } from "@/lib/steps";
 import { buildJourney, inOrder, isWhole, missingInAccount, pending, placeOf, withSame, type Part } from "@/lib/route";
-import { buildStory, SERIES } from "@/lib/story";
+import { buildStory } from "@/lib/story";
 
 const readers: [Answers, string[]][] = [
   ...options("interest").map((o) => [{ interest: o.id }, []] as unknown as [Answers, string[]]),
@@ -15,6 +17,7 @@ const readers: [Answers, string[]][] = [
 ];
 
 const keysOf = (parts: Part[]) => parts.flatMap((p) => p.stages).flatMap((s) => s.steps).map((s) => s.key);
+const days = JOURNEY.flatMap((p) => p.stages).flatMap((s) => s.days);
 const first = (parts: Part[]) => parts[0].stages[0];
 
 describe("viaje", () => {
@@ -26,16 +29,38 @@ describe("viaje", () => {
     }
   });
   test("cada día se abre, se anota con su clave, cabe en ocho minutos y tiene explicación", () => {
-    const all = [...PROFILES.flatMap((p) => stepsOf(p.id)), ...readers.flatMap(([a, t]) => first(buildJourney(a, t)).steps)];
+    const all: Step[] = [...days.map((d) => stepByKey(d.key)!), ...readers.flatMap(([a, t]) => first(buildJourney(a, t)).steps)];
     for (const s of all) {
-      expect(buildStory(s.story)?.done, s.key).toEqual({ kind: "step", key: s.key });
+      expect(buildStory({ dia: s.key })?.done, s.key).toEqual({ kind: "step", key: s.key });
       expect(stepByKey(s.key)?.ref).toBe(s.ref);
-      expect(s.minutes).toBeGreaterThan(0);
-      expect(s.minutes, s.key).toBeLessThanOrEqual(6);
+      expect(minutesOf(s), s.key).toBeLessThanOrEqual(6);
+      expect(dayMinutes(s, true), s.key).toBeLessThanOrEqual(8);
       expect(TALKS[s.key]?.length, s.key).toBeGreaterThanOrEqual(2);
+      expect([s.note, s.why, s.meaning, s.question].every(Boolean), s.key).toBe(true);
     }
     for (const key of Object.keys(TALKS)) expect(stepByKey(key), key).toBeDefined();
-    for (const p of PROFILES) expect(new Set(stepsOf(p.id).map((s) => s.title)).size, p.id).toBe(stepsOf(p.id).length);
+    expect(new Set(days.map((d) => d.title)).size).toBe(days.length);
+  });
+  test("son noventa días con cualquier respuesta, y cada clave dice su etapa", () => {
+    for (const [answers, topics] of readers) expect(new Set(keysOf(buildJourney(answers, topics))).size).toBe(90);
+    // Los proverbios conservan la clave del plan del que salieron.
+    for (const s of JOURNEY.flatMap((p) => p.stages)) for (const d of s.days) expect(d.key.split("/")[0], d.key).toBe(s.id === "proverbios" ? "palabras" : s.id);
+  });
+  test("la explicación cabe en su tarjeta y solo cita lo que dice el pasaje", () => {
+    // Sin tildes: la traducción escribe "éste" donde hoy va "este".
+    const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const topicDays = TOPICS.flatMap((t) => [1, 2, 3].map((n) => stepByKey(`${t.id}/${n}`)!));
+    for (const s of [...days.map((d) => stepByKey(d.key)!), ...topicDays]) {
+      const words = s.meaning!.split(/\s+/).length;
+      expect(words, s.key).toBeGreaterThanOrEqual(80);
+      expect(words, s.key).toBeLessThanOrEqual(125);
+      expect(s.why!.length, s.key).toBeLessThanOrEqual(62);
+      const parts = paragraphs(s.meaning!);
+      expect(parts.join(" "), s.key).toBe(s.meaning);
+      expect(Math.min(...parts.map((p) => p.length)) / s.meaning!.length, s.key).toBeGreaterThan(0.25);
+      const passage = plain(getPassage(s.ref).map((v) => v.text).join(" "));
+      for (const [, quote] of `${s.why} ${s.meaning}`.matchAll(/«([^»]+)»/g)) expect(passage, `${s.key}: ${quote}`).toContain(plain(quote));
+    }
   });
   test("no repite ninguna lectura ni ningún pasaje entero", () => {
     const parts = buildJourney({}, []);
@@ -74,12 +99,13 @@ describe("viaje", () => {
       expect(stages[0].id).toBe("inicio");
       expect([...stages].map((s) => s.id).sort()).toEqual(bible.map((s) => s.id).sort());
     }
-    expect(inOrder(parts, [], "jesus")[1].id).toBe("monte");
+    expect(inOrder(parts, [], "jesus")[1].id).toBe("nacimiento");
   });
   test("la etapa pedida pasa delante, y una retirada lleva a la que la sustituye", () => {
     const parts = buildJourney({}, []);
     expect(inOrder(parts, ["jonas", "no-existe", "monte"]).slice(0, 3).map((s) => s.id)).toEqual(["jonas", "monte", "inicio"]);
     expect(inOrder(parts, ["rut", "historia-rut"]).slice(0, 2).map((s) => s.id)).toEqual(["historia-rut", "inicio"]);
+    expect(inOrder(parts, ["palabras"])[0].id).toBe("proverbios");
     expect(placeOf(parts, "jonas/2")).toMatchObject({ part: { id: "reyes" }, stage: { id: "jonas" } });
     expect(placeOf(parts, "rut/1")).toBeNull();
   });
@@ -129,9 +155,13 @@ describe("cuenta", () => {
     expect(missingInAccount(parts, { jonas: [1, 2], monte: [3] }, ["calma"])).toEqual([{ plan: "calma", day: 1 }]);
   });
   test("el servidor conoce las partes de cada historia y ninguna se confunde con un plan o un tema", () => {
-    expect(STORY_PARTS).toEqual(Object.fromEntries(SERIES.map((s) => [s.id, s.parts.length])));
-    expect([...STAGE_IDS].sort()).toEqual(PROFILES.map((p) => p.id).sort());
-    const ids = [...PLANS, ...TOPICS, ...SERIES].map((x) => x.id);
-    expect(new Set(ids).size).toBe(ids.length);
+    const plans = new Set(PLANS.map((p) => p.id));
+    for (const { key } of days) {
+      const [id, n] = key.split("/");
+      expect(plans.has(id) || STORY_PARTS[id] >= Number(n), key).toBe(true);
+      expect(missingInAccount([key], {}, []), key).toEqual([{ plan: id, day: Number(n) }]);
+    }
+    expect([...STAGE_IDS]).toEqual(expect.arrayContaining(JOURNEY.flatMap((p) => p.stages).map((s) => s.id)));
+    for (const t of TOPICS) expect(plans.has(t.id) || Object.hasOwn(STORY_PARTS, t.id), t.id).toBe(false);
   });
 });

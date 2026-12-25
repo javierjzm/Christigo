@@ -114,6 +114,167 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Por qué una lámpara a los pies?", "Las lámparas de aceite daban poca luz. Servían para ver dónde se pisaba, no para iluminar todo el camino. La imagen encaja con decidir solo el paso siguiente."],
   ),
 
+  "creacion/1": t(
+    ["¿Son días de veinticuatro horas?", "No hay acuerdo. Algunas personas lo entienden así. Otras leen los días como etapas largas o como la forma de ordenar el poema. En el texto hay mañana y tarde antes de que exista el sol."],
+    ["¿Contradice a la ciencia?", "Depende de cómo se lea. Muchas iglesias dicen que el relato habla del sentido del mundo y la ciencia, de cómo se formó. Hay grupos cristianos que sí lo toman como una descripción literal."],
+  ),
+  "creacion/2": t(
+    ["¿Era una manzana?", "El texto solo dice «fruto». La manzana viene de los cuadros y quizá de un juego de palabras en latín, donde «malum» significa manzana y también mal."],
+    ["¿La serpiente es el diablo?", "Aquí solo se dice que es un animal astuto. Más tarde, la tradición judía y la cristiana la relacionaron con el diablo, y el Apocalipsis une las dos imágenes."],
+  ),
+  "noe/1": t(
+    ["¿Hubo un diluvio de verdad?", "No hay pruebas de una inundación de todo el planeta. Otros pueblos de Mesopotamia contaban historias muy parecidas, como la de Gilgamesh, y puede que recuerden grandes crecidas de los ríos."],
+    ["¿Por qué manda Dios algo así?", "El relato dice que la tierra estaba llena de violencia. Es una pregunta que incomoda a muchos lectores, también creyentes. El propio texto acaba con Dios decidiendo que no volverá a hacerlo."],
+  ),
+  "noe/2": t(
+    ["¿Qué es un pacto en la Biblia?", "Un compromiso serio entre dos partes, a menudo con una señal que lo recuerda. Este es el primero que se explica con detalle. Después vendrán otros, con Abraham y con todo el pueblo."],
+    ["¿Por qué incluye a los animales?", "El texto lo repite varias veces: el pacto es con «toda alma viviente». Hay quien ve ahí una razón para cuidar de la naturaleza y no pensar solo en las personas."],
+  ),
+  "abraham/1": t(
+    ["¿Por qué es tan importante Abraham?", "Judíos, cristianos y musulmanes lo consideran padre de su fe. Por eso a veces se habla de las religiones de Abraham. Los tres recuerdan su confianza."],
+    ["¿Existió Abraham?", "No se ha encontrado ninguna prueba fuera de la Biblia. Unos estudiosos piensan que el relato guarda recuerdos muy antiguos, y otros, que se escribió mucho después para explicar el origen del pueblo."],
+  ),
+  "abraham/2": t(
+    ["¿Quiénes eran los tres visitantes?", "El texto pasa de tres hombres a hablar de Jehová, sin aclararlo. Suelen entenderse como Dios acompañado de dos ángeles. Algunos cristianos vieron en ellos una imagen de la Trinidad."],
+    ["¿Por qué tanta comida?", "La hospitalidad era casi sagrada, porque en el desierto nadie sobrevivía solo. Abraham ofrece un bocado y sirve pan, carne, leche y manteca. Ofrecer poco y dar mucho era señal de buena educación."],
+  ),
+  "jacob/1": t(
+    ["¿Era una escalera de mano?", "La palabra hebrea solo sale aquí y no se sabe bien qué describe. Puede ser una escalinata, como la de las torres de los templos de Mesopotamia, por donde se pensaba que bajaban los dioses."],
+    ["¿Por qué echa aceite en la piedra?", "Era una forma de señalar que aquel sitio era especial. La piedra de la almohada se convierte en un recuerdo para quien pase después."],
+  ),
+  "jacob/2": t(
+    ["¿Qué le había hecho a Esaú?", "Primero le cambió sus derechos de hijo mayor por un plato de comida. Después se hizo pasar por él ante su padre, que era ciego, para recibir la bendición."],
+    ["¿Por qué se inclina siete veces?", "Así se saludaba a un rey, según cartas antiguas de la zona. Jacob, que se había quedado con el primer puesto, trata ahora a su hermano como a alguien superior."],
+  ),
+  "moises/1": t(
+    ["¿Qué significa el nombre de Moisés?", "El relato lo une a un verbo hebreo que significa sacar. También se parece a una palabra egipcia que quiere decir hijo y que aparece en nombres de faraones, como Tutmosis."],
+    ["¿Por qué el faraón mata a los niños?", "Teme que los israelitas sean muchos y se unan a sus enemigos. Antes lo había intentado con dos parteras, Sifra y Fúa, que lo desobedecieron. De ellas sí se dice el nombre; del faraón, no."],
+  ),
+  "moises/2": t(
+    ["¿Por qué se quita los zapatos?", "Era una señal de respeto ante un lugar santo, y todavía se hace en algunas religiones. El sitio no tenía nada especial: era un trozo de desierto con un arbusto."],
+    ["¿De dónde sale el nombre Jehová?", "En hebreo se escribía con cuatro consonantes, sin vocales, y por respeto se dejó de pronunciar. «Jehová» es una lectura posterior. Muchos estudiosos creen que sonaba como «Yahvé»."],
+  ),
+  "moises/3": t(
+    ["¿Qué mar cruzaron?", "No se sabe. El nombre hebreo puede significar mar de los juncos, y se han propuesto lagos y zonas pantanosas del norte de Egipto, además del mar Rojo."],
+    ["¿Dice algo la historia de Egipto?", "No hay ningún documento egipcio que cuente esta salida. Unos creen que detrás hay un grupo pequeño que escapó, y otros, que el relato se formó mucho más tarde."],
+  ),
+  "desierto/1": t(
+    ["¿Qué era el maná?", "El texto lo describe como algo menudo y redondo. Se ha pensado en la resina dulce de un arbusto del Sinaí, que cae al suelo por la noche. Otros prefieren dejarlo como un milagro."],
+    ["¿Qué es un gomer?", "Una medida de algo más de dos litros. Era la ración de una persona para un día, igual para todos."],
+  ),
+  "desierto/2": t(
+    ["¿Por qué los cuentan de forma distinta?", "El texto no los numera. Católicos y luteranos juntan los dos primeros y separan los últimos. Judíos, ortodoxos y otras iglesias protestantes los reparten de otra manera. El contenido es el mismo."],
+    ["¿Castiga a los hijos por los padres?", "Lo dice con dureza y lo contrasta con una misericordia muchísimo mayor. Otros textos de la Biblia, como Ezequiel 18, afirman que cada persona responde solo de lo suyo."],
+  ),
+  "desierto/3": t(
+    ["¿Por qué un becerro?", "El toro representaba la fuerza en Egipto y en Canaán. Puede que quisieran una imagen de otro dios, o una imagen visible del suyo. Aarón habla de una fiesta «a Jehová», y por eso se discute."],
+    ["¿Dios puede cambiar de idea?", "Aquí se dice que sí, como respuesta a Moisés. Otros pasajes dicen que Dios no se arrepiente como las personas. Unos lo leen como una forma humana de hablar y otros, como una relación de verdad."],
+  ),
+  "jerico/1": t(
+    ["¿Hace bien Rahab en mentir?", "El relato no lo juzga. La mentira salva dos vidas. Se ha debatido durante siglos: hay quien la disculpa por el peligro y quien alaba solo su valentía."],
+    ["¿Qué fue de ella?", "Se quedó a vivir con los israelitas, junto con su familia. Mateo nombra a una Rahab en la lista de antepasados de Jesús, y la mayoría piensa que es la misma."],
+  ),
+  "jerico/2": t(
+    ["¿Qué significa «anatema»?", "Algo reservado por completo a Dios, que nadie podía quedarse. En la guerra significaba destruirlo todo. Era una costumbre que también tenían pueblos vecinos."],
+    ["¿Hay restos de esa muralla?", "Jericó tuvo murallas muy antiguas, y algunas se derrumbaron. La mayoría de los arqueólogos cree que en la época de Josué había allí muy poca gente. Otros discuten esas fechas."],
+  ),
+  "david/1": t(
+    ["¿Qué es ungir?", "Echar aceite en la cabeza para señalar que alguien recibe una misión, sobre todo un rey. De ahí viene la palabra Mesías, que significa ungido. En griego se dice Cristo."],
+    ["¿Por qué tenía miedo Samuel?", "Porque ya había un rey. Nombrar a otro en secreto era traición, y Saúl podía matarlo por ello. Por eso el viaje se presenta como un sacrificio."],
+  ),
+  "david/2": t(
+    ["¿Cuánto medía Goliat?", "Los manuscritos no coinciden. Unos dan casi tres metros, y otros más antiguos, unos dos metros. En los dos casos era altísimo para la época."],
+    ["¿Ocurrió así?", "Es difícil saberlo. Otro pasaje, en el segundo libro de Samuel, dice que a Goliat lo mató un soldado llamado Elhanán. Se han propuesto varias explicaciones, sin acuerdo."],
+  ),
+  "david/3": t(
+    ["¿Qué hacía Saúl en la cueva?", "«Cubrir sus pies» es una forma educada de decir que entró a hacer sus necesidades. El rey más poderoso queda en la situación más indefensa. El relato tiene su humor."],
+    ["¿Qué significa «el ungido de Jehová»?", "El rey, elegido y señalado con aceite. David cree que no le toca a él quitarlo, aunque sabe que será el siguiente. Prefiere esperar."],
+  ),
+  "david/4": t(
+    ["¿Qué fue de Betsabé?", "El texto no cuenta cómo se sintió. David la mandó llamar y ella no podía negarse fácilmente a un rey. Más adelante será la madre de Salomón y tendrá mucho peso en la corte."],
+    ["¿Por qué se castiga a otros por lo que hizo él?", "Es una de las cosas más difíciles del relato. En aquella época la familia se veía como una unidad. Otros textos de la Biblia rechazan que alguien pague por la culpa de otro."],
+  ),
+  "elias/1": t(
+    ["¿Dónde estaba Sarepta?", "En la costa del actual Líbano, fuera de Israel. Era la tierra de la reina Jezabel, que perseguía a Elías. Jesús recuerda este detalle cuando habla en Nazaret."],
+    ["¿No es injusto pedirle su último pan?", "A mucha gente se lo parece. El relato lo presenta como un acto de confianza con una promesa delante. No es una norma para pedir a quien no tiene."],
+  ),
+  "elias/2": t(
+    ["¿Qué es un «silbo apacible»?", "El hebreo es difícil: puede traducirse como una brisa suave, un susurro o el sonido de un silencio fino. Contrasta con el viento, el terremoto y el fuego de antes."],
+    ["¿Tenía depresión?", "No se puede saber de alguien de hace casi tres mil años. El texto describe cansancio, soledad y deseo de morir. Si eso te pasa a ti, busca ayuda hoy mismo: alguien cercano, un médico o el teléfono de emergencias."],
+  ),
+  "ester/1": t(
+    ["¿Por qué querían matar a los judíos?", "Mardoqueo no se inclinaba ante Amán, y este, ofendido, decidió vengarse de todo su pueblo. Ofreció al rey mucha plata a cambio de la orden."],
+    ["¿Por qué no se nombra a Dios?", "No se sabe. Unos creen que se evita a propósito, para que cada cual lo descubra detrás de las casualidades. La versión griega del libro añade oraciones que sí lo nombran."],
+  ),
+  "ester/2": t(
+    ["¿Es una historia real?", "Conoce bien las costumbres de la corte persa, pero no hay otras fuentes que nombren a Ester como reina. Muchos estudiosos lo leen como una novela histórica. Otros defienden que recoge hechos."],
+    ["¿Se salvaron los judíos?", "Sí. La primera orden no se podía anular, así que se dio otra que les permitía defenderse. El final del libro cuenta una lucha con muchos muertos, y esa parte también incomoda a muchos lectores."],
+  ),
+  "eclesiastes/1": t(
+    ["¿Quién escribió Eclesiastés?", "El libro se presenta como obra de un hijo de David, y la tradición pensó en Salomón. Por su lenguaje, la mayoría de los estudiosos cree que se escribió siglos después."],
+    ["¿Por qué habla de «tiempo de aborrecer»?", "Describe lo que ocurre en la vida, no lo que recomienda. El poema pone lo bueno y lo malo en la misma lista para decir que nadie controla del todo su tiempo."],
+  ),
+  "eclesiastes/2": t(
+    ["¿Qué es el «cordón de tres dobleces»?", "Una cuerda hecha con tres hilos trenzados, más resistente que uno solo. Hablaba de dos y acaba en tres: mejor aún con más compañía. En las bodas cristianas, el tercero suele ser Dios."],
+    ["¿Dice que haya que casarse?", "No. Habla de trabajar, viajar y defenderse en compañía. Sirve para cualquier relación en la que las dos personas se ayudan."],
+  ),
+  "job/1": t(
+    ["¿Quién es el acusador?", "En hebreo es «el satán», con artículo: un cargo, algo así como un fiscal en la corte de Dios. La figura del diablo, tal como la conocemos, se formó más tarde."],
+    ["¿Existió Job?", "Unos lo toman como un personaje real. Muchos otros creen que es un relato para pensar sobre el sufrimiento, escrito casi todo en verso. El propio Talmud recoge las dos opiniones."],
+  ),
+  "job/2": t(
+    ["¿Se enfada Dios con Job?", "El tono es fuerte y le recuerda que no lo sabe todo. Pero al final dice que Job ha hablado bien, y no sus amigos, que defendían a Dios culpando a Job."],
+    ["¿Explica el libro por qué se sufre?", "No. Descarta una explicación, la de que siempre sea un castigo, y no pone otra en su lugar. Para unos es honesto, y para otros, frustrante."],
+  ),
+  "nacimiento/1": t(
+    ["¿Nació el 25 de diciembre?", "La Biblia no da la fecha. Ese día se fijó en Roma en el siglo cuarto. Se ha relacionado con las fiestas del solsticio de invierno y también con cálculos cristianos anteriores."],
+    ["¿Por qué no había sitio?", "La palabra traducida por «mesón» puede significar también la habitación de invitados de una casa. En ese caso, estarían en la parte de abajo, donde se guardaban los animales."],
+  ),
+  "nacimiento/2": t(
+    ["¿Cuántos eran los magos?", "No lo dice. Se pensó en tres por los tres regalos, y los nombres de Melchor, Gaspar y Baltasar aparecen siglos después. En algunas iglesias de Oriente hablan de doce."],
+    ["¿Qué era la estrella?", "Se han propuesto un cometa, una explosión estelar o una unión de planetas. El relato dice que se mueve y se para sobre una casa, así que muchos la entienden como una señal y no como un astro normal."],
+  ),
+  "milagros/1": t(
+    ["¿Hay tormentas así en ese lago?", "Sí. El lago de Galilea está muy por debajo del nivel del mar y rodeado de montes. El viento baja de golpe y levanta olas en poco tiempo."],
+    ["¿Les riñe por tener miedo?", "Les pregunta, y puede sonar a riña. Lo hace después de calmar el mar, no antes. Primero los pone a salvo y luego hablan."],
+  ),
+  "milagros/2": t(
+    ["¿Por qué era impura?", "La ley de entonces consideraba impura a una mujer mientras sangraba. No era un pecado, pero limitaba el contacto y la entrada al templo. A ella le duraba ya doce años."],
+    ["¿Dice que quien no se cura no tiene fe?", "No. Habla de esta mujer. La Biblia cuenta también de personas con mucha fe que siguieron enfermas, como Pablo. Usar esta frase para culpar a un enfermo es hacerle daño."],
+  ),
+  "pasion/1": t(
+    ["¿Por qué Juan no cuenta el pan y el vino?", "Los otros evangelios lo cuentan en esa cena. Juan pone en su lugar el lavado de pies, y había hablado del pan en el capítulo 6. Quizá daba lo otro por conocido."],
+    ["¿Se sigue haciendo?", "Sí. En muchas iglesias se lavan los pies a varias personas el Jueves Santo. Algunas comunidades lo hacen más a menudo."],
+  ),
+  "pasion/2": t(
+    ["¿Qué es «este vaso»?", "Una copa, imagen de algo que hay que beber aunque sea amargo. En los profetas aparece como símbolo de sufrimiento. Jesús pide que se la aparten."],
+    ["¿Qué significa Getsemaní?", "Prensa de aceite. Era un lugar con olivos junto a Jerusalén. Hoy se enseña allí un huerto con árboles muy viejos, aunque no de aquella época."],
+  ),
+  "pasion/3": t(
+    ["¿Por qué mataron a Jesús?", "Lo condenó el gobernador romano, y el cartel decía rey de los judíos: una acusación política. Los evangelios cuentan que lo entregaron dirigentes del templo. Culpar de ello al pueblo judío ha causado un daño enorme y es falso."],
+    ["¿Están todas las frases en todos los manuscritos?", "Algunos manuscritos antiguos de Lucas no tienen «Padre, perdónalos». Otros muchos sí. Los estudiosos discuten si se añadió o se quitó."],
+  ),
+  "pasion/4": t(
+    ["¿Era María Magdalena una prostituta?", "Los evangelios no lo dicen. La confundieron con otra mujer en un sermón famoso del siglo sexto. Aquí es la primera testigo, y la Iglesia la ha llamado apóstol de los apóstoles."],
+    ["¿Por qué le dice «No me toques»?", "También se puede traducir como suéltame o no me retengas. Parece que María lo está abrazando. Le pide que no se quede ahí, porque tiene algo que contar a los demás."],
+  ),
+  "hechos/1": t(
+    ["¿Qué era Pentecostés antes de esto?", "Una fiesta judía, cincuenta días después de la Pascua. Celebraba la cosecha y, con el tiempo, la entrega de la ley en el Sinaí. Por eso había tanta gente de fuera."],
+    ["¿Hablaban otros idiomas o los entendían?", "El texto dice las dos cosas: ellos hablan en otras lenguas y cada uno oye la suya. No aclara cómo. Lo que subraya es que nadie queda fuera."],
+  ),
+  "hechos/2": t(
+    ["¿Le cambió Jesús el nombre a Pablo?", "No. Tenía los dos: Saulo entre los judíos y Pablo entre los romanos. El libro de los Hechos empieza a llamarlo Pablo más adelante, cuando viaja por otros países."],
+    ["¿Qué es «dar coces contra el aguijón»?", "Un refrán de campo. El aguijón era el palo con punta para guiar a los bueyes: si el animal le daba una patada, se hacía daño él solo."],
+  ),
+  "cartas/1": t(
+    ["¿Qué es un «címbalo que retiñe»?", "Un platillo de metal, muy ruidoso. En Corinto se trabajaba el bronce y se usaban en fiestas y templos. Pablo compara hablar bien sin amor con hacer ruido."],
+    ["¿Por qué el amor es mayor que la fe?", "Pablo no lo explica mucho. Suele entenderse que la fe y la esperanza hacen falta mientras no vemos del todo. El amor, en cambio, sigue cuando ya se ve."],
+  ),
+  "cartas/2": t(
+    ["¿Es una descripción del cielo?", "Está escrito con imágenes. Habla de un cielo nuevo y una tierra nueva, así que no piensa en irse a otro sitio, sino en este mundo renovado. Cada iglesia lo explica con sus matices."],
+    ["¿Quién es Juan?", "Alguien que se presenta con ese nombre, desterrado en la isla de Patmos. La tradición lo identifica con el apóstol. Muchos estudiosos creen que era otro Juan."],
+  ),
+
   "jonas/1": t(
     ["¿Dónde estaba Tarsis?", "No se sabe con certeza. Muchos la sitúan en el sur de la península ibérica, en Tartesos. Lo claro es que quedaba en dirección contraria a Nínive, lo más lejos posible."],
     ["¿Por qué los marineros no quieren tirarlo?", "Intentan remar hacia tierra antes de hacerlo y piden perdón. El relato deja mejor a esos extranjeros que al profeta, que hasta entonces dormía."],
@@ -206,13 +367,10 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Escribió Jeremías este libro?", "La tradición se lo atribuye, y por eso va detrás del suyo. El texto no lleva firma y muchos estudiosos piensan en varios autores que vivieron la caída de Jerusalén."],
     ["¿Qué son el ajenjo y la hiel?", "Dos cosas muy amargas. Quien habla no esconde lo que siente. La esperanza llega después de decirlo, no en lugar de decirlo."],
   ),
-  "hijo/1": PRODIGAL,
   "babel/1": t(
     ["¿Qué tiene de malo construir una torre?", "El texto da dos motivos: hacerse un nombre y no dispersarse. Unos leen un relato sobre el orgullo y otros, sobre un poder que quiere a todo el mundo igual y en el mismo sitio."],
     ["¿Existió la torre?", "En Mesopotamia había zigurats, torres escalonadas de ladrillo, y uno muy conocido en Babilonia. El relato juega con el nombre: suena parecido al verbo hebreo «confundir»."],
   ),
-  "salmo8/1": PSALM8,
-  "lirios/1": LILIES,
   "daniel/1": t(
     ["¿Por qué lo echan al foso?", "Unos funcionarios envidiosos consiguen una ley que prohíbe rezar a nadie que no sea el rey durante treinta días. Daniel sigue rezando con la ventana abierta."],
     ["¿Por qué no lo salva el rey?", "Quiere hacerlo y no puede: su propia ley no se puede revocar. El relato muestra a un hombre poderoso atrapado por lo que ha firmado, que pasa la noche sin dormir."],
@@ -227,10 +385,6 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Por qué cambia de escena?", "Empieza con un pastor y termina con una mesa. En las dos alguien cuida: primero guía y después recibe en casa como a un invitado."],
     ["¿Qué significa ungir con aceite?", "Era una atención al huésped, para refrescar la piel tras el viaje. También se ungía a los reyes. Aquí encaja con el banquete: la copa está rebosando."],
   ),
-  "salmos/4": t(
-    ["¿Qué es «estar en la casa de Jehová»?", "El templo, donde se sentía la cercanía de Dios. Quien reza pide poder quedarse allí. Lo pide mientras habla de enemigos y de guerra."],
-    ["¿No tiene miedo?", "Al principio dice que no. En la segunda mitad pide que no lo abandonen. El salmo deja juntas la confianza y la angustia."],
-  ),
   "salmos/5": t(
     ["¿Dónde está quien habla?", "Lejos del templo. Recuerda cuando iba con la multitud y ahora le preguntan «¿dónde está tu Dios?». Más adelante nombra el Hermón y el Jordán, al norte."],
     ["¿Por qué se pregunta a sí mismo?", "«¿Por qué te abates, oh alma mía?» se repite como un estribillo. Es una conversación interior: una parte de él está hundida y otra intenta sostenerla."],
@@ -238,10 +392,6 @@ export const TALKS: Record<string, TalkLine[]> = {
   "salmos/6": t(
     ["¿La ayuda viene de los montes?", "La frase es una pregunta. En los montes había lugares de culto y también peligros para el viajero. La respuesta va más allá: de quien hizo el cielo y la tierra."],
     ["¿Para qué se cantaba?", "Es uno de los cánticos graduales, quince salmos ligados a la subida a Jerusalén. Por eso habla de pies que no resbalan, del sol y de la noche."],
-  ),
-  "salmos/7": t(
-    ["¿Es consuelo o vigilancia?", "Se puede sentir de las dos formas. El salmo pregunta «¿adónde huiré?», que suena a agobio, y luego habla de una mano que guía. Mucha gente se queda con lo segundo."],
-    ["¿Qué es el «abismo» o Seol?", "El lugar de los muertos en el mundo hebreo antiguo, sin premio ni castigo. El salmo dice que ni allí se está fuera del alcance de Dios."],
   ),
   "monte/1": t(
     ["¿Quiénes son «los pobres en espíritu»?", "Se suele entender como quienes saben que no se bastan solos. Lucas dice simplemente «los pobres». Se discute cuánto habla cada texto de dinero y cuánto de actitud."],
@@ -268,10 +418,6 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Qué diferencia a las dos casas?", "Por fuera, ninguna. Las dos reciben la misma lluvia y el mismo viento. La diferencia está debajo: en la parábola, la roca es escuchar y además hacer."],
     ["¿Promete que no habrá tormentas?", "No. La lluvia cae sobre las dos casas. Lo que cambia es que una sigue en pie después."],
   ),
-  "palabras/1": t(
-    ["¿Por qué oír antes que hablar?", "Santiago recoge una idea muy común en la sabiduría antigua. El orden importa: rápido para oír, lento para hablar y lento para la ira."],
-    ["¿Qué tiene que ver la ira?", "Quien contesta deprisa suele contestar enfadado. La carta avisa de que de ahí no sale algo justo, aunque uno crea tener razón."],
-  ),
   "palabras/2": t(
     ["¿Qué es «árbol de vida»?", "Una imagen de algo que da vida y sigue dándola. Recuerda al árbol del Edén. Proverbios la usa para la sabiduría y, aquí, para una lengua que cura."],
     ["¿Una respuesta suave es ceder?", "No tiene por qué. Se puede decir que no con suavidad. El proverbio compara tonos, no quién gana."],
@@ -280,49 +426,9 @@ export const TALKS: Record<string, TalkLine[]> = {
     ["¿Por qué lo llama vergüenza?", "Contestar sin escuchar deja en evidencia a quien habla. En aquella cultura el honor pesaba mucho, así que era una advertencia seria."],
     ["¿Qué es un ánimo «angustiado»?", "El versículo dice que el ánimo sostiene en la enfermedad, pero pregunta quién soporta un ánimo roto. Reconoce que hay dolores por dentro más difíciles de llevar."],
   ),
-  "palabras/4": t(
-    ["¿Por qué compara la lengua con un fuego?", "Una chispa basta para quemar un bosque. Antes la compara con el freno de un caballo y el timón de un barco: cosas pequeñas que mueven otras grandes."],
-    ["¿Se puede controlar?", "La carta es pesimista: nadie la doma. Lo que le duele es la contradicción de bendecir y maldecir con la misma boca."],
-  ),
-  "palabras/5": t(
-    ["¿Qué es una «manzana de oro»?", "Una joya: fruta dorada sobre plata labrada. La imagen habla de una palabra dicha en su momento, que vale por lo que dice y por cuándo se dice."],
-    ["¿También habla de corregir?", "Sí. El versículo siguiente compara a quien corrige bien con un pendiente de oro, siempre que haya un oído que quiera escuchar."],
-  ),
-  "palabras/6": t(
-    ["¿Qué es una palabra «torpe»?", "El griego dice algo como podrida: se usaba para la fruta pasada. Es la palabra que estropea lo que toca. La carta le opone la que ayuda a construir."],
-    ["¿Qué es contristar al Espíritu?", "Entristecerlo. El texto habla de Dios como alguien a quien le afecta cómo se tratan las personas. Está entre consejos muy prácticos sobre la amargura y los gritos."],
-  ),
   "palabras/7": t(
     ["¿Qué son las «estocadas de espada»?", "Palabras dichas sin pensar que hieren como un arma. El mismo versículo pone al lado lo contrario: la lengua de los sabios es medicina."],
     ["¿La mentira siempre se descubre?", "El proverbio dice que dura un momento y que la verdad permanece. Es una observación general, más que una garantía para cada caso."],
-  ),
-  "rut/1": t(
-    ["¿Por qué les pide que se vayan?", "Sin marido ni hijos, Noemí no puede ofrecerles futuro. Volver a casa de sus madres les daba la posibilidad de casarse otra vez y estar protegidas."],
-    ["¿Hace mal Orfa?", "El relato no la critica. Llora, la besa y hace lo que Noemí le ha pedido. Su decisión razonable hace destacar la de Rut."],
-  ),
-  "rut/2": t(
-    ["¿Rut cambia de religión?", "Dice «tu pueblo será mi pueblo, y tu Dios mi Dios». En el judaísmo se la recuerda como modelo de conversión. En el relato, lo primero es quedarse con Noemí."],
-    ["¿Por qué quiere llamarse Mara?", "Mara significa «amarga». Noemí cambia su nombre porque ya no se reconoce en el de antes. Dice que vuelve vacía, con Rut a su lado."],
-  ),
-  "rut/3": t(
-    ["¿Qué es espigar?", "Recoger lo que cae tras la siega. La ley lo reservaba para pobres, extranjeros y viudas. Era trabajo duro y con cierto peligro para una mujer sola."],
-    ["¿Por qué la trata bien Booz?", "Dice que le han contado lo que ha hecho por su suegra. Le responde con una bendición: que la recompense el Dios bajo cuyas alas ha venido a refugiarse."],
-  ),
-  "rut/4": t(
-    ["¿Cuánto es un efa de cebada?", "Unos veintidós litros, según el cálculo más común. Es muchísimo para un día espigando. Noemí entiende al verlo que alguien la ha ayudado."],
-    ["¿Qué cambia en Noemí?", "Al oír el nombre de Booz vuelve a hablar bien de Dios. Es la primera vez que suena esperanzada desde que volvió a Belén."],
-  ),
-  "rut/5": t(
-    ["¿Qué pide Rut a Booz?", "Que extienda su capa sobre ella: era una forma de pedir matrimonio. La palabra hebrea es la misma que «alas» en la bendición que él le había dado antes."],
-    ["¿Qué arriesga?", "Su reputación y su seguridad. Está sola, de noche y es extranjera. El relato insiste en que Booz la llama mujer virtuosa."],
-  ),
-  "rut/6": t(
-    ["¿Por qué el otro pariente dice que no?", "Quiere la tierra, pero al saber que incluye casarse con Rut teme perjudicar su herencia. El libro ni siquiera da su nombre."],
-    ["¿Por qué en la puerta de la ciudad?", "Allí se reunían los ancianos y se cerraban los tratos ante testigos. Era a la vez plaza, juzgado y notaría."],
-  ),
-  "rut/7": t(
-    ["¿Por qué dicen que a Noemí le ha nacido un hijo?", "El niño continúa la familia que ella había perdido. Las vecinas lo celebran como suyo y le dicen que Rut le vale más que siete hijos."],
-    ["¿Quién es ese niño?", "Obed, abuelo del rey David. Una historia pequeña, de pan y cosechas, acaba tocando la historia de todo un pueblo."],
   ),
   "parabolas/1": t(
     ["¿No es raro dejar a las noventa y nueve?", "Sí, y ahí está la gracia. Un pastor prudente quizá no lo haría. La parábola exagera la alegría de encontrar a una sola."],

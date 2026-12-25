@@ -3,7 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet, View, type DimensionValue, type ImageStyle, type StyleProp, type ViewStyle } from "react-native";
 import { ART, type ArtId } from "@/lib/art";
 import { ART_IMAGES } from "@/lib/art-images";
-import type { Shot } from "@/lib/story";
+import type { Shot } from "@/lib/shots";
 import { OVER } from "@/theme";
 
 /** Cuadro recortado por donde importa. Es decorativo: el texto de al lado dice lo necesario. */

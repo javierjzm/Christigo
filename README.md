@@ -66,7 +66,7 @@ Con Chrome: `PW_CHANNEL=chrome npm run test:e2e`.
 |---|---|
 | `src/app` | Páginas, rutas y acciones de servidor (`actions.ts`) |
 | `src/components` | Componentes de interfaz |
-| `src/content` | Temas, planes y libros |
+| `src/content` | El viaje de 90 días, temas, planes, preguntas y libros |
 | `src/lib` | Reglas: racha, lecturas, suscripción, recordatorios, IA |
 | `src/db` | Esquema y conexión |
 | `drizzle` | Migraciones, que se aplican al arrancar |

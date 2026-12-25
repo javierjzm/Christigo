@@ -12,12 +12,11 @@ import { IconButton } from "@/components/icon-button";
 import { Picture } from "@/components/picture";
 import { Txt } from "@/components/text";
 import { Toast } from "@/components/toast";
-import { TALKS } from "@/data/talks";
 import { focusOn, useScale } from "@/lib/access";
 import { formatRef, passageText } from "@/lib/bible";
-import { cardsOf, readPlace, savePlace, type Card, type Place } from "@/lib/cards";
+import { cardsOf, readPlace, savePlace, type Card, type Place, paragraphs } from "@/lib/cards";
 import { PRICE } from "@/lib/offer";
-import { stepByKey, type Step } from "@/lib/profiles";
+import { stepByKey, type Step } from "@/lib/steps";
 import { usePremium } from "@/lib/queries";
 import { isWhole, placeOf } from "@/lib/route";
 import { sharePassage } from "@/lib/share";
@@ -61,7 +60,7 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
   const daily = useDaily();
   const finishStep = useFinishStep();
   const { parts } = useRoute();
-  const pages = usePages(step.story)!.pages;
+  const pages = usePages({ dia: step.key })!.pages;
   /** Dónde se quedó, si es de esta lectura. El versículo solo sale el día en que está sin leer. */
   const [start] = useState(() => {
     const saved = readPlace();
@@ -107,7 +106,6 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
   };
   const foot = <CardFoot next={card === "close" ? "Terminar" : "Siguiente"} onNext={() => go(1)} onBack={index > 0 || onPage > 0 ? () => go(-1) : undefined} />;
   const frame = { ...head, id: `${card}${onPage}`, foot };
-  const [first] = TALKS[step.key] ?? [];
 
   if (card === "talk") return <Talking step={step} head={<CardHead {...head} />} foot={foot} />;
   if (card === "verse" && verse) {
@@ -132,27 +130,27 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
   }
   if (card === "meaning") {
     return (
-      <CardFrame {...frame} speech={`${first.q} ${first.a}`}>
+      <CardFrame {...frame} speech={`${step.why}. ${step.meaning}`}>
         <Txt variant="title">Qué significa</Txt>
-        <Txt variant="heading">{first.q}</Txt>
-        <Txt variant="reading">{first.a}</Txt>
+        <Txt variant="heading">{step.why}</Txt>
+        {paragraphs(step.meaning!).map((text) => <Txt key={text} variant="reading">{text}</Txt>)}
         <Txt variant="small">Explicación escrita por Christigo, sin IA.</Txt>
       </CardFrame>
     );
   }
-  if (card === "invite") return <CardFrame {...frame}><Invite question={first.q} /></CardFrame>;
+  if (card === "invite") return <CardFrame {...frame}><Invite about={step.why!} /></CardFrame>;
   if (card === "close") {
     return (
       <CardFrame {...frame} shot={shotOf(step.art)}>
         <Txt variant="title">Para llevarte</Txt>
-        <Txt variant="reading">{step.question ?? `Has leído ${formatRef(step.ref)}. ¿Con qué frase te quedas?`}</Txt>
+        <Txt variant="reading">{step.question}</Txt>
         <Txt>Piénsalo hoy cuando tengas un momento. No hay que contestar.</Txt>
         <Keep passage={step.ref} />
       </CardFrame>
     );
   }
   return (
-    <CardFrame {...frame} shot={pages[page].shot} speech={pages[page].verses.map((v) => v.text).join(" ")}>
+    <CardFrame {...frame} strip shot={pages[page].shot} speech={pages[page].verses.map((v) => v.text).join(" ")}>
       {page === 0 && <Txt variant="title">{step.title}</Txt>}
       <Passage page={pages[page]} index={page} count={pages.length} />
     </CardFrame>
@@ -171,7 +169,7 @@ function Keep({ passage }: { passage: string }) {
 }
 
 /** Lo que añade Premium a este día, con su precio. Se pasa con «Siguiente», como las demás. */
-function Invite({ question }: { question: string }) {
+function Invite({ about }: { about: string }) {
   const theme = useTheme();
   return (
     <>
@@ -181,7 +179,7 @@ function Invite({ question }: { question: string }) {
           <Icon name="lock" color={theme.ink} size={22} />
           <Txt variant="strong" style={styles.grow}>Con Premium</Txt>
         </View>
-        <Txt variant="heading">{question}</Txt>
+        <Txt variant="heading">{about}</Txt>
         <Txt>Cada día tienes la explicación de lo que has leído y puedes preguntar lo que no entiendas.</Txt>
         <Txt variant="strong">{`${PRICE.month} o ${PRICE.year}`}</Txt>
         <Button kind="soft" style={{ backgroundColor: theme.page }} onPress={() => router.push("/premium")}>Ver Premium</Button>
@@ -193,8 +191,7 @@ function Invite({ question }: { question: string }) {
 
 function Talking({ step, head, foot }: { step: Step; head: ReactNode; foot: ReactNode }) {
   const talk = useTalk();
-  // La primera pregunta escrita ya se ha contestado en «Qué significa».
-  const ideas = useStepIdeas(step.key, 1);
+  const ideas = useStepIdeas(step.key, 2);
   const begin = useEffectEvent(() => talk.begin(step.key));
   useEffect(() => { begin(); }, [step.key]);
   const { bottom } = useSafeAreaInsets();
