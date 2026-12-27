@@ -7,7 +7,7 @@ const VOICE: { [K in Told]: Record<NonNullable<Answers[K]>, string | null> } = {
   motive: {
     entender: "Usa la app porque quiere entender la Biblia.",
     momento: "Ha dicho que pasa por un momento difícil; no lo menciones si no lo menciona, y cuida el tono.",
-    dudas: "Tiene dudas de fe; trátalas como preguntas legítimas y no intentes convencerla.",
+    dudas: "Tiene dudas de fe; trátalas como preguntas legítimas, da razones y no la presiones para que crea.",
     habito: "Quiere leer más a menudo; no le reproches lo que no lea.",
     curiosidad: "Tiene curiosidad por la Biblia; no des por hecho un interés religioso.",
   },

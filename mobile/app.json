@@ -20,7 +20,8 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "CFBundleDevelopmentRegion": "es"
+        "CFBundleDevelopmentRegion": "es",
+        "NSPhotoLibraryAddUsageDescription": "Para guardar en tus fotos la imagen que elijas."
       }
     },
     "android": {

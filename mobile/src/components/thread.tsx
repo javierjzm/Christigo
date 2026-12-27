@@ -1,6 +1,7 @@
 import { router } from "expo-router";
-import { memo } from "react";
+import { memo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
+import { debateById, type Debate } from "@/data/debates";
 import { questionById } from "@/data/questions";
 import type { Answers } from "@/data/quiz";
 import { artOf } from "@/lib/art";
@@ -8,6 +9,7 @@ import { formatRef, passageText } from "@/lib/bible";
 import { paragraphs } from "@/lib/cards";
 import { parseThread, spokenAnswer, spokenLinks, type Link } from "@/lib/thread";
 import { useTheme } from "@/theme";
+import { IconButton } from "./icon-button";
 import { Medal } from "./picture";
 import { Reply } from "./reply";
 import { Report } from "./report";
@@ -84,6 +86,8 @@ export const WRITTEN = "Respuesta ya preparada";
 
 /** Respuesta escrita por Christigo, ajustada a cómo ha pedido la persona que le contesten. */
 export const Prepared = memo(function Prepared({ id, answers }: { id: string; answers: Answers }) {
+  const debate = debateById(id);
+  if (debate) return <Difficult debate={debate} />;
   const q = questionById(id);
   if (!q) return null;
   return (
@@ -96,7 +100,55 @@ export const Prepared = memo(function Prepared({ id, answers }: { id: string; an
   );
 });
 
+/** Pregunta difícil: las razones, la objeción sin recortes y lo que nadie ha cerrado. */
+function Difficult({ debate: d }: { debate: Debate }) {
+  const theme = useTheme();
+  const [open, setOpen] = useState(false);
+  const speech = [d.summary, "Las razones.", ...d.reasons, "En la Biblia.", spokenLinks(d.links), "La objeción más fuerte.", d.objection, "Qué se responde.", d.reply, "Lo que sigue abierto.", d.open].join("\n");
+  const line = { borderColor: theme.line };
+  return (
+    <Reply by={WRITTEN} speech={speech}>
+      <Paragraphs text={d.summary} />
+      <View style={styles.part}>
+        <Txt variant="heading">Las razones</Txt>
+        {d.reasons.map((text) => (
+          <View key={text} style={styles.reason}>
+            <View style={[styles.mark, { backgroundColor: theme.ink }]} />
+            <Txt selectable style={styles.fill}>{text}</Txt>
+          </View>
+        ))}
+      </View>
+      <View style={styles.part}>
+        <Txt variant="heading">En la Biblia</Txt>
+        <Thread links={d.links} />
+      </View>
+      <View style={[styles.part, styles.dispute, line]}>
+        <Txt variant="heading">La objeción más fuerte</Txt>
+        <Txt selectable>{d.objection}</Txt>
+      </View>
+      <View style={styles.next}>
+        <Txt variant="heading">Qué se responde</Txt>
+        <Txt selectable>{d.reply}</Txt>
+      </View>
+      <View style={styles.next}>
+        <Txt variant="heading">Lo que sigue abierto</Txt>
+        <Txt selectable>{d.open}</Txt>
+      </View>
+      <View>
+        <View style={styles.alone}><IconButton icon={open ? "up" : "down"} word={open ? "Ocultar las fuentes" : "Ver las fuentes"} color={theme.muted} onPress={() => setOpen(!open)} /></View>
+        {open && d.sources.map((text) => <Txt key={text} variant="small" selectable style={styles.source}>{text}</Txt>)}
+      </View>
+    </Reply>
+  );
+}
+
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  reason: { flexDirection: "row", gap: 13 },
+  mark: { width: 8, height: 8, borderRadius: 4, marginTop: 10 },
+  next: { marginTop: 8, gap: 8 },
+  alone: { marginLeft: -11, alignItems: "flex-start" },
+  source: { paddingTop: 6 },
   link: { flexDirection: "row", gap: 13 },
   pressed: { opacity: 0.6 },
   rail: { width: 56, alignItems: "center" },

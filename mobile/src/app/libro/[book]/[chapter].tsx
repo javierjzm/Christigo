@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AskButton } from "@/components/ask-button";
 import { Button } from "@/components/button";
 import { IconButton } from "@/components/icon-button";
 import { Listen } from "@/components/listen";
@@ -10,8 +11,6 @@ import { BOOKS } from "@/data/books";
 import { formatRef, getChapter, neighbour, psalmTitle, type Verse } from "@/lib/bible";
 import { saveLastChapter } from "@/lib/last-chapter";
 import { sharePassage } from "@/lib/share";
-import { usePremium } from "@/lib/queries";
-import { useTalk } from "@/lib/talk";
 import { useSaved } from "@/lib/use-saved";
 import { GUTTER, MAX_WIDTH, useTheme } from "@/theme";
 
@@ -88,13 +87,11 @@ export default function ChapterScreen() {
 
 function VerseBar({ passage, onClose, bottom }: { passage: string; onClose: () => void; bottom: number }) {
   const theme = useTheme();
-  const talk = useTalk();
-  const premium = usePremium();
   const { saved, toggle } = useSaved(passage);
   return (
     <View style={[styles.bar, { backgroundColor: theme.panel, paddingBottom: bottom + 8 }]}>
       <Txt variant="strong" style={styles.whole}>{formatRef(passage)}</Txt>
-      {premium && <IconButton icon="talk" word="Preguntar" label="Preguntar sobre este versículo" onPress={() => { talk.setQuote(passage); router.dismissTo("/hablar"); }} />}
+      <AskButton passage={passage} />
       <IconButton icon={saved ? "saved" : "save"} word={saved ? "Guardado" : "Guardar"} label={saved ? "Guardado. Toca para quitarlo" : "Guardar versículo"} onPress={toggle} />
       <IconButton icon="share" word="Compartir" label="Compartir versículo" onPress={() => void sharePassage(passage)} />
       <IconButton icon="close" word="Cerrar" onPress={onClose} />

@@ -1,6 +1,7 @@
 import type { AddressInfo } from "node:net";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
+import { debateById } from "@/content/debates";
 import { getDb } from "@/db";
 import { aiSpend, chatUsage, conversation, memory, message, prepared, profile, session, subscription, user } from "@/db/schema";
 import { ANSWER, fakeOpenRouter } from "../scripts/fake-openrouter.mjs";
@@ -229,6 +230,20 @@ test("el límite diario aguanta envíos simultáneos y no se reinicia al borrar"
   expect(results.filter((r) => r.events.at(-1)!.type === "done")).toHaveLength(2);
   for (const c of (await api("GET", "conversations")).body as unknown as Json[]) await api("DELETE", `conversations/${c.id}`);
   expect((await say({ text: "Hola" })).events).toEqual([{ type: "error", code: "limit" }]);
+});
+
+test("en una pregunta difícil la IA recibe las razones y la objeción; en las demás, nada de más", async () => {
+  await allowAi();
+  const system = (i: number) => sent[i].messages[0].content as string;
+  await say({ text: "¿Cómo sabes que Dios existe?" });
+  const { summary, objection } = debateById("dios-existe")!;
+  expect(system(0)).toContain(objection);
+  await say({ text: "Explícame el salmo 23" });
+  expect(system(1)).not.toContain(objection);
+  // Tras leer una respuesta ya escrita, «No me convence» se entiende.
+  await say({ text: "No me convence", about: "dios-existe" });
+  expect(system(2)).toContain(summary);
+  expect(sent).toHaveLength(3);
 });
 
 test("sin Premium no se llama a la IA, ni para conversar ni para las notas", async () => {

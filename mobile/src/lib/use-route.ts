@@ -7,10 +7,11 @@ import { useDay, useReader } from "./reader";
 import { buildJourney, inOrder, missingInAccount, pending, withSame } from "./route";
 import { ServerError } from "./server";
 import { useSession } from "./session";
+import { stepByKey } from "./steps";
 import { useIsDone } from "./use-plan-days";
 
-/** Último día en que se terminó una lectura, y si era del viaje. */
-const latest = createStore<{ date: string; step: boolean } | null>("verso.ultima", null);
+/** Último día en que se terminó una lectura, si era del viaje y cuál. */
+const latest = createStore<{ date: string; step: boolean; key?: string } | null>("verso.ultima", null);
 /** Etapas pedidas que aún no están en la cuenta. Sin cuenta, todas. */
 const waiting = createStore<string[]>("verso.etapas", []);
 /** Claves de los primeros pasos desde que se empieza el viaje. */
@@ -36,6 +37,7 @@ export function useRoute() {
   const parts = buildJourney(answers, topics, useStore(begun));
   const all = parts.flatMap((p) => p.stages).flatMap((s) => s.steps);
   const [next, after] = pending(inOrder(parts, chosen, premium ? answers.interest : undefined), done);
+  const today = last?.date === day && last.step;
   return {
     parts, done, next,
     /** La que viene detrás de la que toca. */
@@ -43,7 +45,9 @@ export function useRoute() {
     /** Días hechos y días que tiene el viaje. */
     count: all.filter((s) => done(s.key)).length, total: all.length,
     /** Hoy ya se ha hecho una lectura del viaje. */
-    today: last?.date === day && last.step,
+    today,
+    /** La lectura de hoy: la que toca o, si ya está hecha, la última terminada. */
+    current: (today && last?.key ? stepByKey(last.key) : undefined) ?? next,
   };
 }
 
@@ -70,7 +74,7 @@ export function useFinishStep() {
   return (key: string, inRoute = true) => {
     const [id, n] = key.split("/");
     markPart(key);
-    if (inRoute || latest.get()?.date !== day) latest.set({ date: day, step: inRoute });
+    if (inRoute || latest.get()?.date !== day) latest.set({ date: day, step: inRoute, key });
     // Un tema solo sale del teléfono si la persona ha dejado guardar sus respuestas en la cuenta.
     if (!signedIn || (topicById(id) && !(source === "account" && topics.includes(id)))) return;
     save.mutate({ plan: id, day: Number(n), done: true }, { onError: () => say("Anotado solo en este teléfono. Comprueba tu conexión.") });

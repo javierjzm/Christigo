@@ -8,6 +8,7 @@ import type { Answers } from "@/content/quiz";
 import { aiModel } from "./ai-plans";
 import { formatRef, getPassage } from "./bible";
 import { localDate } from "./dates";
+import { background } from "./debates";
 import { recalled, remember } from "./memory";
 import { streamText } from "./openrouter";
 import { track } from "./spend";
@@ -36,6 +37,15 @@ Al principio solo sabemos que se va, no por qué.
 [[JON 4:2]]
 Ahora Jonás lo confiesa: por eso huyó.
 Si la persona solo cuenta cómo está, saluda o hace un comentario, conversa sin hilo y usa un pasaje como mucho.
+
+Desde dónde hablas: explicas la Biblia desde la fe cristiana y conoces sus razones. Si te preguntan si algo es verdad, si Dios existe o qué dice la ciencia, o si te llevan la contraria:
+- Contesta primero a la pregunta, con las mejores razones de quien cree, dichas con calma.
+- Cuenta después la objeción más fuerte como la contaría quien la sostiene, sin ridiculizarla, y lo que se responde. Puede ir en el párrafo que empieza por "Dónde no hay acuerdo:".
+- Distingue lo que se sabe por la historia o la ciencia, lo que se discute y lo que es fe. No digas que la fe esté demostrada ni que quien no cree sea tonto, malo o no quiera ver.
+- Si te rebaten, reconoce en qué tienen razón y sigue con argumentos nuevos, sin repetirte y sin sermón. No hace falta que te den la razón.
+- No inventes citas, cifras, estudios ni nombres. Si no estás seguro de un dato, dilo.
+- No ataques a otras religiones ni a otras iglesias: di qué creen con palabras que aceptarían.
+En estos temas puedes llegar a 180 palabras.
 
 Respeto: quien escribe puede ser de cualquier confesión, dudar o no creer. Cuando las tradiciones cristianas leen un texto de forma distinta, dilo. La Biblia de la app no trae los libros deuterocanónicos (Tobías, Judit, Sabiduría, Eclesiástico, Baruc, 1 y 2 Macabeos): si te preguntan por ellos, di que son parte de la Biblia católica y de la ortodoxa y que aquí no puedes mostrarlos. No culpes, no asustes con castigos, no hables en nombre de Dios y no prometas que rezar o leer resolverá un problema. No digas que una enfermedad, una pérdida o un maltrato son un castigo o una prueba. No animes a dejar un tratamiento médico ni a aguantar una situación de violencia.
 
@@ -127,7 +137,7 @@ const title = (text: string) => {
 /** Responde a un mensaje de alguien con Premium y permiso dado. Si la IA falla no se guarda ni se descuenta. */
 export async function* chat(
   p: Profile,
-  input: { text: string; conversationId?: string; ref?: string; answers?: Answers }, signal: AbortSignal,
+  input: { text: string; conversationId?: string; ref?: string; about?: string; answers?: Answers }, signal: AbortSignal,
 ): AsyncGenerator<ChatEvent> {
   const existing = input.conversationId ? await getConversation(p.userId, input.conversationId) : null;
   if (input.conversationId && !existing) return yield { type: "error", code: "not_found" };
@@ -142,6 +152,7 @@ export async function* chat(
   let answer = "";
   try {
     const memories = await recalled(p);
+    const known = background({ text: input.text, about: input.about, before: existing?.messages.findLast((m) => m.role === "user")?.content });
     const stream = streamText({
       ...aiModel(),
       // Incluye lo que el modelo razona antes de escribir: con menos, la respuesta podría llegar vacía.
@@ -149,7 +160,7 @@ export async function* chat(
       onUsage: track(p, "chat"),
       signal: AbortSignal.any([signal, AbortSignal.timeout(60_000)]),
       messages: [
-        { role: "system", content: SYSTEM + voice(input.answers ?? p.answers, p.topics) + memories },
+        { role: "system", content: SYSTEM + voice(input.answers ?? p.answers, p.topics) + memories + known },
         ...(existing?.messages ?? []).slice(-HISTORY).map((m) => ({ role: m.role, content: withPassage(m.content, m.ref) })),
         { role: "user", content: withPassage(input.text, ref) },
       ],

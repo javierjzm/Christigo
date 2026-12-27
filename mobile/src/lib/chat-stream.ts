@@ -9,7 +9,7 @@ const ChatEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("memory"), text: z.string() }),
   z.object({ type: z.literal("error"), code: z.string() }),
 ]);
-type Input = { text: string; conversationId?: string; ref?: string; answers?: Answers };
+type Input = { text: string; conversationId?: string; ref?: string; about?: string; answers?: Answers };
 
 /** Lee la respuesta en directo: un objeto JSON por línea. */
 export async function* chatStream(body: Input, signal: AbortSignal): AsyncGenerator<z.infer<typeof ChatEvent>> {

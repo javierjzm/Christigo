@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View, type TextInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AskButton } from "@/components/ask-button";
 import { Button } from "@/components/button";
 import { CardFoot, CardFrame, Passage } from "@/components/card-frame";
 import { IconButton } from "@/components/icon-button";
@@ -12,10 +13,9 @@ import { focusOn } from "@/lib/access";
 import { formatRef, parseRef } from "@/lib/bible";
 import { saveLastChapter } from "@/lib/last-chapter";
 import { markPart } from "@/lib/local";
-import { useFinishTailored, usePremium, useTailored } from "@/lib/queries";
+import { useFinishTailored, useTailored } from "@/lib/queries";
 import { sharePassage } from "@/lib/share";
 import type { Story, StoryParams } from "@/lib/story";
-import { useTalk } from "@/lib/talk";
 import { useDaily } from "@/lib/use-daily";
 import { pageAt, usePages } from "@/lib/use-pages";
 import { useFinishReading, useFinishStep } from "@/lib/use-route";
@@ -84,14 +84,12 @@ function Reader({ story, tailored }: { story: Story; tailored?: { id: string; da
 }
 
 function Actions({ passage, chapter }: { passage: string; chapter: Story["chapter"] }) {
-  const talk = useTalk();
-  const premium = usePremium();
   const { saved, toggle } = useSaved(passage);
   return (
     <View style={styles.tools}>
       <IconButton icon={saved ? "saved" : "save"} word={saved ? "Guardado" : "Guardar"} label={saved ? "Guardado. Toca para quitarlo" : `Guardar ${formatRef(passage)}`} onPress={toggle} />
       <IconButton icon="share" word="Compartir" label={`Compartir ${formatRef(passage)}`} onPress={() => void sharePassage(passage)} />
-      {premium && <IconButton icon="talk" word="Preguntar" label={`Preguntar sobre ${formatRef(passage)}`} onPress={() => { talk.setQuote(passage); router.dismissTo("/hablar"); }} />}
+      <AskButton passage={passage} />
       {chapter && (
         <IconButton icon="text" word="Ver el capítulo seguido"
           onPress={() => router.replace({ pathname: "/libro/[book]/[chapter]", params: { book: chapter.book, chapter: String(chapter.chapter), v: String(parseRef(passage)!.from) } })} />

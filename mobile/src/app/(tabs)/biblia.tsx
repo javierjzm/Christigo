@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { FlatList, Platform, Pressable, StyleSheet, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Field } from "@/components/field";
 import { Icon } from "@/components/icon";
@@ -33,9 +33,9 @@ export default function BibleScreen() {
   return (
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
       <FlatList
-        data={books} keyExtractor={(b) => b.code} key={big ? "una" : "dos"} numColumns={big ? 1 : 2} contentInsetAdjustmentBehavior="automatic"
+        data={books} keyExtractor={(b) => b.code} key={big ? "una" : "dos"} numColumns={big ? 1 : 2} contentInsetAdjustmentBehavior="never"
         keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" columnWrapperStyle={big ? undefined : styles.columns}
-        contentContainerStyle={[styles.list, { paddingTop: Platform.OS === "ios" ? 6 : insets.top + 6 }]}
+        contentContainerStyle={[styles.list, { paddingTop: insets.top + 6 }]}
         ListHeaderComponent={
           <View style={styles.head}>
             <View style={styles.title}><TabHead title="Biblia" /></View>
@@ -83,7 +83,7 @@ function Direct({ title, go }: { title: string; go: () => void }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  list: { width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center", paddingHorizontal: GUTTER, paddingBottom: 36 },
+  list: { width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center", paddingHorizontal: GUTTER, paddingBottom: 60 },
   title: { marginHorizontal: -GUTTER },
   head: { gap: 14, paddingBottom: 10 },
   direct: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 60, borderRadius: 17, paddingHorizontal: 16, paddingVertical: 10 },

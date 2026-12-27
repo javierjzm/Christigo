@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { debateById } from "@/data/debates";
 import { questionById } from "@/data/questions";
 import { TALKS } from "@/data/talks";
 import { chatStream } from "./chat-stream";
@@ -12,6 +13,7 @@ import { useSession } from "./session";
 export type Item = { key: string } & (
   | { kind: "me"; text: string; quote?: string }
   | { kind: "answer"; content: string }
+  /** Respuesta escrita por Christigo: una pregunta frecuente o una de las difíciles. */
   | { kind: "prepared"; id: string }
   /** Pregunta de un paso, con respuesta escrita: su clave y cuál de ellas. */
   | { kind: "step"; step: string; n: number }
@@ -19,7 +21,7 @@ export type Item = { key: string } & (
   | { kind: "noted"; text: string }
 );
 /** Por qué la última pregunta sigue sin respuesta. */
-export type Blocked = { text: string; quote?: string; reason: "premium" | "consent" | "off" | "limit" | "error"; error?: unknown };
+export type Blocked = { text: string; quote?: string; about?: string; reason: "premium" | "consent" | "off" | "limit" | "error"; error?: unknown };
 type Status = "idle" | "loading" | "thinking" | "writing";
 
 type Talk = {
@@ -95,10 +97,10 @@ export function TalkProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => { running.current?.abort(); clearTimeout(pause.current); }, []);
 
   const answers = reader.source === "today" ? reader.answers : undefined;
-  const send = useCallback(async (text: string, about?: string) => {
+  const send = useCallback(async (text: string, ref?: string, about?: string) => {
     const known = queries.getQueryData<Me>(["me"]) ?? me;
     const reason = !known?.premium ? "premium" : !known.ai ? "off" : !known.profile?.chatConsent ? "consent" : null;
-    if (reason) return setBlocked({ text, quote: about, reason });
+    if (reason) return setBlocked({ text, quote: ref, about, reason });
     const mine = session.current;
     const alive = () => mine === session.current;
     const controller = new AbortController();
@@ -122,7 +124,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
       refresh();
     };
     try {
-      for await (const event of chatStream({ text, conversationId: conversation.current, ref: about, answers }, controller.signal)) {
+      for await (const event of chatStream({ text, conversationId: conversation.current, ref, about, answers }, controller.signal)) {
         if (!alive()) return;
         if (event.type === "error") throw new ServerError(event.code);
         if (event.type === "start") started = event.conversationId;
@@ -153,7 +155,7 @@ export function TalkProvider({ children }: { children: ReactNode }) {
         // El servidor no ha guardado nada: la pregunta queda a la espera de reintentar.
         setItems((list) => list.filter((i) => i.key !== key));
         const code = (["limit", "premium", "consent"] as const).find((c) => error instanceof ServerError && error.code === c);
-        setBlocked({ text, quote: about, reason: code ?? "error", error: controller.signal.aborted ? undefined : error });
+        setBlocked({ text, quote: ref, about, reason: code ?? "error", error: controller.signal.aborted ? undefined : error });
       }
     }
     settle();
@@ -177,21 +179,21 @@ export function TalkProvider({ children }: { children: ReactNode }) {
   const ask = (raw: string, about?: string) => {
     const text = raw.trim();
     if (!text || busy) return;
-    // Lo escrito por Christigo no pasa por la IA: mientras no haya contestado ella, se le dice de qué pasaje se habla.
+    // Lo escrito por Christigo no pasa por la IA: se le dice qué se acaba de leer o de qué pasaje se habla.
     const last = items.findLast((i) => i.kind !== "noted");
     const shown = about ?? quote ?? undefined;
-    const context = shown ?? (last?.kind === "prepared" ? questionById(last.id)?.links[0].ref : last?.kind !== "answer" && topic ? stepByKey(topic)?.ref : undefined);
+    const context = shown ?? (last?.kind !== "answer" && last?.kind !== "prepared" && topic ? stepByKey(topic)?.ref : undefined);
     setQuote(null);
     push(text, shown);
-    void send(text, context);
+    void send(text, context, last?.kind === "prepared" ? last.id : undefined);
   };
 
   const talk: Talk = {
     items, status, blocked, failure, topic, quote, setQuote, ask, reset,
-    retry: () => { if (blocked && !busy) void send(blocked.text, blocked.quote); },
+    retry: () => { if (blocked && !busy) void send(blocked.text, blocked.quote, blocked.about); },
     begin: (step) => { if (step !== topic) { reset(); setTopic(step); } },
     askPrepared: (id) => {
-      const question = questionById(id);
+      const question = debateById(id) ?? questionById(id);
       if (!question || busy) return;
       push(question.text);
       later({ key: newKey(), kind: "prepared", id });

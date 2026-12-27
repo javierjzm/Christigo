@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { Platform, ScrollView, StyleSheet, useWindowDimensions, View, type TextInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AskButton } from "@/components/ask-button";
 import { Bar } from "@/components/bar";
 import { Button } from "@/components/button";
 import { CardFoot, CardFrame, CardHead, Passage } from "@/components/card-frame";
@@ -153,17 +154,19 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
     <CardFrame {...frame} strip shot={pages[page].shot} speech={pages[page].verses.map((v) => v.text).join(" ")} onHeard={() => { if (pages[page + 1]) go(1); }}>
       {page === 0 && <Txt variant="title">{step.title}</Txt>}
       <Passage page={pages[page]} index={page} count={pages.length} />
+      <View style={styles.keep}><AskButton passage={pages[page].ref} /></View>
     </CardFrame>
   );
 }
 
-/** Guardar y compartir un pasaje. */
+/** Guardar un pasaje, compartirlo o preguntar por él. */
 function Keep({ passage }: { passage: string }) {
   const { saved, toggle } = useSaved(passage);
   return (
     <View style={styles.keep}>
       <IconButton icon={saved ? "saved" : "save"} word={saved ? "Guardado" : "Guardar"} label={saved ? "Guardado. Toca para quitarlo" : `Guardar ${formatRef(passage)}`} onPress={toggle} />
       <IconButton icon="share" word="Compartir" label={`Compartir ${formatRef(passage)}`} onPress={() => void sharePassage(passage)} />
+      <AskButton passage={passage} />
     </View>
   );
 }

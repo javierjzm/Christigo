@@ -129,8 +129,8 @@ function Navigator() {
         <Stack.Screen name="respuestas" options={{ title: "Tus respuestas" }} />
         <Stack.Screen name="cambiar" options={({ route }) => (route.params as { pregunta?: string } | undefined)?.pregunta ? {} : { headerShown: false, presentation: "fullScreenModal" }} />
         <Stack.Screen name="lectura" options={{ title: "Letra y voz" }} />
-        <Stack.Screen name="tu" options={{ title: "Tú" }} />
         <Stack.Screen name="sesion" options={{ headerShown: false, presentation: "fullScreenModal", animation: "fade" }} />
+        <Stack.Screen name="compartir" options={{ title: "Compartir" }} />
         <Stack.Screen name="libro/[book]/index" />
         <Stack.Screen name="libro/[book]/[chapter]" />
         <Stack.Screen name="etapa/[id]" options={{ headerTransparent: true, headerStyle: { backgroundColor: "transparent" }, headerTintColor: "#ffffff" }} />

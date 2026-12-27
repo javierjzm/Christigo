@@ -9,6 +9,8 @@ const Input = z.object({
   text: z.string().trim().min(1).max(MAX_MESSAGE_LENGTH),
   conversationId: z.uuid().optional(),
   ref: z.string().refine((ref) => getPassage(ref).length > 0).optional(),
+  /** Respuesta ya escrita que acaba de leer: de ella puede ir la pregunta. */
+  about: z.string().max(40).optional(),
   /** Respuestas que la persona no ha querido guardar: sirven para este mensaje y no se anotan. */
   answers: AnswersInput.optional(),
 });
