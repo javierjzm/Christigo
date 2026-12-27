@@ -80,6 +80,10 @@ describe("hilo", () => {
     expect(types("[[JON 1:3]]\nDónde no hay acuerdo: algo.")).toEqual(["thread", "dispute"]);
   });
   test("quita lo que no existe y no enseña referencias a medias", () => {
+    // Casos vistos en respuestas reales: otro código para Marcos y una referencia en mitad de una frase.
+    expect(parseThread("Mira.\n\n[[MRK 9:24]]\nCree y duda.")).toEqual([{ type: "text", text: "Mira." }, { type: "thread", links: [{ ref: "MAR 9:24", note: "Cree y duda." }] }]);
+    expect(parseThread("Reconciliar exige cambio ([[LUK 17:3-4]]). Otros no lo ven así.")).toEqual([{ type: "text", text: "Reconciliar exige cambio (Lucas 17:3-4). Otros no lo ven así." }]);
+    expect(parseThread("Lo cuenta Tácito ([[TAC?]]).")).toEqual([{ type: "text", text: "Lo cuenta Tácito." }]);
     expect(parseThread("Mira.\n\n[[MAT 99:1]]\nNota.")).toEqual([{ type: "text", text: "Mira." }, { type: "text", text: "Nota." }]);
     for (const cut of ["[", "[[", "[[MAT 6", "[[MAT 6:34", "[[MAT 6:34]"]) expect(parseThread(`Uno.\n\n${cut}`, true)).toEqual([{ type: "text", text: "Uno." }]);
   });

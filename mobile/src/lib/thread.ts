@@ -1,4 +1,4 @@
-import { getPassage, passageText, spokenRef } from "./bible";
+import { formatRef, getPassage, passageText, spokenRef } from "./bible";
 
 export type Link = { ref: string; note: string };
 export type Block = { type: "text"; text: string } | { type: "thread"; links: Link[] } | { type: "dispute"; text: string };
@@ -7,6 +7,16 @@ const DISPUTE = /^d[oó]nde no hay acuerdo\s*[.:]\s*/i;
 /** Lo que sigue al título pasa a ser una frase entera. */
 const disputed = (text: string) => { const rest = text.replace(DISPUTE, ""); return rest.charAt(0).toUpperCase() + rest.slice(1); };
 
+/** Otros códigos habituales de los mismos libros: la IA los usa a veces. */
+const OTHER: Record<string, string> = { MRK: "MAR", JHN: "JOH", EZK: "EZE", PHP: "PHI", JAS: "JAM", NAM: "NAH", JOL: "JOE", SNG: "SOL", "1JN": "1JO", "2JN": "2JO", "3JN": "3JO" };
+const known = (ref: string) => ref.trim().replace(/^\w{3}/, (code) => OTHER[code] ?? code);
+
+/** Una referencia en mitad de una frase se escribe con su nombre: solo abre un pasaje si empieza la línea. */
+const inline = (line: string) => line.replace(/\[\[([^\]]+)\]\]/g, (whole, ref: string, at: number) => {
+  if (!line.slice(0, at).trim()) return whole;
+  return getPassage(known(ref)).length ? formatRef(known(ref)) : "";
+}).replace(/ ?\(\s*\)/g, "");
+
 /**
  * Convierte la respuesta de la IA en texto e hilos de pasajes. La IA solo da la referencia, como
  * [[PSA 23:1-4]], y debajo qué aporta; el texto sale de la Biblia de la app. Las referencias que no
@@ -14,7 +24,7 @@ const disputed = (text: string) => { const rest = text.replace(DISPUTE, ""); ret
  */
 export function parseThread(content: string, writing = false): Block[] {
   // Mientras llega, una referencia a medias no se enseña.
-  const text = (writing ? content.replace(/\[\[?[^\]]*\]?$/, "") : content).replaceAll("\r\n", "\n");
+  const text = (writing ? content.replace(/\[\[?[^\]]*\]?$/, "") : content).replaceAll("\r\n", "\n").split("\n").map(inline).join("\n");
   const blocks: Block[] = [];
   const pieces = text.split(/\[\[([^\]]+)\]\]/);
   const push = (paragraph: string) => {
@@ -27,7 +37,7 @@ export function parseThread(content: string, writing = false): Block[] {
       if (i === 0) piece.split(/\n{2,}/).forEach(push);
       return;
     }
-    const ref = piece.trim();
+    const ref = known(piece);
     const following = pieces[i + 1] ?? "";
     const paragraphs = following.split(/\n[ \t]*\n/).map((p) => p.trim()).filter(Boolean);
     // La nota va pegada a la referencia. Entre dos pasajes también vale con una línea en blanco.

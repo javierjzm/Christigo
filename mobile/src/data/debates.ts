@@ -323,7 +323,7 @@ export const DEBATES: Debate[] = [
     ],
     objection: "Los muertos no vuelven, y hay otras explicaciones: visiones de personas en duelo o un relato que fue creciendo. Los Evangelios no coinciden en quién fue al sepulcro ni en dónde se apareció.",
     reply: "Quien cree responde que el duelo no explica bien a un perseguidor como Pablo ni las apariciones a grupos. Y que esas diferencias están en los detalles: en lo principal, los relatos coinciden.",
-    open: "Historiadores no creyentes, como Bart Ehrman, aceptan que algunos discípulos estaban convencidos de haberlo visto. Qué vieron es lo que la historia no puede cerrar. Ahí entra la fe.",
+    open: "Historiadores no creyentes, como Bart Ehrman, aceptan que algunos discípulos estaban convencidos de haberlo visto. Que el sepulcro apareciera vacío lo defienden muchos y otros lo ponen en duda. Qué vieron es lo que la historia no puede cerrar. Ahí entra la fe.",
     links: [
       { ref: "1CO 15:3-5", note: "La lista más antigua que tenemos. Pablo dice que él también la recibió." },
       { ref: "1CO 15:14", note: "Lo que se juega la fe cristiana en esto." },
