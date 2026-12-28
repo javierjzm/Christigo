@@ -18,10 +18,10 @@ export function Button({ children, icon, kind = "main", small, busy = false, dis
   const look = {
     main: { background: theme.red, text: theme.onRed },
     strong: { background: theme.ink, text: theme.page },
-    soft: { background: theme.panel, text: theme.ink },
+    soft: { background: theme.panel, text: theme.ink, edge: theme.edge },
     white: { background: OVER.label, text: OVER.onLabel },
     text: { background: "transparent", text: theme.ink },
-    danger: { background: theme.panel, text: theme.error },
+    danger: { background: theme.panel, text: theme.error, edge: theme.error },
   }[kind];
   const off = Boolean(disabled) && !busy;
   const color = off && kind !== "text" ? theme.muted : look.text;
@@ -32,6 +32,7 @@ export function Button({ children, icon, kind = "main", small, busy = false, dis
       disabled={disabled || busy}
       style={({ pressed }) => [
         styles.base, small && styles.small, kind === "text" && styles.text,
+        "edge" in look && { borderWidth: 1.5, borderColor: off ? theme.line : look.edge },
         { backgroundColor: off && kind !== "text" ? theme.line : look.background },
         pressed && (kind === "main" ? { backgroundColor: theme.redPressed } : styles.pressed), style,
       ]}

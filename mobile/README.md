@@ -42,13 +42,14 @@ Pensado para mayores de 40 años. Reglas que cumplen todas las pantallas:
 - Nada avanza solo, salvo las páginas mientras se escuchan, ni depende de deslizar, mantener pulsado o acertar en una zona invisible.
 - Letra de 17, 19 y 22, con tamaño Normal, Grande y Muy grande dentro de la app ([size-picker.tsx](src/components/size-picker.tsx)), que se suma al del teléfono.
 - El texto va sobre fondo liso, nunca encima del cuadro.
+- Lo que se toca o se rellena lleva borde visible (`edge`, en `src/theme/colors.ts`), no solo un gris claro.
 
 Cinco pestañas para todo el mundo: Hoy, Viaje, Preguntar (la principal, en el centro), Biblia y Tú.
 
 - **Hoy.** El cuadro de la etapa, qué trozo se pinta hoy y un botón: «Empezar». Abre la sesión ([sesion.tsx](src/app/sesion.tsx)): versículo, para situarte, lectura, qué significa, hablarlo y para llevarte. Las tarjetas las decide [cards.ts](src/lib/cards.ts) y se retoma donde se dejó.
-- **Viaje.** Cuánto se lleva y todas las partes, con sus etapas en Hecho, Ahora o Pendiente ([route.ts](src/lib/route.ts)). Cualquier etapa se puede empezar cuando se quiera. Sin rachas ni premios. Son 90 días: tres según el cuestionario y 87 iguales para todos, escritos en `src/content/journey.ts` (en la raíz), cada uno con su situación, su explicación y su pregunta. Las claves, como `jonas/1`, no se cambian: con ellas se guarda lo leído.
+- **Viaje.** Cuánto se lleva, «Seguir» y las siete partes como una tira de paisajes ([landscape.tsx](src/components/landscape.tsx)). Quien camina está en la parte que toca, la única abierta; las demás se abren al tocarlas y enseñan sus etapas en Hecho, Ahora, Empezado o Pendiente ([route.ts](src/lib/route.ts)). El paisaje de cada parte se elige en `PART_LAND`, en `src/lib/art.ts`. Cualquier etapa se puede empezar cuando se quiera. Sin rachas ni premios. Son 90 días: tres según el cuestionario y 87 iguales para todos, escritos en `src/content/journey.ts` (en la raíz), cada uno con su situación, su explicación y su pregunta. Las claves, como `jonas/1`, no se cambian: con ellas se guarda lo leído.
 - **Preguntar.** Escribir una pregunta, pedir lecturas a medida y volver a las conversaciones anteriores. Cada respuesta enseña de qué versículos sale y dónde no hay acuerdo. Las preguntas propuestas llevan respuesta escrita (`src/content/talks.ts` en la raíz) y no gastan IA.
-- **Biblia.** Los libros y el buscador. Los capítulos se leen página a página.
+- **Biblia.** El buscador, «Seguir en…» y los 66 libros en una columna, numerados y por grupos, con una línea de qué cuenta cada uno (`src/content/library.ts` en la raíz). Los capítulos se leen página a página.
 
 **Cada etapa es un cuadro que se pinta.** Empieza a lápiz y cada día leído pinta un trozo; lo más importante queda para el final. Qué cuadro lleva cada etapa, cómo se llaman sus trozos y dónde están se decide en `src/data/paintings.json`. Tras cambiarlo hay que preparar otra vez las imágenes con `python scripts/paint.py`, que deja en `assets/paint/` el dibujo y los trozos ya recortados. Se ven en [painting.tsx](src/components/painting.tsx), y todos juntos en [cuadros.tsx](src/app/cuadros.tsx). Las 29 etapas suman menos de 8 MB, y una prueba lo comprueba.
 

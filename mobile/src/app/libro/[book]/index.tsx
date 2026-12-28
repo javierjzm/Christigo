@@ -40,7 +40,7 @@ export default function BookScreen() {
               onPress={() => router.push({ pathname: "/historia", params: { libro: book, capitulo: String(n) } })}
               style={({ pressed }) => pressed && styles.pressed}
             >
-              <View style={[styles.circle, { backgroundColor: theme.panel }]}>
+              <View style={[styles.circle, { backgroundColor: theme.panel, borderColor: theme.edge }]}>
                 <Txt variant="strong" maxFontSizeMultiplier={1.5} style={styles.number}>{n}</Txt>
                 {read && <Icon name="check" color={theme.success} size={16} />}
               </View>
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   missing: { flex: 1, alignItems: "center", justifyContent: "center" },
   grid: { flexDirection: "row", flexWrap: "wrap", rowGap: 14, paddingHorizontal: GUTTER, paddingTop: 20, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   legend: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: GUTTER, paddingTop: 10, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
-  circle: { width: CIRCLE, height: CIRCLE, borderRadius: CIRCLE / 2, alignItems: "center", justifyContent: "center" },
+  circle: { width: CIRCLE, height: CIRCLE, borderRadius: CIRCLE / 2, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
   number: { lineHeight: 24 },
   pressed: { opacity: 0.6 },
 });

@@ -64,7 +64,7 @@ export function QuizQuestion({ step, chosen, onChange, titleRef }: Props) {
             const locked = o.plan && !premium ? plan[o.plan] : undefined;
             return (
               <Pressable key={o.id} accessibilityRole={role} aria-checked={on} aria-disabled={Boolean(locked)} disabled={Boolean(locked)} accessibilityLabel={[o.label, o.sample ?? o.hint, locked].filter(Boolean).join(". ")} onPress={() => press(o.id)}
-                style={({ pressed }) => [styles.option, { backgroundColor: on ? theme.mine : theme.panel }, pressed && styles.pressed]}>
+                style={({ pressed }) => [styles.option, { backgroundColor: on ? theme.mine : theme.panel, borderColor: on ? theme.mine : theme.edge }, pressed && styles.pressed]}>
                 <View style={styles.words}>
                   <Txt variant="strong" color={locked && !on ? theme.muted : ink}>{o.label}</Txt>
                   {(o.sample ?? o.hint) && <Txt color={on ? theme.onMine : theme.muted} style={styles.sample}>{o.sample ?? o.hint}</Txt>}
@@ -86,7 +86,7 @@ export function QuizQuestion({ step, chosen, onChange, titleRef }: Props) {
 const styles = StyleSheet.create({
   mine: { alignSelf: "flex-end", maxWidth: "88%", borderRadius: 21, borderBottomRightRadius: 5, paddingHorizontal: 16, paddingVertical: 10 },
   options: { gap: 9 },
-  option: { minHeight: 56, borderRadius: 17, paddingHorizontal: 18, paddingVertical: 13, flexDirection: "row", alignItems: "center", gap: 12 },
+  option: { minHeight: 56, borderWidth: 1.5, borderRadius: 17, paddingHorizontal: 18, paddingVertical: 13, flexDirection: "row", alignItems: "center", gap: 12 },
   words: { flex: 1, gap: 3 },
   sample: { fontSize: 17, lineHeight: 24 },
   box: { width: 24, height: 24, borderWidth: 2, alignItems: "center", justifyContent: "center" },

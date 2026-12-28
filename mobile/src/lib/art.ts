@@ -54,6 +54,12 @@ export const TOPIC_ART: Record<string, ArtId> = {
 /** El cuadro de cada etapa del viaje, uno distinto para cada una. */
 export const STAGE_ART = Object.fromEntries(Object.entries(PAINTINGS).map(([stage, p]) => [stage, p.art])) as Record<string, ArtId>;
 
+/** El paisaje de cada parte del viaje y por dónde se recorta: el mar del éxodo, el desierto de Elías, el naufragio... */
+export const PART_LAND: Record<string, { art: ArtId; at: [number, number] }> = {
+  inicio: { art: "mar", at: [50, 80] }, comienzos: { art: "eden", at: [50, 40] }, egipto: { art: "marrojo", at: [100, 45] },
+  reyes: { art: "elias", at: [50, 40] }, poemas: { art: "estrellas", at: [50, 35] }, jesus: { art: "trigal", at: [50, 45] }, primeros: { art: "ola", at: [50, 55] },
+};
+
 /** Escenas con cuadro propio: libro, capítulo y cuadros. */
 const SCENES: [string, number, ArtId[]][] = [
   ["GEN", 1, ["eden", "ola"]], ["GEN", 2, ["eden", "lirios"]], ["GEN", 3, ["eden", "lirios"]], ["GEN", 11, ["babel"]], ["GEN", 12, ["abraham", "trigal"]], ["GEN", 37, ["tunica", "trigal"]], ["DAN", 6, ["daniel"]], ["LUK", 15, ["hijo", "trigal"]], ["LUK", 10, ["samaritano"]],

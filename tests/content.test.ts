@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { BOOKS } from "@/content/books";
+import { BOOKS, NEW_TESTAMENT, OLD_TESTAMENT } from "@/content/books";
+import { LIBRARY } from "@/content/library";
 import { PLANS } from "@/content/plans";
 import { QUESTIONS } from "@/content/questions";
 import { hasAnswers, options, QUIZ_KEYS, readAnswers } from "@/content/quiz";
@@ -52,4 +53,13 @@ test("las respuestas de fuera se limpian y se señalan las desconocidas", () => 
   expect(readAnswers({ tone: "raro", avoid: "prueba", style: ["directo"] }).wrong).toEqual(["style", "tone", "avoid"]);
   expect(readAnswers(null)).toEqual({ answers: {}, wrong: [] });
   expect(hasAnswers({ avoid: [] })).toBe(false);
+});
+
+test("los 66 libros van en grupos, en su orden y cada uno con su línea", () => {
+  expect(LIBRARY.flatMap((g) => Object.keys(g.books))).toEqual(Object.keys(BOOKS));
+  for (const g of LIBRARY) for (const [code, line] of Object.entries(g.books)) {
+    expect(Object.hasOwn(g.testament === "Antiguo Testamento" ? OLD_TESTAMENT : NEW_TESTAMENT, code), code).toBe(true);
+    expect(line, code).toMatch(/^[A-ZÁÉÍÓÚ].{20,70}\.$/);
+  }
+  expect(getChapter("2JO", 1)).toHaveLength(13);
 });

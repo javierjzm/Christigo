@@ -93,7 +93,7 @@ export function Starts({ ideas, room = false }: { ideas: Idea[]; room?: boolean 
     <View style={styles.starts}>
       {ideas.map((q) => (
         <Pressable key={q.text} accessibilityRole="button" onPress={q.go}
-          style={({ pressed }) => [styles.start, room ? [styles.outlined, { borderColor: theme.onRoom, backgroundColor: pressed ? theme.roomPressed : "transparent" }] : [{ backgroundColor: theme.panel }, pressed && styles.pressed]]}>
+          style={({ pressed }) => [styles.start, room ? [styles.outlined, { borderColor: theme.onRoom, backgroundColor: pressed ? theme.roomPressed : "transparent" }] : [{ backgroundColor: theme.panel, borderWidth: 1.5, borderColor: theme.edge }, pressed && styles.pressed]]}>
           <Txt variant="strong" color={room ? theme.onRoom : undefined} style={styles.fill}>{q.text}</Txt>
           <Icon name="forward" color={room ? theme.onRoom : theme.muted} size={15} />
         </Pressable>

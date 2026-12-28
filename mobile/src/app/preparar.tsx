@@ -57,7 +57,7 @@ export default function PrepareScreen() {
               <View style={styles.examples}>
                 <Txt variant="strong">Por ejemplo</Txt>
                 {EXAMPLES.map((e) => (
-                  <Pressable key={e} accessibilityRole="button" accessibilityHint="Lo escribe por ti" onPress={() => setText(e)} style={({ pressed }) => [styles.example, { backgroundColor: theme.panel }, pressed && styles.pressed]}>
+                  <Pressable key={e} accessibilityRole="button" accessibilityHint="Lo escribe por ti" onPress={() => setText(e)} style={({ pressed }) => [styles.example, { backgroundColor: theme.panel, borderColor: theme.edge }, pressed && styles.pressed]}>
                     <Txt>{e}</Txt>
                   </Pressable>
                 ))}
@@ -68,7 +68,7 @@ export default function PrepareScreen() {
               <View accessibilityRole="radiogroup" accessibilityLabel="Cuántos días" style={styles.days}>
                 {DAY_OPTIONS.map((n) => (
                   <Pressable key={n} accessibilityRole="radio" aria-checked={days === n} accessibilityLabel={`${n} días`} onPress={() => setDays(n)}
-                    style={[styles.day, { borderColor: days === n ? theme.ink : theme.ringDone, backgroundColor: days === n ? theme.panel : theme.page }]}>
+                    style={[styles.day, { borderColor: days === n ? theme.ink : theme.edge, backgroundColor: days === n ? theme.panel : theme.page }]}>
                     <Txt variant="strong">{`${n} días`}</Txt>
                   </Pressable>
                 ))}
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   page: { paddingHorizontal: GUTTER, paddingTop: 10, gap: 20, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   area: { minHeight: 130, textAlignVertical: "top", paddingTop: 14 },
   examples: { gap: 10 },
-  example: { minHeight: 56, borderRadius: 17, paddingHorizontal: 18, paddingVertical: 13, justifyContent: "center" },
+  example: { minHeight: 56, borderWidth: 1.5, borderRadius: 17, paddingHorizontal: 18, paddingVertical: 13, justifyContent: "center" },
   pressed: { opacity: 0.75 },
   days: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   day: { minHeight: 56, flexGrow: 1, borderWidth: 2, borderRadius: 17, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },

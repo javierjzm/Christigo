@@ -21,7 +21,7 @@ export function Field({ label, hint, style, ...props }: Props) {
         {...props}
         onFocus={(e) => { setFocused(true); props.onFocus?.(e); }}
         onBlur={(e) => { setFocused(false); props.onBlur?.(e); }}
-        style={[styles.input, { color: theme.ink, borderColor: focused ? theme.ink : theme.panel, backgroundColor: theme.panel, fontSize }, style]}
+        style={[styles.input, { color: theme.ink, borderColor: focused ? theme.ink : theme.edge, backgroundColor: theme.page, fontSize }, style]}
       />
       {hint && <Txt variant="small" accessible={false}>{hint}</Txt>}
     </View>
