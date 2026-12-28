@@ -1,10 +1,15 @@
 import type { ArtId } from "./art";
 
 export const ART_IMAGES: Record<ArtId, number> = {
+  abraham: require("../../assets/art/abraham.jpg"),
+  arpa: require("../../assets/art/arpa.jpg"),
   babel: require("../../assets/art/babel.jpg"),
+  becerro: require("../../assets/art/becerro.jpg"),
   belen: require("../../assets/art/belen.jpg"),
+  caida: require("../../assets/art/caida.jpg"),
   caminante: require("../../assets/art/caminante.jpg"),
   daniel: require("../../assets/art/daniel.jpg"),
+  eden: require("../../assets/art/eden.jpg"),
   elias: require("../../assets/art/elias.jpg"),
   espigas: require("../../assets/art/espigas.jpg"),
   ester: require("../../assets/art/ester.jpg"),
@@ -13,6 +18,7 @@ export const ART_IMAGES: Record<ArtId, number> = {
   isaias: require("../../assets/art/isaias.jpg"),
   jacob: require("../../assets/art/jacob.jpg"),
   jeremias: require("../../assets/art/jeremias.jpg"),
+  jerico: require("../../assets/art/jerico.jpg"),
   job: require("../../assets/art/job.jpg"),
   jonas: require("../../assets/art/jonas.jpg"),
   lavatorio: require("../../assets/art/lavatorio.jpg"),
@@ -23,9 +29,14 @@ export const ART_IMAGES: Record<ArtId, number> = {
   ola: require("../../assets/art/ola.jpg"),
   pablo: require("../../assets/art/pablo.jpg"),
   paloma: require("../../assets/art/paloma.jpg"),
+  pastores: require("../../assets/art/pastores.jpg"),
+  redes: require("../../assets/art/redes.jpg"),
   rut: require("../../assets/art/rut.jpg"),
+  salomon: require("../../assets/art/salomon.jpg"),
   samaritano: require("../../assets/art/samaritano.jpg"),
+  sermon: require("../../assets/art/sermon.jpg"),
   tempestad: require("../../assets/art/tempestad.jpg"),
   trigal: require("../../assets/art/trigal.jpg"),
+  tunica: require("../../assets/art/tunica.jpg"),
   zarza: require("../../assets/art/zarza.jpg"),
 };

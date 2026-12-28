@@ -1,0 +1,36 @@
+{
+  "inicio": { "art": "caminante", "title": "El caminante sobre el mar de nubes", "parts": [["el cielo", [50, 12, 80, 26]], ["la niebla y las montañas"], ["al caminante", [50, 46, 12, 18], [50, 95, 75, 30]]] },
+  "creacion": { "art": "eden", "title": "El jardín del Edén", "parts": [["los árboles del jardín"], ["la luz del fondo", [54, 38, 23, 40]]] },
+  "noe": { "art": "paloma", "title": "El regreso de la paloma al arca", "parts": [["la ropa y la paja"], ["la paloma y los rostros", [35, 22, 17, 18], [55, 32, 17, 14], [46, 42, 20, 13]]] },
+  "babel": { "art": "babel", "title": "La torre de Babel", "parts": [["la torre entera"]] },
+  "abraham": { "art": "abraham", "title": "El viaje de Abraham de Ur a Canaán", "parts": [["la caravana y el cielo"], ["a Abraham y a los niños", [61, 63, 12, 34], [45, 71, 13, 23]]] },
+  "jacob": { "art": "jacob", "title": "El sueño de Jacob", "parts": [["el árbol y el campo"], ["a Jacob y la luz", [78, 18, 24, 34], [70, 62, 22, 24]]] },
+  "jose": { "art": "tunica", "title": "La túnica de José", "parts": [["el suelo y el perro", [82, 92, 40, 13], [28, 97, 40, 9]], ["la ventana y las paredes"], ["a los dos hermanos del fondo", [61, 44, 12, 34]], ["la túnica y a quienes la traen", [12, 56, 14, 38], [32, 52, 14, 34], [44, 50, 9, 32]], ["a Jacob, el padre", [88, 48, 17, 36]]] },
+
+  "moises": { "art": "zarza", "title": "Moisés ante la zarza que arde", "parts": [["el cielo y el rebaño"], ["las ramas que arden", [84, 26, 24, 40]], ["a Moisés", [50, 14, 15, 16], [38, 36, 24, 18], [58, 52, 20, 22]]] },
+  "desierto": { "art": "becerro", "title": "La adoración del becerro de oro", "parts": [["el cielo y los árboles"], ["a la gente que mira", [78, 68, 27, 34]], ["el becerro de oro y el baile", [33, 32, 22, 22], [25, 72, 30, 30]]] },
+  "jerico": { "art": "jerico", "title": "La toma de Jericó", "parts": [["el río y las casas"], ["las trompetas y el arca", [50, 80, 75, 29]]] },
+
+  "historia-rut": { "art": "rut", "title": "Rut en el campo de Booz", "parts": [["el cielo y los árboles", [50, 6, 75, 24]], ["el campo de espigas"], ["a Booz y a su criado", [17, 57, 13, 44], [33, 55, 10, 36]], ["a Rut", [70, 57, 13, 42]]] },
+  "david": { "art": "arpa", "title": "El rey David tocando el arpa", "parts": [["el arpa y la sombra"], ["el manto de armiño", [18, 78, 34, 30], [45, 64, 14, 12]], ["las manos", [64, 80, 22, 17], [44, 92, 14, 12], [90, 94, 14, 12]], ["el rostro de David", [36, 32, 25, 24]]] },
+  "elias": { "art": "elias", "title": "Elías en el desierto", "parts": [["las montañas y el cielo"], ["los árboles y a Elías", [30, 48, 24, 52], [60, 84, 22, 17]]] },
+  "ester": { "art": "ester", "title": "Ester denuncia a Amán", "parts": [["el palacio"], ["a Ester y al rey", [15, 62, 18, 44], [36, 45, 18, 32]]] },
+  "jeremias": { "art": "jeremias", "title": "Jeremías lamenta la destrucción de Jerusalén", "parts": [["las ruinas y la noche"], ["la ciudad a lo lejos", [12, 46, 20, 28]], ["los tesoros del templo", [62, 66, 22, 12]], ["el manto y la alfombra", [32, 74, 28, 26]], ["a Jeremías", [57, 45, 17, 15]]] },
+  "daniel": { "art": "daniel", "title": "Daniel en el foso de los leones", "parts": [["a Daniel y a los leones"]] },
+  "jonas": { "art": "jonas", "title": "Jonás y el gran pez", "parts": [["el cielo y el mar"], ["las rocas de la orilla", [92, 55, 14, 65], [76, 99, 25, 11]], ["el gran pez", [27, 60, 30, 38], [58, 20, 28, 22], [76, 40, 8, 26]], ["a Jonás", [55, 72, 23, 25], [72, 48, 13, 22], [84, 62, 9, 11]]] },
+
+  "salmos": { "art": "estrellas", "title": "Noche estrellada sobre el Ródano", "parts": [["la orilla"], ["a la pareja que pasea", [76, 89, 10, 13]], ["el río y sus reflejos", [50, 60, 80, 14]], ["las luces del pueblo", [50, 45, 85, 6]], ["las estrellas", [50, 16, 95, 32]]] },
+  "proverbios": { "art": "salomon", "title": "El sueño de Salomón", "parts": [["las nubes y la sombra"], ["la luz que baja del cielo", [36, 24, 26, 30], [55, 28, 14, 14]], ["a Salomón dormido", [80, 70, 26, 28]]] },
+  "eclesiastes": { "art": "mar", "title": "El monje junto al mar", "parts": [["el cielo"], ["al monje junto al mar", [50, 92, 95, 18]]] },
+  "job": { "art": "job", "title": "Job y sus amigos", "parts": [["las montañas"], ["a Job y a sus amigos", [27, 74, 28, 25], [57, 66, 11, 18], [80, 60, 16, 38]]] },
+
+  "nacimiento": { "art": "pastores", "title": "La adoración de los pastores", "parts": [["a los pastores"], ["a María y al niño", [58, 57, 29, 27]]] },
+  "monte": { "art": "sermon", "title": "El sermón de la montaña", "parts": [["el cielo", [40, 6, 80, 24]], ["las rocas"], ["a la gente del fondo", [14, 48, 17, 17], [42, 46, 14, 12]], ["a los de la derecha", [89, 40, 12, 24]], ["a quien escucha en el suelo", [33, 77, 19, 21]], ["al hombre del turbante", [80, 78, 18, 23]], ["a Jesús", [66, 37, 16, 23]]] },
+  "milagros": { "art": "tempestad", "title": "La tormenta en el mar de Galilea", "parts": [["el cielo y el mar"], ["la barca y la ola", [32, 68, 27, 22], [58, 44, 22, 26], [66, 74, 24, 13]]] },
+  "parabolas": { "art": "hijo", "title": "El regreso del hijo pródigo", "parts": [["el suelo", [55, 95, 75, 10]], ["la casa en sombra"], ["al hombre sentado", [64, 47, 12, 18]], ["al hermano mayor", [83, 45, 15, 38]], ["la ropa rota del hijo", [27, 81, 20, 17]], ["el rostro y el manto del padre", [29, 41, 22, 14]], ["las manos del padre", [28, 60, 17, 10]]] },
+  "pasion": { "art": "lavatorio", "title": "Jesús lava los pies a Pedro", "parts": [["la mesa y a los discípulos"], ["el suelo y las sandalias", [80, 86, 35, 17]], ["a Pedro", [76, 34, 22, 34]], ["a Jesús", [36, 42, 20, 26], [28, 78, 30, 26], [60, 66, 12, 17]]] },
+
+  "pedro": { "art": "redes", "title": "La pesca milagrosa", "parts": [["el cielo y la otra orilla", [50, 8, 85, 24]], ["el agua y las grullas"], ["a los pescadores", [80, 48, 27, 20], [44, 48, 12, 28]], ["a Jesús", [9, 52, 13, 25]], ["a Pedro", [28, 56, 12, 17]]] },
+  "hechos": { "art": "caida", "title": "La conversión de san Pablo", "parts": [["el caballo"], ["a Pablo", [58, 86, 45, 16], [28, 68, 13, 15], [91, 66, 12, 14]]] },
+  "cartas": { "art": "pablo", "title": "San Pablo escribiendo sus cartas", "parts": [["la mesa y los libros"], ["a Pablo", [55, 34, 17, 28], [76, 48, 18, 28], [22, 62, 10, 14]]] }
+}

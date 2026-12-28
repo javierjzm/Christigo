@@ -134,6 +134,8 @@ function Navigator() {
         <Stack.Screen name="libro/[book]/index" />
         <Stack.Screen name="libro/[book]/[chapter]" />
         <Stack.Screen name="etapa/[id]" options={{ headerTransparent: true, headerStyle: { backgroundColor: "transparent" }, headerTintColor: "#ffffff" }} />
+        <Stack.Screen name="cuadros" options={{ title: "Tus cuadros" }} />
+        <Stack.Screen name="cuadro/[id]" options={{ title: "Tu cuadro" }} />
         <Stack.Screen name="recordatorio" options={{ title: "Versículo diario" }} />
       </Stack.Protected>
       <Stack.Protected guard={!needsQuiz && signedIn}>

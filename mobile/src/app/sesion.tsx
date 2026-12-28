@@ -4,21 +4,22 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "rea
 import { Platform, ScrollView, StyleSheet, useWindowDimensions, View, type TextInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AskButton } from "@/components/ask-button";
-import { Bar } from "@/components/bar";
 import { Button } from "@/components/button";
 import { CardFoot, CardFrame, CardHead, Passage } from "@/components/card-frame";
 import { Chat, useStepIdeas } from "@/components/chat";
 import { IconButton } from "@/components/icon-button";
 import { Invite } from "@/components/invite";
+import { Painting, Pieces } from "@/components/painting";
 import { Picture } from "@/components/picture";
 import { Txt } from "@/components/text";
 import { Toast } from "@/components/toast";
 import { focusOn, useScale } from "@/lib/access";
 import { formatRef, passageText } from "@/lib/bible";
 import { cardsOf, readPlace, savePlace, type Card, type Place, paragraphs } from "@/lib/cards";
+import { canvasHeight, canvasOf } from "@/lib/paint";
 import { stepByKey, type Step } from "@/lib/steps";
 import { usePremium } from "@/lib/queries";
-import { isWhole, placeOf } from "@/lib/route";
+import { placeOf } from "@/lib/route";
 import { sharePassage } from "@/lib/share";
 import { pictureHeight, shotOf } from "@/lib/story";
 import { useTalk } from "@/lib/talk";
@@ -37,7 +38,8 @@ export default function SessionScreen() {
   const { clave, verso } = useLocalSearchParams<{ clave?: string; verso?: string }>();
   const { next } = useRoute();
   const [key, setKey] = useState(clave ?? next?.key);
-  const [ended, setEnded] = useState(false);
+  /** Al terminar, si la lectura era nueva: solo entonces se pinta un trozo. */
+  const [ended, setEnded] = useState<{ fresh: boolean } | null>(null);
   const step = stepByKey(key ?? "");
   return (
     <View style={[styles.fill, { backgroundColor: theme.page }]}>
@@ -47,20 +49,20 @@ export default function SessionScreen() {
           <Txt variant="heading" center>{key ? "Esta lectura no existe." : "Has terminado el viaje."}</Txt>
           <Button onPress={leave}>Volver</Button>
         </View>
-      ) : ended ? <Ended step={step} onNext={(to) => { setKey(to.key); setEnded(false); }} />
-        : <Cards key={step.key} step={step} fromVerse={verso !== undefined} onEnd={() => setEnded(true)} />}
+      ) : ended ? <Ended step={step} fresh={ended.fresh} onNext={(to) => { setKey(to.key); setEnded(null); }} />
+        : <Cards key={step.key} step={step} fromVerse={verso !== undefined} onEnd={(fresh) => setEnded({ fresh })} />}
       <Toast />
     </View>
   );
 }
 
-function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onEnd: () => void }) {
+function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onEnd: (fresh: boolean) => void }) {
   const theme = useTheme();
   const premium = usePremium();
   const talk = useTalk();
   const daily = useDaily();
   const finishStep = useFinishStep();
-  const { parts } = useRoute();
+  const { parts, done } = useRoute();
   const pages = usePages({ dia: step.key })!.pages;
   /** Dónde se quedó, si es de esta lectura. El versículo solo sale el día en que está sin leer. */
   const [start] = useState(() => {
@@ -84,10 +86,11 @@ function Cards({ step, fromVerse, onEnd }: { step: Step; fromVerse: boolean; onE
   useEffect(() => { savePlace(JSON.parse(code) as Place); }, [code]);
 
   const finish = () => {
+    const fresh = !done(step.key);
     finishStep(step.key, placeOf(parts, step.key) !== null);
     talk.reset();
     savePlace(null);
-    onEnd();
+    onEnd(fresh);
   };
   const go = (by: 1 | -1) => {
     if (card === "reading" && pages[page + by]) return setNow({ card, at: pages[page + by].ref });
@@ -190,26 +193,35 @@ function Talking({ step, head, foot }: { step: Step; head: ReactNode; foot: Reac
   );
 }
 
-/** El día, hecho: cuánto se lleva y qué viene. Lo primero es poder parar. */
-function Ended({ step, onNext }: { step: Step; onNext: (step: Step) => void }) {
+/** El día, hecho: el trozo que se acaba de pintar y qué viene. Lo primero es poder parar. */
+function Ended({ step, fresh, onNext }: { step: Step; fresh: boolean; onNext: (step: Step) => void }) {
   const insets = useSafeAreaInsets();
-  const { parts, done, next, count, total } = useRoute();
-  const picture = pictureHeight(useWindowDimensions().height, useScale()) > 0;
+  const { height } = useWindowDimensions();
+  const scale = useScale();
+  const { parts, done, next } = useRoute();
   const reminder = useReminder();
   const title = useRef<TextInstance>(null);
   useEffect(() => focusOn(title), []);
-  const at = placeOf(parts, step.key);
+  const stage = placeOf(parts, step.key)?.stage;
+  const canvas = stage && canvasOf(stage, done);
+  const coming = next && placeOf(parts, next.key)!.stage;
+  const painted = fresh && canvas?.last;
   return (
     <View style={[styles.fill, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={styles.ended}>
-        {picture && <View style={styles.art}><Picture art={step.art} /></View>}
-        <Txt ref={title} variant="display">Por hoy está hecho</Txt>
-        {at && isWhole(at.stage, done) && <Txt variant="heading">{`Has terminado «${at.stage.name}».`}</Txt>}
-        <View style={styles.count}>
-          <Txt variant="strong">{`${count} de ${total} días hechos`}</Txt>
-          <Bar value={count / total} />
-        </View>
-        <Txt>{next ? `Mañana: «${next.title}»` : "Has terminado el viaje entero. La Biblia sigue aquí cuando quieras."}</Txt>
+        {canvas ? <Painting canvas={canvas} height={canvasHeight(height, scale, 0.44)} fresh={fresh} />
+          : pictureHeight(height, scale) > 0 && <View style={styles.art}><Picture art={step.art} /></View>}
+        {canvas && <Pieces canvas={canvas} />}
+        <Txt ref={title} variant="display">{painted ? `Has pintado ${painted}` : "Por hoy está hecho"}</Txt>
+        {canvas?.whole && fresh && (
+          <View style={styles.whole}>
+            <Txt variant="strong">{`Cuadro terminado: «${canvas.title}», de ${canvas.credit}.`}</Txt>
+            <Button kind="text" small icon="share" style={styles.left} onPress={() => router.push({ pathname: "/cuadro/[id]", params: { id: canvas.stage } })}>Guardarlo o compartirlo</Button>
+          </View>
+        )}
+        <Txt>{!next || !coming ? "Has terminado el viaje entero. La Biblia sigue aquí cuando quieras."
+          : canvas && coming.id === canvas.stage ? `Mañana pintas ${canvas.next}, con «${next.title}».`
+          : canvas?.whole ? `Mañana empiezas otro cuadro, «${coming.name}», con «${next.title}».` : `Mañana: «${next.title}»`}</Txt>
         {reminder === null && Platform.OS !== "web" && (
           <View style={styles.remind}>
             <Txt>¿Quieres que te avise mañana? Te llega el versículo del día, a tu hora.</Txt>
@@ -232,7 +244,7 @@ const styles = StyleSheet.create({
   intro: { gap: 8 },
   ended: { padding: GUTTER, gap: 16, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },
   art: { height: 200, borderRadius: 22, overflow: "hidden", backgroundColor: OVER.onLabel },
-  count: { gap: 8 },
+  whole: { gap: 2 },
   remind: { gap: 4 },
   left: { alignSelf: "flex-start", paddingHorizontal: 0 },
   actions: { paddingHorizontal: GUTTER, paddingTop: 12, gap: 12, width: "100%", maxWidth: MAX_WIDTH, alignSelf: "center" },

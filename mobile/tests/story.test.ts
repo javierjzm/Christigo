@@ -12,7 +12,7 @@ const days = JOURNEY.flatMap((p) => p.stages).flatMap((s) => s.days);
 
 test("cada tema y cada etapa tiene su cuadro", () => {
   for (const t of TOPICS) expect(ART[TOPIC_ART[t.id]]).toBeDefined();
-  expect(Object.keys(STAGE_ART).sort()).toEqual(JOURNEY.flatMap((p) => p.stages).map((s) => s.id).sort());
+  expect(Object.keys(STAGE_ART).sort()).toEqual(["inicio", ...JOURNEY.flatMap((p) => p.stages).map((s) => s.id)].sort());
   for (const id of Object.values(STAGE_ART)) expect(ART[id]).toBeDefined();
 });
 

@@ -2,7 +2,7 @@ import { JOURNEY, STORY_PARTS } from "@/data/journey";
 import { planById } from "@/data/plans";
 import type { Answers } from "@/data/quiz";
 import { topicById } from "@/data/topics";
-import { STAGE_ART, TOPIC_ART, type ArtId } from "./art";
+import { STAGE_ART, type ArtId } from "./art";
 import { stepByKey, type Step } from "./steps";
 
 export type Stage = { id: string; name: string; why: string; art: ArtId; steps: Step[] };
@@ -26,7 +26,8 @@ type Done = (key: string) => boolean;
 /** Cuenta también lo leído en etapas que repetían lo mismo. */
 export const withSame = (done: Done): Done => (key) => done(key) || (SAME[key]?.every(done) ?? false);
 
-const list = (names: string[]) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} y ${names.at(-1)}`;
+/** "uno, dos y tres" */
+export const listed = (names: string[]) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} y ${names.at(-1)}`;
 
 /** Sin temas elegidos, el que mejor encaja con lo que ha contado. */
 const topicFor = (a: Answers) => (a.mood === "duras" || a.motive === "momento" ? "consuelo" : a.mood === "cambio" ? "decisiones" : "calma");
@@ -39,8 +40,8 @@ function start(answers: Answers, topics: string[], begun: string[]): Stage {
   const steps = kept.length === 3 ? kept : [0, 1, 2].flatMap((i) => stepByKey(`${ids[i % ids.length]}/${Math.floor(i / ids.length) + 1}`) ?? []);
   const from = [...new Set(steps.map((s) => s.key.split("/")[0]))];
   return {
-    id: "inicio", name: "Primeros pasos", art: TOPIC_ART[from[0]],
-    why: from.every((t) => wanted.includes(t)) ? `Tres pasajes cortos, porque elegiste ${list(from.map((t) => topicById(t)!.name.toLowerCase()))}.` : "Tres pasajes cortos para empezar.",
+    id: "inicio", name: "Primeros pasos", art: STAGE_ART.inicio,
+    why: from.every((t) => wanted.includes(t)) ? `Tres pasajes cortos, porque elegiste ${listed(from.map((t) => topicById(t)!.name.toLowerCase()))}.` : "Tres pasajes cortos para empezar.",
     steps,
   };
 }

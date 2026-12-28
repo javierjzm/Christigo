@@ -1,17 +1,15 @@
-import { Image } from "expo-image";
 import { router } from "expo-router";
-import * as Sharing from "expo-sharing";
-import { useRef, useState } from "react";
-import { Platform, StyleSheet, Text, useWindowDimensions, View, type ViewInstance } from "react-native";
-import { captureRef, releaseCapture } from "react-native-view-shot";
+import { useState } from "react";
+import { Platform, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Brand } from "@/components/brand";
 import { Button } from "@/components/button";
 import { SwitchRow } from "@/components/row";
 import { Block, StackScreen } from "@/components/screen";
 import { Txt } from "@/components/text";
-import { say } from "@/components/toast";
 import { formatRef, passageText } from "@/lib/bible";
 import { sharePassage } from "@/lib/share";
 import { currentCard, type ShareCard } from "@/lib/share-card";
+import { useShareImage } from "@/lib/share-image";
 import { excerpt } from "@/lib/story";
 import { fonts, GUTTER } from "@/theme";
 
@@ -19,8 +17,7 @@ import { fonts, GUTTER } from "@/theme";
 export default function ShareScreen() {
   const [card] = useState(currentCard);
   const [asked, setAsked] = useState(!card?.mine);
-  const [busy, setBusy] = useState(false);
-  const picture = useRef<ViewInstance>(null);
+  const { view, busy, send } = useShareImage();
   if (!card) {
     return (
       <StackScreen>
@@ -31,24 +28,13 @@ export default function ShareScreen() {
       </StackScreen>
     );
   }
-  const send = async () => {
-    // El navegador no comparte archivos en todas partes: ahí va el pasaje escrito.
-    if (Platform.OS === "web") return void sharePassage(card.ref);
-    setBusy(true);
-    try {
-      const uri = await captureRef(picture, { format: "png", result: "tmpfile" });
-      await Sharing.shareAsync(uri, { mimeType: "image/png", UTI: "public.png", dialogTitle: "Compartir" });
-      releaseCapture(uri);
-    } catch {
-      say("No se ha podido preparar la imagen. Prueba otra vez.");
-    }
-    setBusy(false);
-  };
+  // El navegador no comparte archivos en todas partes: ahí va el pasaje escrito.
+  const share = () => void (Platform.OS === "web" ? sharePassage(card.ref) : send());
   return (
     <StackScreen>
-      <View style={styles.preview}><View ref={picture} collapsable={false}><Poster card={card} asked={asked} /></View></View>
+      <View style={styles.preview}><View ref={view} collapsable={false}><Poster card={card} asked={asked} /></View></View>
       <SwitchRow title={card.mine ? "Poner mi pregunta" : "Poner la pregunta"} detail={card.mine ? "Quien reciba la imagen la verá." : undefined} value={asked} onChange={setAsked} />
-      <Block><Button icon="share" busy={busy} onPress={() => void send()}>Compartir imagen</Button></Block>
+      <Block><Button icon="share" busy={busy} onPress={share}>Compartir imagen</Button></Block>
     </StackScreen>
   );
 }
@@ -67,13 +53,7 @@ function Poster({ card, asked }: { card: ShareCard; asked: boolean }) {
         <Text allowFontScaling={false} style={[styles.text, !asked && verse.length < 160 && styles.large]}>{`«${verse}»`}</Text>
         <Text allowFontScaling={false} style={styles.ref}>{`${formatRef(card.ref)}, Reina-Valera 1909`}</Text>
       </View>
-      <View style={styles.brand}>
-        <Image source={require("../../assets/icon.png")} style={styles.logo} alt="" />
-        <View>
-          <Text allowFontScaling={false} style={styles.name}>Christigo</Text>
-          <Text allowFontScaling={false} style={styles.motto}>Tu Biblia como amigo</Text>
-        </View>
-      </View>
+      <Brand color="#ffffff" />
     </View>
   );
 }
@@ -89,8 +69,4 @@ const styles = StyleSheet.create({
   text: { fontFamily: fonts.text, fontSize: 18, lineHeight: 26, color: "#0e0f12" },
   large: { fontSize: 25, lineHeight: 34 },
   ref: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 20, color: "#ca2a10" },
-  brand: { flexDirection: "row", alignItems: "center", gap: 11 },
-  logo: { width: 44, height: 44, borderRadius: 11, borderWidth: 1.5, borderColor: "#ffffff" },
-  name: { fontFamily: fonts.black, fontSize: 18, lineHeight: 22, color: "#ffffff" },
-  motto: { fontFamily: fonts.text, fontSize: 15, lineHeight: 19, color: "#ffffff" },
 });

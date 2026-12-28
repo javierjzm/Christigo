@@ -4,7 +4,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/button";
 import { Hero } from "@/components/hero";
 import { Icon } from "@/components/icon";
+import { Row } from "@/components/row";
 import { Txt } from "@/components/text";
+import { canvasOf, piecesOf } from "@/lib/paint";
 import { stepDetail } from "@/lib/steps";
 import { placeOf, type Stage } from "@/lib/route";
 import { useChosen, useRoute } from "@/lib/use-route";
@@ -33,6 +35,7 @@ function Content({ stage }: { stage: Stage }) {
       <ScrollView contentInsetAdjustmentBehavior="never" contentContainerStyle={{ paddingBottom: 24 }}>
         <Hero art={stage.art} title={stage.name} text={stage.why} />
         <View style={styles.column}>
+          <Row title="Su cuadro" detail={piecesOf(canvasOf(stage, done))} onPress={() => router.push({ pathname: "/cuadro/[id]", params: { id: stage.id } })} />
           {stage.steps.map((step, i) => {
             const did = done(step.key);
             const now = step.key === following?.key;
